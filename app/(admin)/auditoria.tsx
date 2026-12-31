@@ -1,0 +1,260 @@
+// app/(admin)/auditoria.tsx
+import React, { useEffect, useState, useCallback } from 'react';
+import {
+  View,
+  Text,
+  FlatList,
+  Pressable,
+  ActivityIndicator,
+  Modal,
+  TextInput,
+  KeyboardAvoidingView,
+  Platform,
+} from 'react-native';
+import { ScreenHeader } from '@/src/components/ScreenHeader';
+import { PaginationBar } from '@/src/components/PaginationBar';
+import { ActionButton } from '@/src/components/ActionButton';
+import { SetaIcon } from '@/src/components/SetaIcon';
+import { adminService } from '@/src/services/adminService';
+import { showAlert } from '@/src/utils/alert';
+import { useKeyboardAvoidance } from '@/src/hooks/useKeyboardAvoidance';
+import { AuditLogEntry } from '@/src/types';
+
+const TABLES = ['all', 'taxpayers', 'obligations', 'payments', 'taxpayer_credits', 'tax_catalog', 'tax_settings'];
+const ACTIONS = ['all', 'INSERT', 'UPDATE', 'DELETE'];
+
+function formatReadableValue(val: any): string {
+  if (val === null || val === undefined || val === '') return 'Sin valor';
+  if (typeof val === 'boolean') return val ? 'Sí' : 'No';
+  if (typeof val === 'object') return JSON.stringify(val);
+  return String(val);
+}
+
+export default function AdminAuditoriaScreen() {
+  const kb = useKeyboardAvoidance();
+  const [logs, setLogs] = useState<AuditLogEntry[]>([]);
+  const [total, setTotal] = useState(0);
+  const [page, setPage] = useState(1);
+  const [tableFilter, setTableFilter] = useState('all');
+  const [actionFilter, setActionFilter] = useState('all');
+  const [search, setSearch] = useState('');
+  const [loading, setLoading] = useState(true);
+  const [selected, setSelected] = useState<AuditLogEntry | null>(null);
+  const pageSize = 12;
+
+  const loadLogs = useCallback(async (targetPage = page) => {
+    setLoading(true);
+    try {
+      const res = await adminService.getAuditLogsEnriched({
+        tableName: tableFilter,
+        action: actionFilter,
+        search,
+        page: targetPage,
+        pageSize,
+      });
+      setLogs(res.items || []);
+      setTotal(res.total || 0);
+      setPage(res.page || targetPage);
+    } catch (err: any) {
+      showAlert('Error', err.message || 'No se pudo cargar la auditoría.');
+    } finally {
+      setLoading(false);
+    }
+  }, [tableFilter, actionFilter, search, page]);
+
+  useEffect(() => {
+    loadLogs(1);
+  }, [tableFilter, actionFilter]);
+
+  const diffKeys = selected
+    ? Array.from(new Set([...Object.keys(selected.old_data || {}), ...Object.keys(selected.new_data || {})])).filter(
+        (k) => k !== 'id' && k !== 'updated_at' && k !== 'created_at'
+      )
+    : [];
+
+  return (
+    <KeyboardAvoidingView
+      behavior={kb.behavior}
+      enabled={kb.enabled}
+      style={kb.style}
+      className="flex-1 bg-[#0B1120]"
+    >
+      <ScreenHeader
+        title="Auditoría del sistema"
+        subtitle="Historial paginado con cédula y datos resueltos"
+        fallbackRoute="/(admin)"
+      />
+
+      <FlatList
+        data={logs}
+        keyExtractor={(log) => log.id}
+        keyboardShouldPersistTaps="handled"
+        contentContainerStyle={{ padding: 16, paddingBottom: 40 }}
+        ListHeaderComponent={
+          <View className="max-w-3xl w-full mx-auto mb-3">
+            <View className="flex-row gap-2 mb-3">
+              <TextInput
+                value={search}
+                onChangeText={setSearch}
+                onSubmitEditing={() => loadLogs(1)}
+                placeholder="Buscar actor, cédula, RIF o tabla"
+                placeholderTextColor="#64748b"
+                accessibilityLabel="Buscar en auditoría"
+                className="flex-1 min-h-[44px] bg-slate-900 border border-slate-800 rounded-xl px-4 text-sm text-white"
+              />
+              <ActionButton label="Buscar" compact onPress={() => loadLogs(1)} />
+            </View>
+
+            <FlatList
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              data={TABLES}
+              keyExtractor={(t) => t}
+              contentContainerStyle={{ gap: 6, paddingBottom: 8 }}
+              renderItem={({ item: t }) => (
+                <Pressable
+                  onPress={() => { setTableFilter(t); setPage(1); }}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected: tableFilter === t }}
+                  className={`min-h-[36px] px-3 rounded-xl border justify-center ${
+                    tableFilter === t ? 'bg-amber-600 border-amber-500' : 'bg-slate-900 border-slate-800'
+                  }`}
+                >
+                  <Text className="text-xs font-semibold text-white">
+                    {t === 'all' ? 'Todas las tablas' : t}
+                  </Text>
+                </Pressable>
+              )}
+            />
+
+            <FlatList
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              data={ACTIONS}
+              keyExtractor={(a) => a}
+              contentContainerStyle={{ gap: 6, paddingBottom: 8 }}
+              renderItem={({ item: a }) => (
+                <Pressable
+                  onPress={() => { setActionFilter(a); setPage(1); }}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected: actionFilter === a }}
+                  className={`min-h-[36px] px-3 rounded-xl border justify-center ${
+                    actionFilter === a ? 'bg-sky-600 border-sky-500' : 'bg-slate-900 border-slate-800'
+                  }`}
+                >
+                  <Text className="text-xs font-semibold text-white">
+                    {a === 'all' ? 'Todas las acciones' : a}
+                  </Text>
+                </Pressable>
+              )}
+            />
+            {loading && <ActivityIndicator size="large" color="#f59e0b" className="my-6" />}
+          </View>
+        }
+        ListEmptyComponent={
+          !loading ? (
+            <View className="max-w-3xl w-full mx-auto py-8 items-center border-y border-slate-800">
+              <Text className="text-slate-400 text-xs">No hay eventos de auditoría para estos filtros.</Text>
+            </View>
+          ) : undefined
+        }
+        renderItem={({ item: log }) => (
+          <Pressable
+            onPress={() => setSelected(log)}
+            accessibilityRole="button"
+            className="max-w-3xl w-full mx-auto py-3.5 px-3 border-b border-slate-800 bg-slate-900/50"
+            style={({ pressed }) => ({ backgroundColor: pressed ? '#1e293b' : '#0f172a80' })}
+          >
+            <View className="flex-row justify-between items-start mb-1">
+              <View className="flex-1 mr-2">
+                <Text className="text-white font-semibold text-sm">{log.actor_name}</Text>
+                <Text className="text-amber-400 font-mono text-xs mt-0.5">
+                  ID {log.actor_doc} | {log.table_name}
+                </Text>
+              </View>
+              <View
+                className={`px-2 py-0.5 rounded-full border ${
+                  log.action === 'INSERT'
+                    ? 'bg-emerald-500/15 border-emerald-500/40'
+                    : log.action === 'DELETE'
+                    ? 'bg-red-500/15 border-red-500/40'
+                    : 'bg-sky-500/15 border-sky-500/40'
+                }`}
+              >
+                <Text className="text-white text-[10px] font-semibold">{log.action}</Text>
+              </View>
+            </View>
+            <View className="flex-row justify-between items-center mt-1">
+              <Text className="text-slate-400 text-xs font-mono">
+                {new Date(log.created_at).toLocaleString('es-VE')}
+              </Text>
+              <View className="flex-row items-center gap-1">
+                <Text className="text-amber-400 text-xs font-semibold">Comparar cambios</Text>
+                <SetaIcon name="chevron-right" size={14} color="#f59e0b" />
+              </View>
+            </View>
+          </Pressable>
+        )}
+        ListFooterComponent={
+          <View className="max-w-3xl w-full mx-auto">
+            <PaginationBar page={page} pageSize={pageSize} total={total} loading={loading} onChangePage={(p) => loadLogs(p)} />
+          </View>
+        }
+      />
+
+      <Modal visible={!!selected} transparent animationType="slide" onRequestClose={() => setSelected(null)}>
+        <View className="flex-1 bg-black/75 justify-end">
+          <View className="bg-slate-900 border-t border-slate-700 rounded-t-3xl p-5 max-h-[88%] max-w-2xl w-full mx-auto">
+            <View className="flex-row justify-between items-center mb-3 pb-2 border-b border-slate-800">
+              <View className="flex-1 mr-2">
+                <Text className="text-white text-base font-bold">Detalle de operación ({selected?.action})</Text>
+                <Text className="text-amber-400 text-xs font-mono">
+                  Actor: {selected?.actor_name} ({selected?.actor_doc})
+                </Text>
+              </View>
+              <Pressable
+                onPress={() => setSelected(null)}
+                accessibilityRole="button"
+                accessibilityLabel="Cerrar detalle de auditoría"
+                className="min-w-[40px] min-h-[40px] items-center justify-center"
+              >
+                <SetaIcon name="close" size={18} color="#94a3b8" />
+              </Pressable>
+            </View>
+
+            <FlatList
+              data={diffKeys}
+              keyExtractor={(k) => k}
+              renderItem={({ item: key }) => {
+                const oldVal = selected?.old_data?.[key];
+                const newVal = selected?.new_data?.[key];
+                const changed = JSON.stringify(oldVal) !== JSON.stringify(newVal);
+                return (
+                  <View
+                    className={`p-3 rounded-xl border mb-2 ${
+                      changed ? 'bg-amber-500/10 border-amber-500/40' : 'bg-slate-950/60 border-slate-800'
+                    }`}
+                  >
+                    <Text className="text-amber-300 text-xs font-semibold mb-1">
+                      {key.replace(/_/g, ' ')} {changed ? '(modificado)' : ''}
+                    </Text>
+                    <View className="flex-row gap-3">
+                      <View className="flex-1">
+                        <Text className="text-slate-400 text-[10px] font-semibold">Antes</Text>
+                        <Text className="text-slate-300 text-xs mt-0.5">{formatReadableValue(oldVal)}</Text>
+                      </View>
+                      <View className="flex-1">
+                        <Text className="text-slate-400 text-[10px] font-semibold">Después</Text>
+                        <Text className="text-white font-semibold text-xs mt-0.5">{formatReadableValue(newVal)}</Text>
+                      </View>
+                    </View>
+                  </View>
+                );
+              }}
+            />
+          </View>
+        </View>
+      </Modal>
+    </KeyboardAvoidingView>
+  );
+}

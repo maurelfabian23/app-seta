@@ -1,0 +1,2331 @@
+{
+  "version": 1,
+  "targets": [
+    "app",
+    "src"
+  ],
+  "items": [
+    {
+      "kind": "file",
+      "value": "app/(admin)/auditoria.tsx",
+      "file": "app/(admin)/auditoria.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setSearch",
+      "line": 94,
+      "file": "app/(admin)/auditoria.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSubmitEditing loadLogs",
+      "line": 95,
+      "file": "app/(admin)/auditoria.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress loadLogs",
+      "line": 101,
+      "file": "app/(admin)/auditoria.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setTableFilter",
+      "line": 112,
+      "file": "app/(admin)/auditoria.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setActionFilter",
+      "line": 134,
+      "file": "app/(admin)/auditoria.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setSelected",
+      "line": 159,
+      "file": "app/(admin)/auditoria.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangePage loadLogs",
+      "line": 196,
+      "file": "app/(admin)/auditoria.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onRequestClose setSelected",
+      "line": 201,
+      "file": "app/(admin)/auditoria.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setSelected",
+      "line": 212,
+      "file": "app/(admin)/auditoria.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "app/(admin)/index.tsx",
+      "file": "app/(admin)/index.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setNotifOpen",
+      "line": 120,
+      "file": "app/(admin)/index.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress router.push",
+      "line": 173,
+      "file": "app/(admin)/index.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setFilterMunicipio",
+      "line": 202,
+      "file": "app/(admin)/index.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setFilterCategory",
+      "line": 218,
+      "file": "app/(admin)/index.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setFilterCategory",
+      "line": 233,
+      "file": "app/(admin)/index.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setFilterStatus",
+      "line": 257,
+      "file": "app/(admin)/index.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onRefresh setRefreshing",
+      "line": 291,
+      "file": "app/(admin)/index.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangePage setRankPage",
+      "line": 352,
+      "file": "app/(admin)/index.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress authService.logout",
+      "line": 359,
+      "file": "app/(admin)/index.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClose setNotifOpen",
+      "line": 368,
+      "file": "app/(admin)/index.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onMarkRead notificationService.markNotificationAsRead",
+      "line": 370,
+      "file": "app/(admin)/index.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onMarkAllRead if",
+      "line": 383,
+      "file": "app/(admin)/index.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "app/(admin)/obligaciones.tsx",
+      "file": "app/(admin)/obligaciones.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setManageObl",
+      "line": 309,
+      "file": "app/(admin)/obligaciones.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress handleCancel",
+      "line": 320,
+      "file": "app/(admin)/obligaciones.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress openCreateModal",
+      "line": 341,
+      "file": "app/(admin)/obligaciones.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setSearch",
+      "line": 359,
+      "file": "app/(admin)/obligaciones.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSubmitEditing setAppliedSearch",
+      "line": 363,
+      "file": "app/(admin)/obligaciones.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setAppliedSearch",
+      "line": 373,
+      "file": "app/(admin)/obligaciones.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setStatusFilter",
+      "line": 392,
+      "file": "app/(admin)/obligaciones.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setCatFilter",
+      "line": 413,
+      "file": "app/(admin)/obligaciones.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setCatFilter",
+      "line": 427,
+      "file": "app/(admin)/obligaciones.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangePage setPage",
+      "line": 451,
+      "file": "app/(admin)/obligaciones.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onRequestClose setCreateOpen",
+      "line": 456,
+      "file": "app/(admin)/obligaciones.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setCreateOpen",
+      "line": 465,
+      "file": "app/(admin)/obligaciones.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setSelectedTpId",
+      "line": 486,
+      "file": "app/(admin)/obligaciones.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setCreateCategory",
+      "line": 494,
+      "file": "app/(admin)/obligaciones.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange const",
+      "line": 508,
+      "file": "app/(admin)/obligaciones.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText handleCalcInputChange",
+      "line": 524,
+      "file": "app/(admin)/obligaciones.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText handleFormulaVarChange",
+      "line": 552,
+      "file": "app/(admin)/obligaciones.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setConcept",
+      "line": 563,
+      "file": "app/(admin)/obligaciones.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setAmount",
+      "line": 566,
+      "file": "app/(admin)/obligaciones.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setIssuedAtDisplay",
+      "line": 568,
+      "file": "app/(admin)/obligaciones.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setDueDateDisplay",
+      "line": 569,
+      "file": "app/(admin)/obligaciones.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setRegisterPaymentNow",
+      "line": 573,
+      "file": "app/(admin)/obligaciones.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setPaymentMethod",
+      "line": 595,
+      "file": "app/(admin)/obligaciones.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setPeriod",
+      "line": 600,
+      "file": "app/(admin)/obligaciones.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setReferenceCode",
+      "line": 603,
+      "file": "app/(admin)/obligaciones.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setBankCode",
+      "line": 610,
+      "file": "app/(admin)/obligaciones.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress handleCreate",
+      "line": 620,
+      "file": "app/(admin)/obligaciones.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onRequestClose setManageObl",
+      "line": 632,
+      "file": "app/(admin)/obligaciones.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setLateFeeInput",
+      "line": 641,
+      "file": "app/(admin)/obligaciones.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setNewDueDisplay",
+      "line": 642,
+      "file": "app/(admin)/obligaciones.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setManageObl",
+      "line": 645,
+      "file": "app/(admin)/obligaciones.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress handleApplyLateFee",
+      "line": 648,
+      "file": "app/(admin)/obligaciones.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "app/(admin)/pagos.tsx",
+      "file": "app/(admin)/pagos.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onRefresh setRefreshing",
+      "line": 167,
+      "file": "app/(admin)/pagos.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setDismissedFocus",
+      "line": 183,
+      "file": "app/(admin)/pagos.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setSearch",
+      "line": 195,
+      "file": "app/(admin)/pagos.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSubmitEditing setAppliedSearch",
+      "line": 196,
+      "file": "app/(admin)/pagos.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setAppliedSearch",
+      "line": 208,
+      "file": "app/(admin)/pagos.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setStatusFilter",
+      "line": 223,
+      "file": "app/(admin)/pagos.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setSelectedTaxpayer",
+      "line": 279,
+      "file": "app/(admin)/pagos.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setSelectedImage",
+      "line": 332,
+      "file": "app/(admin)/pagos.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress handleApprove",
+      "line": 357,
+      "file": "app/(admin)/pagos.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setRejectModal",
+      "line": 367,
+      "file": "app/(admin)/pagos.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress exportService.exportReceiptPdf",
+      "line": 383,
+      "file": "app/(admin)/pagos.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangePage setPage",
+      "line": 406,
+      "file": "app/(admin)/pagos.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onRequestClose setSelectedTaxpayer",
+      "line": 411,
+      "file": "app/(admin)/pagos.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setSelectedTaxpayer",
+      "line": 428,
+      "file": "app/(admin)/pagos.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onRequestClose setRejectModal",
+      "line": 433,
+      "file": "app/(admin)/pagos.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setRejectReason",
+      "line": 443,
+      "file": "app/(admin)/pagos.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setRejectModal",
+      "line": 453,
+      "file": "app/(admin)/pagos.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress confirmReject",
+      "line": 456,
+      "file": "app/(admin)/pagos.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onRequestClose setSelectedImage",
+      "line": 463,
+      "file": "app/(admin)/pagos.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setSelectedImage",
+      "line": 466,
+      "file": "app/(admin)/pagos.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "app/(admin)/perfil.tsx",
+      "file": "app/(admin)/perfil.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setFullName",
+      "line": 126,
+      "file": "app/(admin)/perfil.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeAreaCode setAreaCode",
+      "line": 133,
+      "file": "app/(admin)/perfil.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangePhoneNumber setPhoneNumber",
+      "line": 134,
+      "file": "app/(admin)/perfil.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setMunicipio",
+      "line": 141,
+      "file": "app/(admin)/perfil.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setDireccion",
+      "line": 148,
+      "file": "app/(admin)/perfil.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress handleSaveProfile",
+      "line": 153,
+      "file": "app/(admin)/perfil.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setCurrentPassword",
+      "line": 165,
+      "file": "app/(admin)/perfil.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setNewPassword",
+      "line": 175,
+      "file": "app/(admin)/perfil.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setConfirmPassword",
+      "line": 185,
+      "file": "app/(admin)/perfil.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress handleChangePassword",
+      "line": 196,
+      "file": "app/(admin)/perfil.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "app/(admin)/recaudadores.tsx",
+      "file": "app/(admin)/recaudadores.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setModalOpen",
+      "line": 142,
+      "file": "app/(admin)/recaudadores.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setSearch",
+      "line": 156,
+      "file": "app/(admin)/recaudadores.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSubmitEditing loadCollectors",
+      "line": 157,
+      "file": "app/(admin)/recaudadores.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress loadCollectors",
+      "line": 163,
+      "file": "app/(admin)/recaudadores.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress handleToggle",
+      "line": 203,
+      "file": "app/(admin)/recaudadores.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangePage loadCollectors",
+      "line": 209,
+      "file": "app/(admin)/recaudadores.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onRequestClose setModalOpen",
+      "line": 214,
+      "file": "app/(admin)/recaudadores.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setModalOpen",
+      "line": 223,
+      "file": "app/(admin)/recaudadores.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeDocType setDocType",
+      "line": 235,
+      "file": "app/(admin)/recaudadores.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeDocNumber setDocNumber",
+      "line": 236,
+      "file": "app/(admin)/recaudadores.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setFullName",
+      "line": 244,
+      "file": "app/(admin)/recaudadores.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeAreaCode setAreaCode",
+      "line": 253,
+      "file": "app/(admin)/recaudadores.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangePhoneNumber setPhoneNumber",
+      "line": 254,
+      "file": "app/(admin)/recaudadores.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setRole",
+      "line": 259,
+      "file": "app/(admin)/recaudadores.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setRole",
+      "line": 269,
+      "file": "app/(admin)/recaudadores.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setBadgeNumber",
+      "line": 286,
+      "file": "app/(admin)/recaudadores.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setMunicipio",
+      "line": 296,
+      "file": "app/(admin)/recaudadores.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setDireccion",
+      "line": 303,
+      "file": "app/(admin)/recaudadores.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setEmail",
+      "line": 310,
+      "file": "app/(admin)/recaudadores.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setPassword",
+      "line": 319,
+      "file": "app/(admin)/recaudadores.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress handleRegister",
+      "line": 326,
+      "file": "app/(admin)/recaudadores.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "app/(admin)/reportes.tsx",
+      "file": "app/(admin)/reportes.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setReportType",
+      "line": 151,
+      "file": "app/(admin)/reportes.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setReportType",
+      "line": 159,
+      "file": "app/(admin)/reportes.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setReportType",
+      "line": 167,
+      "file": "app/(admin)/reportes.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setDateFrom",
+      "line": 179,
+      "file": "app/(admin)/reportes.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setDateTo",
+      "line": 182,
+      "file": "app/(admin)/reportes.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setMunicipio",
+      "line": 194,
+      "file": "app/(admin)/reportes.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setCategory",
+      "line": 206,
+      "file": "app/(admin)/reportes.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setStatus",
+      "line": 215,
+      "file": "app/(admin)/reportes.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setSearch",
+      "line": 222,
+      "file": "app/(admin)/reportes.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress handleGenerate",
+      "line": 231,
+      "file": "app/(admin)/reportes.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress exportService.exportReportPdf",
+      "line": 251,
+      "file": "app/(admin)/reportes.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress exportService.exportReportXlsx",
+      "line": 258,
+      "file": "app/(admin)/reportes.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "app/(admin)/tarifas.tsx",
+      "file": "app/(admin)/tarifas.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onPress openEdit",
+      "line": 269,
+      "file": "app/(admin)/tarifas.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress openHistory",
+      "line": 279,
+      "file": "app/(admin)/tarifas.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress openCreate",
+      "line": 300,
+      "file": "app/(admin)/tarifas.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setBcvInput",
+      "line": 324,
+      "file": "app/(admin)/tarifas.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress handleUpdateBcv",
+      "line": 331,
+      "file": "app/(admin)/tarifas.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onRequestClose setEditorOpen",
+      "line": 350,
+      "file": "app/(admin)/tarifas.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setEditorOpen",
+      "line": 361,
+      "file": "app/(admin)/tarifas.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setCode",
+      "line": 374,
+      "file": "app/(admin)/tarifas.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setName",
+      "line": 383,
+      "file": "app/(admin)/tarifas.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setCategory",
+      "line": 391,
+      "file": "app/(admin)/tarifas.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setCalcType",
+      "line": 398,
+      "file": "app/(admin)/tarifas.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setCalcType",
+      "line": 406,
+      "file": "app/(admin)/tarifas.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setCalcType",
+      "line": 414,
+      "file": "app/(admin)/tarifas.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setRateValue",
+      "line": 429,
+      "file": "app/(admin)/tarifas.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setUnitName",
+      "line": 433,
+      "file": "app/(admin)/tarifas.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setVariables",
+      "line": 452,
+      "file": "app/(admin)/tarifas.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setNewVarKey",
+      "line": 466,
+      "file": "app/(admin)/tarifas.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setNewVarLabel",
+      "line": 467,
+      "file": "app/(admin)/tarifas.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setNewVarDefault",
+      "line": 468,
+      "file": "app/(admin)/tarifas.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress addVariable",
+      "line": 470,
+      "file": "app/(admin)/tarifas.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setFormulaExpr",
+      "line": 481,
+      "file": "app/(admin)/tarifas.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setDescription",
+      "line": 504,
+      "file": "app/(admin)/tarifas.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress handleSave",
+      "line": 512,
+      "file": "app/(admin)/tarifas.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onRequestClose setHistoryOpen",
+      "line": 522,
+      "file": "app/(admin)/tarifas.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setHistoryOpen",
+      "line": 531,
+      "file": "app/(admin)/tarifas.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "app/(admin)/usuarios.tsx",
+      "file": "app/(admin)/usuarios.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onPress openExpediente",
+      "line": 305,
+      "file": "app/(admin)/usuarios.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setInsituOpen",
+      "line": 327,
+      "file": "app/(admin)/usuarios.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setSearch",
+      "line": 345,
+      "file": "app/(admin)/usuarios.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSubmitEditing loadUsers",
+      "line": 349,
+      "file": "app/(admin)/usuarios.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress loadUsers",
+      "line": 356,
+      "file": "app/(admin)/usuarios.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setStatusFilter",
+      "line": 372,
+      "file": "app/(admin)/usuarios.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangePage loadUsers",
+      "line": 396,
+      "file": "app/(admin)/usuarios.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onRequestClose setInsituOpen",
+      "line": 401,
+      "file": "app/(admin)/usuarios.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setInsituOpen",
+      "line": 413,
+      "file": "app/(admin)/usuarios.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeDocType setInDocType",
+      "line": 426,
+      "file": "app/(admin)/usuarios.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeDocNumber setInDocNumber",
+      "line": 427,
+      "file": "app/(admin)/usuarios.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setInName",
+      "line": 435,
+      "file": "app/(admin)/usuarios.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeAreaCode setInArea",
+      "line": 442,
+      "file": "app/(admin)/usuarios.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangePhoneNumber setInPhone",
+      "line": 443,
+      "file": "app/(admin)/usuarios.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setInMunicipio",
+      "line": 451,
+      "file": "app/(admin)/usuarios.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setInAddress",
+      "line": 458,
+      "file": "app/(admin)/usuarios.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setInParroquia",
+      "line": 469,
+      "file": "app/(admin)/usuarios.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setInEmail",
+      "line": 479,
+      "file": "app/(admin)/usuarios.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setInRepName",
+      "line": 491,
+      "file": "app/(admin)/usuarios.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setInRepDoc",
+      "line": 492,
+      "file": "app/(admin)/usuarios.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress handleCreateInsitu",
+      "line": 499,
+      "file": "app/(admin)/usuarios.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onRequestClose setSelectedUser",
+      "line": 509,
+      "file": "app/(admin)/usuarios.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setSelectedUser",
+      "line": 523,
+      "file": "app/(admin)/usuarios.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress switchTab",
+      "line": 535,
+      "file": "app/(admin)/usuarios.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress switchTab",
+      "line": 543,
+      "file": "app/(admin)/usuarios.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress switchTab",
+      "line": 551,
+      "file": "app/(admin)/usuarios.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress handleUpdateStatus",
+      "line": 581,
+      "file": "app/(admin)/usuarios.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress handleReviewKyc",
+      "line": 614,
+      "file": "app/(admin)/usuarios.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress handleReviewKyc",
+      "line": 624,
+      "file": "app/(admin)/usuarios.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setDebtAmount",
+      "line": 632,
+      "file": "app/(admin)/usuarios.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setDebtDescription",
+      "line": 640,
+      "file": "app/(admin)/usuarios.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress handleAssignDebt",
+      "line": 648,
+      "file": "app/(admin)/usuarios.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setSummaryPeriod",
+      "line": 664,
+      "file": "app/(admin)/usuarios.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setSummaryPeriod",
+      "line": 671,
+      "file": "app/(admin)/usuarios.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setSummaryPeriod",
+      "line": 678,
+      "file": "app/(admin)/usuarios.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress handlePaymentAction",
+      "line": 767,
+      "file": "app/(admin)/usuarios.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress handlePaymentAction",
+      "line": 777,
+      "file": "app/(admin)/usuarios.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "app/(admin)/_layout.tsx",
+      "file": "app/(admin)/_layout.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/(auth)/login.tsx",
+      "file": "app/(auth)/login.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/(admin)",
+      "line": 43,
+      "file": "app/(auth)/login.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/(fiscal)",
+      "line": 44,
+      "file": "app/(auth)/login.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/(contribuyente)",
+      "line": 45,
+      "file": "app/(auth)/login.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/(auth)/registro",
+      "line": 118,
+      "file": "app/(auth)/login.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setIdentifier",
+      "line": 86,
+      "file": "app/(auth)/login.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setPassword",
+      "line": 101,
+      "file": "app/(auth)/login.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSubmitEditing handleLogin",
+      "line": 104,
+      "file": "app/(auth)/login.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress handleLogin",
+      "line": 112,
+      "file": "app/(auth)/login.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress router.push",
+      "line": 118,
+      "file": "app/(auth)/login.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "app/(auth)/registro.tsx",
+      "file": "app/(auth)/registro.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/(auth)/login",
+      "line": 89,
+      "file": "app/(auth)/registro.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeDocType setDocType",
+      "line": 123,
+      "file": "app/(auth)/registro.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeDocNumber setDocNumber",
+      "line": 124,
+      "file": "app/(auth)/registro.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setName",
+      "line": 132,
+      "file": "app/(auth)/registro.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeAreaCode setAreaCode",
+      "line": 142,
+      "file": "app/(auth)/registro.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangePhoneNumber setPhoneNumber",
+      "line": 143,
+      "file": "app/(auth)/registro.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setMunicipio",
+      "line": 151,
+      "file": "app/(auth)/registro.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setDireccionFiscal",
+      "line": 160,
+      "file": "app/(auth)/registro.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setEmail",
+      "line": 172,
+      "file": "app/(auth)/registro.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setPassword",
+      "line": 185,
+      "file": "app/(auth)/registro.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setConfirmPassword",
+      "line": 195,
+      "file": "app/(auth)/registro.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setAcceptedTerms",
+      "line": 203,
+      "file": "app/(auth)/registro.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress handleRegister",
+      "line": 222,
+      "file": "app/(auth)/registro.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "app/(auth)/_layout.tsx",
+      "file": "app/(auth)/_layout.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/(contribuyente)/comprobantes.tsx",
+      "file": "app/(contribuyente)/comprobantes.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onRefresh setRefreshing",
+      "line": 146,
+      "file": "app/(contribuyente)/comprobantes.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setDismissedFocus",
+      "line": 162,
+      "file": "app/(contribuyente)/comprobantes.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress handleForceSync",
+      "line": 203,
+      "file": "app/(contribuyente)/comprobantes.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress handleExportAccountPdf",
+      "line": 225,
+      "file": "app/(contribuyente)/comprobantes.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress exportService.exportReceiptPdf",
+      "line": 293,
+      "file": "app/(contribuyente)/comprobantes.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangePage setPage",
+      "line": 317,
+      "file": "app/(contribuyente)/comprobantes.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "app/(contribuyente)/crear-planilla.tsx",
+      "file": "app/(contribuyente)/crear-planilla.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/(contribuyente)/comprobantes",
+      "line": 218,
+      "file": "app/(contribuyente)/crear-planilla.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setAmount",
+      "line": 282,
+      "file": "app/(contribuyente)/crear-planilla.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange const",
+      "line": 313,
+      "file": "app/(contribuyente)/crear-planilla.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText handleInputChange",
+      "line": 336,
+      "file": "app/(contribuyente)/crear-planilla.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText handleFormulaVarChange",
+      "line": 355,
+      "file": "app/(contribuyente)/crear-planilla.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setConcept",
+      "line": 377,
+      "file": "app/(contribuyente)/crear-planilla.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setPaymentMethod",
+      "line": 390,
+      "file": "app/(contribuyente)/crear-planilla.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setPaymentMethod",
+      "line": 401,
+      "file": "app/(contribuyente)/crear-planilla.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setBankCode",
+      "line": 420,
+      "file": "app/(contribuyente)/crear-planilla.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setReferenceNumber",
+      "line": 429,
+      "file": "app/(contribuyente)/crear-planilla.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress handlePickImage",
+      "line": 449,
+      "file": "app/(contribuyente)/crear-planilla.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress handlePickImage",
+      "line": 453,
+      "file": "app/(contribuyente)/crear-planilla.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress handleSubmit",
+      "line": 470,
+      "file": "app/(contribuyente)/crear-planilla.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "app/(contribuyente)/index.tsx",
+      "file": "app/(contribuyente)/index.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/(contribuyente)/mis-obligaciones",
+      "line": 217,
+      "file": "app/(contribuyente)/index.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/(contribuyente)/perfil-ritea",
+      "line": 230,
+      "file": "app/(contribuyente)/index.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/(contribuyente)/crear-planilla",
+      "line": 266,
+      "file": "app/(contribuyente)/index.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/(contribuyente)/mis-obligaciones",
+      "line": 276,
+      "file": "app/(contribuyente)/index.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/(contribuyente)/comprobantes",
+      "line": 335,
+      "file": "app/(contribuyente)/index.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/(contribuyente)/mis-obligaciones",
+      "line": 377,
+      "file": "app/(contribuyente)/index.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/(contribuyente)/mis-obligaciones",
+      "line": 410,
+      "file": "app/(contribuyente)/index.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onRefresh async",
+      "line": 99,
+      "file": "app/(contribuyente)/index.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setNotifModalVisible",
+      "line": 194,
+      "file": "app/(contribuyente)/index.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress router.push",
+      "line": 217,
+      "file": "app/(contribuyente)/index.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress router.push",
+      "line": 230,
+      "file": "app/(contribuyente)/index.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress router.push",
+      "line": 266,
+      "file": "app/(contribuyente)/index.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress router.push",
+      "line": 276,
+      "file": "app/(contribuyente)/index.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress router.push",
+      "line": 286,
+      "file": "app/(contribuyente)/index.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress item.params",
+      "line": 304,
+      "file": "app/(contribuyente)/index.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress router.push",
+      "line": 335,
+      "file": "app/(contribuyente)/index.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress handleDownloadPdf",
+      "line": 345,
+      "file": "app/(contribuyente)/index.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress router.push",
+      "line": 377,
+      "file": "app/(contribuyente)/index.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onRefresh onRefresh",
+      "line": 399,
+      "file": "app/(contribuyente)/index.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress router.push",
+      "line": 410,
+      "file": "app/(contribuyente)/index.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress handleLogout",
+      "line": 432,
+      "file": "app/(contribuyente)/index.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClose setNotifModalVisible",
+      "line": 439,
+      "file": "app/(contribuyente)/index.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onMarkRead handleMarkRead",
+      "line": 441,
+      "file": "app/(contribuyente)/index.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onMarkAllRead handleMarkAllRead",
+      "line": 442,
+      "file": "app/(contribuyente)/index.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "app/(contribuyente)/mis-obligaciones.tsx",
+      "file": "app/(contribuyente)/mis-obligaciones.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onRefresh setRefreshing",
+      "line": 139,
+      "file": "app/(contribuyente)/mis-obligaciones.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setDismissedFocus",
+      "line": 155,
+      "file": "app/(contribuyente)/mis-obligaciones.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setSearch",
+      "line": 179,
+      "file": "app/(contribuyente)/mis-obligaciones.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSubmitEditing setAppliedSearch",
+      "line": 180,
+      "file": "app/(contribuyente)/mis-obligaciones.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setAppliedSearch",
+      "line": 192,
+      "file": "app/(contribuyente)/mis-obligaciones.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setStatusFilter",
+      "line": 207,
+      "file": "app/(contribuyente)/mis-obligaciones.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress router.push",
+      "line": 304,
+      "file": "app/(contribuyente)/mis-obligaciones.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress handleApplyCredit",
+      "line": 319,
+      "file": "app/(contribuyente)/mis-obligaciones.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangePage setPage",
+      "line": 341,
+      "file": "app/(contribuyente)/mis-obligaciones.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "app/(contribuyente)/pagar-cuotas.tsx",
+      "file": "app/(contribuyente)/pagar-cuotas.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/(contribuyente)/comprobantes",
+      "line": 102,
+      "file": "app/(contribuyente)/pagar-cuotas.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setNumCuotas",
+      "line": 133,
+      "file": "app/(contribuyente)/pagar-cuotas.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setNumCuotas",
+      "line": 149,
+      "file": "app/(contribuyente)/pagar-cuotas.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setNumCuotas",
+      "line": 165,
+      "file": "app/(contribuyente)/pagar-cuotas.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setBankCode",
+      "line": 194,
+      "file": "app/(contribuyente)/pagar-cuotas.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setReference",
+      "line": 203,
+      "file": "app/(contribuyente)/pagar-cuotas.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress handlePickReceipt",
+      "line": 221,
+      "file": "app/(contribuyente)/pagar-cuotas.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress handlePickReceipt",
+      "line": 225,
+      "file": "app/(contribuyente)/pagar-cuotas.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress handleRegisterPayment",
+      "line": 243,
+      "file": "app/(contribuyente)/pagar-cuotas.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "app/(contribuyente)/perfil-ritea.tsx",
+      "file": "app/(contribuyente)/perfil-ritea.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setRazonSocial",
+      "line": 199,
+      "file": "app/(contribuyente)/perfil-ritea.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeAreaCode setAreaCode",
+      "line": 206,
+      "file": "app/(contribuyente)/perfil-ritea.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangePhoneNumber setPhoneNumber",
+      "line": 207,
+      "file": "app/(contribuyente)/perfil-ritea.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setMunicipio",
+      "line": 217,
+      "file": "app/(contribuyente)/perfil-ritea.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setParroquia",
+      "line": 224,
+      "file": "app/(contribuyente)/perfil-ritea.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setDireccionFiscal",
+      "line": 233,
+      "file": "app/(contribuyente)/perfil-ritea.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setRepresentanteLegal",
+      "line": 246,
+      "file": "app/(contribuyente)/perfil-ritea.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setCedulaRepresentante",
+      "line": 252,
+      "file": "app/(contribuyente)/perfil-ritea.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress handlePickDocument",
+      "line": 274,
+      "file": "app/(contribuyente)/perfil-ritea.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress handlePickDocument",
+      "line": 278,
+      "file": "app/(contribuyente)/perfil-ritea.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress handleSave",
+      "line": 291,
+      "file": "app/(contribuyente)/perfil-ritea.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress handleDownloadPdf",
+      "line": 297,
+      "file": "app/(contribuyente)/perfil-ritea.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "app/(contribuyente)/_layout.tsx",
+      "file": "app/(contribuyente)/_layout.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/(fiscal)/escanear-qr.tsx",
+      "file": "app/(fiscal)/escanear-qr.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setManualDoc",
+      "line": 155,
+      "file": "app/(fiscal)/escanear-qr.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress manualDoc.trim",
+      "line": 164,
+      "file": "app/(fiscal)/escanear-qr.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onBarcodeScanned scanned",
+      "line": 173,
+      "file": "app/(fiscal)/escanear-qr.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress requestPermission",
+      "line": 193,
+      "file": "app/(fiscal)/escanear-qr.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onRequestClose setModalVisible",
+      "line": 201,
+      "file": "app/(fiscal)/escanear-qr.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setResultStatus",
+      "line": 238,
+      "file": "app/(fiscal)/escanear-qr.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setResultStatus",
+      "line": 248,
+      "file": "app/(fiscal)/escanear-qr.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setResultStatus",
+      "line": 258,
+      "file": "app/(fiscal)/escanear-qr.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setNotes",
+      "line": 272,
+      "file": "app/(fiscal)/escanear-qr.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setFineAmount",
+      "line": 286,
+      "file": "app/(fiscal)/escanear-qr.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setCreateFineObligation",
+      "line": 291,
+      "file": "app/(fiscal)/escanear-qr.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress handleRecordInspection",
+      "line": 313,
+      "file": "app/(fiscal)/escanear-qr.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setModalVisible",
+      "line": 318,
+      "file": "app/(fiscal)/escanear-qr.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "app/(fiscal)/index.tsx",
+      "file": "app/(fiscal)/index.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/(fiscal)/escanear-qr",
+      "line": 89,
+      "file": "app/(fiscal)/index.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onRefresh setRefreshing",
+      "line": 50,
+      "file": "app/(fiscal)/index.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress router.push",
+      "line": 89,
+      "file": "app/(fiscal)/index.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress authService.logout",
+      "line": 101,
+      "file": "app/(fiscal)/index.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "app/(fiscal)/_layout.tsx",
+      "file": "app/(fiscal)/_layout.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/index.tsx",
+      "file": "app/index.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/(auth)/login",
+      "line": 10,
+      "file": "app/index.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/(admin)",
+      "line": 13,
+      "file": "app/index.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/(fiscal)",
+      "line": 14,
+      "file": "app/index.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/(contribuyente)",
+      "line": 15,
+      "file": "app/index.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "app/_layout.tsx",
+      "file": "app/_layout.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/(auth)/login",
+      "line": 120,
+      "file": "app/_layout.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/(admin)",
+      "line": 129,
+      "file": "app/_layout.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/(fiscal)",
+      "line": 133,
+      "file": "app/_layout.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/(contribuyente)",
+      "line": 137,
+      "file": "app/_layout.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/ActionButton.tsx",
+      "file": "src/components/ActionButton.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onPress onPress",
+      "line": 61,
+      "file": "src/components/ActionButton.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/DateMaskedInput.tsx",
+      "file": "src/components/DateMaskedInput.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText onChange",
+      "line": 74,
+      "file": "src/components/DateMaskedInput.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress openPicker",
+      "line": 83,
+      "file": "src/components/DateMaskedInput.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onRequestClose setPickerOpen",
+      "line": 93,
+      "file": "src/components/DateMaskedInput.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress applyPreset",
+      "line": 112,
+      "file": "src/components/DateMaskedInput.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setDay",
+      "line": 128,
+      "file": "src/components/DateMaskedInput.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setMonth",
+      "line": 139,
+      "file": "src/components/DateMaskedInput.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setYear",
+      "line": 150,
+      "file": "src/components/DateMaskedInput.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setPickerOpen",
+      "line": 161,
+      "file": "src/components/DateMaskedInput.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress confirmManual",
+      "line": 168,
+      "file": "src/components/DateMaskedInput.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/IdentityDocInput.tsx",
+      "file": "src/components/IdentityDocInput.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onPress switchPersonType",
+      "line": 54,
+      "file": "src/components/IdentityDocInput.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress switchPersonType",
+      "line": 80,
+      "file": "src/components/IdentityDocInput.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress onChangeDocType",
+      "line": 112,
+      "file": "src/components/IdentityDocInput.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText onChangeDocNumber",
+      "line": 131,
+      "file": "src/components/IdentityDocInput.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/NotificationsModal.tsx",
+      "file": "src/components/NotificationsModal.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onRequestClose onClose",
+      "line": 48,
+      "file": "src/components/NotificationsModal.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress onMarkAllRead",
+      "line": 62,
+      "file": "src/components/NotificationsModal.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress onClose",
+      "line": 70,
+      "file": "src/components/NotificationsModal.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setTab",
+      "line": 82,
+      "file": "src/components/NotificationsModal.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setTab",
+      "line": 96,
+      "file": "src/components/NotificationsModal.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress onMarkRead",
+      "line": 138,
+      "file": "src/components/NotificationsModal.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress handleOpenTarget",
+      "line": 147,
+      "file": "src/components/NotificationsModal.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/PaginationBar.tsx",
+      "file": "src/components/PaginationBar.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onPress onChangePage",
+      "line": 28,
+      "file": "src/components/PaginationBar.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress onChangePage",
+      "line": 52,
+      "file": "src/components/PaginationBar.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/PhoneInput.tsx",
+      "file": "src/components/PhoneInput.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onChangeAreaCode",
+      "line": 44,
+      "file": "src/components/PhoneInput.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText onChangePhoneNumber",
+      "line": 52,
+      "file": "src/components/PhoneInput.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/ScreenHeader.tsx",
+      "file": "src/components/ScreenHeader.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/",
+      "line": 33,
+      "file": "src/components/ScreenHeader.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress handleBack",
+      "line": 53,
+      "file": "src/components/ScreenHeader.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/SelectPicker.tsx",
+      "file": "src/components/SelectPicker.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onPress handleOpen",
+      "line": 92,
+      "file": "src/components/SelectPicker.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onRequestClose setOpen",
+      "line": 120,
+      "file": "src/components/SelectPicker.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress setOpen",
+      "line": 131,
+      "file": "src/components/SelectPicker.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangeText setQuery",
+      "line": 145,
+      "file": "src/components/SelectPicker.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPress handleSelect",
+      "line": 168,
+      "file": "src/components/SelectPicker.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/SetaHeader.tsx",
+      "file": "src/components/SetaHeader.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/SetaIcon.tsx",
+      "file": "src/components/SetaIcon.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/SetaLogo.tsx",
+      "file": "src/components/SetaLogo.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/constants/theme.ts",
+      "file": "src/constants/theme.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/hooks/useRateLimit.ts",
+      "file": "src/hooks/useRateLimit.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/queryClient.ts",
+      "file": "src/lib/queryClient.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/schemas/taxSchemas.ts",
+      "file": "src/schemas/taxSchemas.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/services/adminService.ts",
+      "file": "src/services/adminService.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/services/auth.ts",
+      "file": "src/services/auth.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/services/notificationService.ts",
+      "file": "src/services/notificationService.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/services/obligationService.ts",
+      "file": "src/services/obligationService.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/services/offlineSyncService.ts",
+      "file": "src/services/offlineSyncService.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/services/reportService.ts",
+      "file": "src/services/reportService.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/services/supabase.ts",
+      "file": "src/services/supabase.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/services/taxService.ts",
+      "file": "src/services/taxService.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/stores/authStore.ts",
+      "file": "src/stores/authStore.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/types/index.ts",
+      "file": "src/types/index.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/utils/alert.ts",
+      "file": "src/utils/alert.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/utils/detailedPdfGenerator.ts",
+      "file": "src/utils/detailedPdfGenerator.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/utils/exportService.ts",
+      "file": "src/utils/exportService.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/utils/fileExport.ts",
+      "file": "src/utils/fileExport.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/utils/formulaEngine.ts",
+      "file": "src/utils/formulaEngine.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/utils/inputSanitizers.ts",
+      "file": "src/utils/inputSanitizers.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/utils/validationSchemas.ts",
+      "file": "src/utils/validationSchemas.ts",
+      "line": 1
+    }
+  ]
+}

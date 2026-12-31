@@ -1,0 +1,8 @@
+{
+  "ignoreRules": [],
+  "ignorePaths": [
+    "dist",
+    "supabase",
+    ".expo"
+  ]
+}

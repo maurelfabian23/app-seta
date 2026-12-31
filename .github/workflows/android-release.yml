@@ -1,0 +1,141 @@
+name: Build Android Release APK
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Etiqueta del Release (ej. v2.0.1). Déjalo vacío para generar una automática.'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-release-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-android-apk:
+    name: Compilar APK Release y Publicar Release
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Verificar secretos de Supabase
+        env:
+          SUPABASE_URL: ${{ secrets.EXPO_PUBLIC_SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.EXPO_PUBLIC_SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "::error::Faltan los secretos EXPO_PUBLIC_SUPABASE_URL o EXPO_PUBLIC_SUPABASE_ANON_KEY en Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+
+      - name: Configurar pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+
+      - name: Configurar Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Configurar Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Caché de Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ hashFiles('package.json', 'pnpm-lock.yaml', 'app.json') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-
+
+      - name: Instalar dependencias
+        run: pnpm install --frozen-lockfile
+
+      - name: Validar TypeScript
+        run: pnpm exec tsc --noEmit
+
+      - name: Generar proyecto nativo Android (Expo Prebuild)
+        env:
+          EXPO_PUBLIC_SUPABASE_URL: ${{ secrets.EXPO_PUBLIC_SUPABASE_URL }}
+          EXPO_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.EXPO_PUBLIC_SUPABASE_ANON_KEY }}
+        run: pnpm exec expo prebuild --platform android --clean --non-interactive
+
+      - name: Compilar APK Release
+        working-directory: android
+        env:
+          EXPO_PUBLIC_SUPABASE_URL: ${{ secrets.EXPO_PUBLIC_SUPABASE_URL }}
+          EXPO_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.EXPO_PUBLIC_SUPABASE_ANON_KEY }}
+          ORG_GRADLE_PROJECT_reactNativeArchitectures: arm64-v8a,armeabi-v7a
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
+
+      - name: Preparar archivo APK y etiqueta de Release
+        id: meta
+        run: |
+          APP_VERSION=$(node -p "require('./app.json').expo.version || '2.0.0'")
+          if [ -n "${{ github.event.inputs.release_tag }}" ]; then
+            TAG="${{ github.event.inputs.release_tag }}"
+          elif [[ "${{ github.ref }}" == refs/tags/* ]]; then
+            TAG="${GITHUB_REF#refs/tags/}"
+          else
+            TAG="v${APP_VERSION}-build.${GITHUB_RUN_NUMBER}"
+          fi
+
+          APK_SRC="android/app/build/outputs/apk/release/app-release.apk"
+          if [ ! -f "$APK_SRC" ]; then
+            echo "::error::No se encontró el APK generado en $APK_SRC"
+            exit 1
+          fi
+
+          APK_NAME="SETA-Aragua-${TAG}-release.apk"
+          cp "$APK_SRC" "$APK_NAME"
+
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "apk_name=$APK_NAME" >> "$GITHUB_OUTPUT"
+          ls -lh "$APK_NAME"
+
+      - name: Subir APK como Artifact de respaldo
+        uses: actions/upload-artifact@v4
+        with:
+          name: SETA-Aragua-APK-${{ steps.meta.outputs.tag }}
+          path: ${{ steps.meta.outputs.apk_name }}
+          retention-days: 30
+
+      - name: Publicar Release en GitHub con el APK descargable
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: "SETA Aragua ${{ steps.meta.outputs.tag }} (Android APK)"
+          body: |
+            ## SETA Aragua — Versión Android Release (${{ steps.meta.outputs.tag }})
+
+            - **Archivo instalable:** `${{ steps.meta.outputs.apk_name }}`
+            - **Commit:** `${{ github.sha }}`
+            - **Instrucciones de instalación:** Descarga el archivo `.apk` desde la sección **Assets** inferior, ábrelo en tu dispositivo Android y permite la instalación de aplicaciones de orígenes desconocidos si el sistema lo solicita.
+          files: ${{ steps.meta.outputs.apk_name }}
+          draft: false
+          prerelease: false
+          make_latest: true
