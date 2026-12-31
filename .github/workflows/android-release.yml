@@ -68,7 +68,7 @@ jobs:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: ${{ runner.os }}-gradle-${{ hashFiles('package.json', 'pnpm-lock.yaml', 'app.json') }}
+          key: ${{ runner.os }}-gradle-${{ hashFiles('package.json', 'pnpm-lock.yaml', 'app.json', '.npmrc') }}
           restore-keys: |
             ${{ runner.os }}-gradle-
 
