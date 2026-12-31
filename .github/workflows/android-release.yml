@@ -78,13 +78,21 @@ jobs:
       - name: Validar TypeScript
         run: pnpm exec tsc --noEmit
 
-      - name: Generar proyecto nativo Android (Expo Prebuild)
+      - name: Crear archivo .env para Metro y Expo Prebuild
         env:
           EXPO_PUBLIC_SUPABASE_URL: ${{ secrets.EXPO_PUBLIC_SUPABASE_URL }}
           EXPO_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.EXPO_PUBLIC_SUPABASE_ANON_KEY }}
-        run: pnpm exec expo prebuild --platform android --clean --non-interactive
+        run: |
+          printf 'EXPO_PUBLIC_SUPABASE_URL=%s\nEXPO_PUBLIC_SUPABASE_ANON_KEY=%s\n' "$EXPO_PUBLIC_SUPABASE_URL" "$EXPO_PUBLIC_SUPABASE_ANON_KEY" > .env
 
-      - name: Compilar APK Release
+      - name: Generar proyecto nativo Android (Expo Prebuild)
+        env:
+          CI: '1'
+          EXPO_PUBLIC_SUPABASE_URL: ${{ secrets.EXPO_PUBLIC_SUPABASE_URL }}
+          EXPO_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.EXPO_PUBLIC_SUPABASE_ANON_KEY }}
+        run: pnpm exec expo prebuild --platform android --clean
+
+      - name: Compilar APK Release (sin minificación R8 destructiva)
         working-directory: android
         env:
           EXPO_PUBLIC_SUPABASE_URL: ${{ secrets.EXPO_PUBLIC_SUPABASE_URL }}
@@ -92,7 +100,24 @@ jobs:
           ORG_GRADLE_PROJECT_reactNativeArchitectures: arm64-v8a,armeabi-v7a
         run: |
           chmod +x gradlew
-          ./gradlew assembleRelease --no-daemon
+          ./gradlew assembleRelease --no-daemon \
+            -Pandroid.enableMinifyInReleaseBuilds=false \
+            -Pandroid.enableShrinkResourcesInReleaseBuilds=false
+
+      - name: Verificar variables embebidas en bundle JS y limpiar .env
+        env:
+          EXPO_PUBLIC_SUPABASE_URL: ${{ secrets.EXPO_PUBLIC_SUPABASE_URL }}
+        run: |
+          rm -f .env
+          HOST=$(echo "$EXPO_PUBLIC_SUPABASE_URL" | sed -E 's|https?://([^/]+).*|\1|')
+          BUNDLE_PATH="android/app/build/generated/assets/react/release/index.android.bundle"
+          if [ -f "$BUNDLE_PATH" ]; then
+            if grep -qa "$HOST" "$BUNDLE_PATH"; then
+              echo "OK: URL de Supabase embebida correctamente en index.android.bundle"
+            else
+              echo "::warning::No se detectó el host en texto plano dentro de index.android.bundle (puede estar compilado en bytecode Hermes)."
+            fi
+          fi
 
       - name: Preparar archivo APK y etiqueta de Release
         id: meta

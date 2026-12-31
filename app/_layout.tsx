@@ -1,12 +1,12 @@
 // app/_layout.tsx
 import '../global.css';
 import React, { useEffect, useState } from 'react';
-import { View, ActivityIndicator, Text, StyleSheet } from 'react-native';
+import { View, ActivityIndicator, Text, StyleSheet, Pressable, ScrollView } from 'react-native';
 import { Stack, useRouter, useSegments } from 'expo-router';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { QueryClientProvider } from '@tanstack/react-query';
 import NetInfo from '@react-native-community/netinfo';
-import { supabase } from '@/src/services/supabase';
+import { isSupabaseConfigured, supabase } from '@/src/services/supabase';
 import { useAuthStore } from '@/src/stores/authStore';
 import { authService } from '@/src/services/auth';
 import { offlineSyncService } from '@/src/services/offlineSyncService';
@@ -16,9 +16,59 @@ import { SetaLogo } from '@/src/components/SetaLogo';
 import { SetaIcon } from '@/src/components/SetaIcon';
 import { showAlert } from '@/src/utils/alert';
 
-(StyleSheet as any).setFlag?.('darkMode', 'class');
+try {
+  (StyleSheet as any).setFlag?.('darkMode', 'class');
+} catch (_) {}
 
-export default function RootLayout() {
+class AppErrorBoundary extends React.Component<
+  { children: React.ReactNode },
+  { hasError: boolean; errorMessage: string }
+> {
+  constructor(props: { children: React.ReactNode }) {
+    super(props);
+    this.state = { hasError: false, errorMessage: '' };
+  }
+
+  static getDerivedStateFromError(error: Error) {
+    return {
+      hasError: true,
+      errorMessage: error?.message || String(error || 'Error inesperado en la aplicación.'),
+    };
+  }
+
+  componentDidCatch(error: Error) {
+    console.error('[SETA ErrorBoundary]', error);
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <View className="flex-1 bg-[#0B1120] justify-center items-center p-6">
+          <View className="bg-slate-900 border border-red-500/40 rounded-2xl p-5 max-w-md w-full">
+            <Text className="text-red-400 text-base font-bold mb-2">
+              Error de ejecución en SETA Aragua
+            </Text>
+            <ScrollView className="max-h-48 mb-4">
+              <Text className="text-slate-300 text-xs font-mono leading-5">
+                {this.state.errorMessage}
+              </Text>
+            </ScrollView>
+            <Pressable
+              onPress={() => this.setState({ hasError: false, errorMessage: '' })}
+              accessibilityRole="button"
+              className="min-h-[44px] bg-amber-600 rounded-xl items-center justify-center"
+            >
+              <Text className="text-white text-sm font-bold">Reintentar</Text>
+            </Pressable>
+          </View>
+        </View>
+      );
+    }
+    return this.props.children;
+  }
+}
+
+function RootLayoutContent() {
   const { session, profile, isLoading, setSession, setProfile, setLoading } = useAuthStore();
   const segments = useSegments();
   const router = useRouter();
@@ -92,22 +142,37 @@ export default function RootLayout() {
   }, []);
 
   useEffect(() => {
-    offlineSyncService.initDatabase();
+    let unsubNetState: (() => void) | undefined;
+    let unsubSync: (() => void) | undefined;
 
-    const unsubNetState = NetInfo.addEventListener((state) => {
-      setIsOffline(state.isConnected === false);
-    });
+    try {
+      offlineSyncService.initDatabase();
+    } catch (err) {
+      console.warn('Error iniciando BD offline:', err);
+    }
 
-    const unsubSync = offlineSyncService.initOfflineSyncListener((syncedCount) => {
-      showAlert(
-        'Sincronización completada',
-        `Se enviaron ${syncedCount} pago(s) guardados sin conexión al servidor del SETA.`
-      );
-    });
+    try {
+      unsubNetState = NetInfo.addEventListener((state) => {
+        setIsOffline(state.isConnected === false);
+      });
+    } catch (err) {
+      console.warn('Error listener NetInfo:', err);
+    }
+
+    try {
+      unsubSync = offlineSyncService.initOfflineSyncListener((syncedCount) => {
+        showAlert(
+          'Sincronización completada',
+          `Se enviaron ${syncedCount} pago(s) guardados sin conexión al servidor del SETA.`
+        );
+      });
+    } catch (err) {
+      console.warn('Error listener offlineSync:', err);
+    }
 
     return () => {
-      unsubNetState();
-      unsubSync();
+      unsubNetState?.();
+      unsubSync?.();
     };
   }, []);
 
@@ -143,6 +208,13 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <QueryClientProvider client={queryClient}>
         <View className="flex-1 bg-[#0B1120]">
+          {!isSupabaseConfigured && (
+            <View className="bg-red-700 px-4 py-2 items-center justify-center">
+              <Text className="text-white text-xs font-semibold">
+                Configuración de servidor incompleta en esta compilación.
+              </Text>
+            </View>
+          )}
           {isOffline && (
             <View className="bg-amber-700 px-4 py-2 flex-row items-center justify-center gap-2">
               <SetaIcon name="wifi-off" size={14} color="#ffffff" />
@@ -166,5 +238,13 @@ export default function RootLayout() {
         </View>
       </QueryClientProvider>
     </SafeAreaProvider>
+  );
+}
+
+export default function RootLayout() {
+  return (
+    <AppErrorBoundary>
+      <RootLayoutContent />
+    </AppErrorBoundary>
   );
 }
