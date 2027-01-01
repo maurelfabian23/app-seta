@@ -117,25 +117,49 @@ export const notificationService = {
   },
 
   markNotificationAsRead: async (notificationId: string): Promise<void> => {
+    const { isDeviceOnline, isNetworkError, offlineActionQueue } = await import('./offlineActionQueue');
+    if (!(await isDeviceOnline())) {
+      await offlineActionQueue.enqueue('mark_notification_read', 'Marcar notificación leída', { notificationId });
+      return;
+    }
     try {
-      await supabase
+      const { error } = await supabase
         .from('notifications')
         .update({ is_read: true, read_at: new Date().toISOString() })
         .eq('id', notificationId);
+      if (error && isNetworkError(error)) {
+        await offlineActionQueue.enqueue('mark_notification_read', 'Marcar notificación leída', { notificationId });
+      }
     } catch (err) {
-      console.warn('Error marcando notificación como leída:', err);
+      if (isNetworkError(err)) {
+        await offlineActionQueue.enqueue('mark_notification_read', 'Marcar notificación leída', { notificationId });
+      } else {
+        console.warn('Error marcando notificación como leída:', err);
+      }
     }
   },
 
   markAllAsRead: async (taxpayerId: string): Promise<void> => {
+    const { isDeviceOnline, isNetworkError, offlineActionQueue } = await import('./offlineActionQueue');
+    if (!(await isDeviceOnline())) {
+      await offlineActionQueue.enqueue('mark_all_notifications_read', 'Marcar notificaciones leídas', { taxpayerId });
+      return;
+    }
     try {
-      await supabase
+      const { error } = await supabase
         .from('notifications')
         .update({ is_read: true, read_at: new Date().toISOString() })
         .eq('user_id', taxpayerId)
         .eq('is_read', false);
+      if (error && isNetworkError(error)) {
+        await offlineActionQueue.enqueue('mark_all_notifications_read', 'Marcar notificaciones leídas', { taxpayerId });
+      }
     } catch (err) {
-      console.warn('Error marcando todas como leídas:', err);
+      if (isNetworkError(err)) {
+        await offlineActionQueue.enqueue('mark_all_notifications_read', 'Marcar notificaciones leídas', { taxpayerId });
+      } else {
+        console.warn('Error marcando todas como leídas:', err);
+      }
     }
   },
 };

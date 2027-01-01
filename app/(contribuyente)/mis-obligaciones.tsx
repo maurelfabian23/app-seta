@@ -98,16 +98,23 @@ export default function MisObligacionesScreen() {
             setApplyingId(obl.id);
             try {
               const res = await obligationService.applyCreditToObligation(obl.id);
-              if (user?.id) {
-                const updated = await authService.getUserProfile(user.id);
-                if (updated) setProfile(updated);
+              if (res._queuedOffline) {
+                showAlert(
+                  'Guardado en cola sin conexión',
+                  `La aplicación de saldo a favor a la planilla ${obl.planilla_code} quedó en cola y se procesará automáticamente al reconectarte.`
+                );
+              } else {
+                if (user?.id) {
+                  const updated = await authService.getUserProfile(user.id);
+                  if (updated) setProfile(updated);
+                }
+                showAlert(
+                  'Crédito aplicado',
+                  `Aplicado: ${formatBs(res.applied_amount)}\nComprobante: ${res.receipt_serial}\nSaldo a favor restante: ${formatBs(res.remaining_credit)}`
+                );
+                await queryClient.invalidateQueries({ queryKey: ['mis-obligaciones'] });
+                await queryClient.invalidateQueries({ queryKey: ['contribuyente-dashboard'] });
               }
-              showAlert(
-                'Crédito aplicado',
-                `Aplicado: ${formatBs(res.applied_amount)}\nComprobante: ${res.receipt_serial}\nSaldo a favor restante: ${formatBs(res.remaining_credit)}`
-              );
-              await queryClient.invalidateQueries({ queryKey: ['mis-obligaciones'] });
-              await queryClient.invalidateQueries({ queryKey: ['contribuyente-dashboard'] });
             } catch (err: any) {
               showAlert('Error', err.message || 'No se pudo aplicar el crédito.');
             } finally {

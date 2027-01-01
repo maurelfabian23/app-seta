@@ -122,22 +122,49 @@ export const taxService = {
     return { id: 'current', bcv_rate: 45.5, currency_name: 'TCMMV / BCV', late_fee_percent: 0.05 };
   },
 
-  updateBcvRate: async (newRate: number, adminId?: string): Promise<TaxSettings> => {
-    const { data, error } = await supabase
-      .from('tax_settings')
-      .update({
+  updateBcvRate: async (newRate: number, adminId?: string): Promise<TaxSettings & { _queuedOffline?: boolean }> => {
+    const { isDeviceOnline, isNetworkError, offlineActionQueue } = await import('./offlineActionQueue');
+    const queueIt = async () => {
+      const current = await taxService.getTaxSettings();
+      const optimistic: TaxSettings = {
+        ...current,
         bcv_rate: newRate,
         updated_at: new Date().toISOString(),
-        updated_by: adminId || null,
-      })
-      .eq('id', 'current')
-      .select()
-      .single();
+      };
+      await AsyncStorage.setItem(TAX_SETTINGS_CACHE_KEY, JSON.stringify(optimistic));
+      await offlineActionQueue.enqueue(
+        'update_bcv_rate',
+        `Actualizar tasa BCV a Bs. ${newRate.toFixed(4)}`,
+        { newRate, adminId: adminId || null }
+      );
+      return { ...optimistic, _queuedOffline: true };
+    };
 
-    if (error) throw error;
-    const formatted: TaxSettings = { ...data, bcv_rate: Number(data.bcv_rate) };
-    await AsyncStorage.setItem(TAX_SETTINGS_CACHE_KEY, JSON.stringify(formatted));
-    return formatted;
+    if (!(await isDeviceOnline())) return queueIt();
+
+    try {
+      const { data, error } = await supabase
+        .from('tax_settings')
+        .update({
+          bcv_rate: newRate,
+          updated_at: new Date().toISOString(),
+          updated_by: adminId || null,
+        })
+        .eq('id', 'current')
+        .select()
+        .single();
+
+      if (error) {
+        if (isNetworkError(error)) return queueIt();
+        throw error;
+      }
+      const formatted: TaxSettings = { ...data, bcv_rate: Number(data.bcv_rate) };
+      await AsyncStorage.setItem(TAX_SETTINGS_CACHE_KEY, JSON.stringify(formatted));
+      return formatted;
+    } catch (err) {
+      if (isNetworkError(err)) return queueIt();
+      throw err;
+    }
   },
 
   getCatalog: async (onlyActive = true, category?: string): Promise<TaxCatalogItem[]> => {
@@ -184,42 +211,119 @@ export const taxService = {
     formula_variables?: FormulaVariable[];
     description?: string | null;
     is_active?: boolean;
-  }): Promise<TaxCatalogItem> => {
-    const { data, error } = await supabase
-      .from('tax_catalog')
-      .insert([{
-        ...item,
-        is_active: item.is_active ?? true,
+  }): Promise<TaxCatalogItem & { _queuedOffline?: boolean }> => {
+    const { isDeviceOnline, isNetworkError, offlineActionQueue } = await import('./offlineActionQueue');
+    const queueIt = async () => {
+      const tempItem: TaxCatalogItem = {
+        id: `local-${Date.now()}`,
+        code: item.code,
+        name: item.name,
+        category: item.category,
+        calculation_type: item.calculation_type,
+        rate_value: item.rate_value,
+        unit_name: item.unit_name,
+        formula_expression: item.formula_expression || null,
         formula_variables: item.formula_variables || [],
-      }])
-      .select()
-      .single();
-
-    if (error) throw error;
-    return {
-      ...data,
-      rate_value: Number(data.rate_value),
-      formula_variables: Array.isArray(data.formula_variables) ? data.formula_variables : [],
+        description: item.description || null,
+        is_active: item.is_active ?? true,
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+      };
+      try {
+        const raw = await AsyncStorage.getItem(TAX_CATALOG_CACHE_KEY);
+        const list: TaxCatalogItem[] = raw ? JSON.parse(raw) : [];
+        list.push(tempItem);
+        await AsyncStorage.setItem(TAX_CATALOG_CACHE_KEY, JSON.stringify(list));
+      } catch (_) {}
+      await offlineActionQueue.enqueue(
+        'create_catalog_item',
+        `Crear concepto tributario: ${item.name.slice(0, 42)}`,
+        { item }
+      );
+      return { ...tempItem, _queuedOffline: true };
     };
+
+    if (!(await isDeviceOnline())) return queueIt();
+
+    try {
+      const { data, error } = await supabase
+        .from('tax_catalog')
+        .insert([{
+          ...item,
+          is_active: item.is_active ?? true,
+          formula_variables: item.formula_variables || [],
+        }])
+        .select()
+        .single();
+
+      if (error) {
+        if (isNetworkError(error)) return queueIt();
+        throw error;
+      }
+      return {
+        ...data,
+        rate_value: Number(data.rate_value),
+        formula_variables: Array.isArray(data.formula_variables) ? data.formula_variables : [],
+      };
+    } catch (err) {
+      if (isNetworkError(err)) return queueIt();
+      throw err;
+    }
   },
 
   updateCatalogItem: async (
     id: string,
     updates: Partial<Omit<TaxCatalogItem, 'id' | 'created_at'>>
-  ): Promise<TaxCatalogItem> => {
-    const { data, error } = await supabase
-      .from('tax_catalog')
-      .update({ ...updates, updated_at: new Date().toISOString() })
-      .eq('id', id)
-      .select()
-      .single();
-
-    if (error) throw error;
-    return {
-      ...data,
-      rate_value: Number(data.rate_value),
-      formula_variables: Array.isArray(data.formula_variables) ? data.formula_variables : [],
+  ): Promise<TaxCatalogItem & { _queuedOffline?: boolean }> => {
+    const { isDeviceOnline, isNetworkError, offlineActionQueue } = await import('./offlineActionQueue');
+    const queueIt = async () => {
+      let updatedLocal: TaxCatalogItem | null = null;
+      try {
+        const raw = await AsyncStorage.getItem(TAX_CATALOG_CACHE_KEY);
+        const list: TaxCatalogItem[] = raw ? JSON.parse(raw) : [];
+        const next = list.map((it) => {
+          if (it.id === id) {
+            updatedLocal = { ...it, ...updates, updated_at: new Date().toISOString() };
+            return updatedLocal;
+          }
+          return it;
+        });
+        await AsyncStorage.setItem(TAX_CATALOG_CACHE_KEY, JSON.stringify(next));
+      } catch (_) {}
+      await offlineActionQueue.enqueue(
+        'update_catalog_item',
+        `Actualizar concepto: ${(updates.name || id).slice(0, 42)}`,
+        { id, updates }
+      );
+      return {
+        ...(updatedLocal || ({ id, ...updates } as TaxCatalogItem)),
+        _queuedOffline: true,
+      };
     };
+
+    if (!(await isDeviceOnline())) return queueIt();
+
+    try {
+      const { data, error } = await supabase
+        .from('tax_catalog')
+        .update({ ...updates, updated_at: new Date().toISOString() })
+        .eq('id', id)
+        .select()
+        .single();
+
+      if (error) {
+        if (isNetworkError(error)) return queueIt();
+        throw error;
+      }
+      return {
+        ...data,
+        rate_value: Number(data.rate_value),
+        formula_variables: Array.isArray(data.formula_variables) ? data.formula_variables : [],
+      };
+    } catch (err) {
+      if (isNetworkError(err)) return queueIt();
+      throw err;
+    }
   },
 
   getCatalogHistory: async (catalogId: string): Promise<TaxCatalogHistoryEntry[]> => {

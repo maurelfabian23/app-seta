@@ -1,9 +1,9 @@
 // src/components/ScreenHeader.tsx
 import React from 'react';
-import { View, Text, Pressable, Platform, StatusBar } from 'react-native';
+import { View, Text, Pressable } from 'react-native';
 import { useRouter } from 'expo-router';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { SetaIcon } from './SetaIcon';
+import { useStatusBarTop } from '@/src/hooks/useStatusBarTop';
 
 interface ScreenHeaderProps {
   title: string;
@@ -21,9 +21,7 @@ export const ScreenHeader: React.FC<ScreenHeaderProps> = ({
   rightSlot,
 }) => {
   const router = useRouter();
-  const insets = useSafeAreaInsets();
-  const statusBarTop =
-    insets.top > 0 ? insets.top : Platform.OS === 'android' ? StatusBar.currentHeight ?? 0 : 0;
+  const statusBarTop = useStatusBarTop();
 
   const handleBack = () => {
     if (router.canGoBack()) {

@@ -7,11 +7,8 @@ import {
   Pressable,
   KeyboardAvoidingView,
   ScrollView,
-  Platform,
-  StatusBar,
 } from 'react-native';
 import { useRouter } from 'expo-router';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { authService } from '@/src/services/auth';
 import { useAuthStore } from '@/src/stores/authStore';
 import { SetaLogo } from '@/src/components/SetaLogo';
@@ -19,11 +16,11 @@ import { ActionButton } from '@/src/components/ActionButton';
 import { showAlert } from '@/src/utils/alert';
 import { useRateLimit } from '@/src/hooks/useRateLimit';
 import { useKeyboardAvoidance } from '@/src/hooks/useKeyboardAvoidance';
+import { useStatusBarTop } from '@/src/hooks/useStatusBarTop';
 
 export default function LoginScreen() {
   const router = useRouter();
-  const insets = useSafeAreaInsets();
-  const statusBarTop = insets.top > 0 ? insets.top : Platform.OS === 'android' ? StatusBar.currentHeight ?? 0 : 0;
+  const statusBarTop = useStatusBarTop();
   const kb = useKeyboardAvoidance();
   const passwordInputRef = useRef<React.ComponentRef<typeof TextInput>>(null);
   const { setAuth } = useAuthStore();

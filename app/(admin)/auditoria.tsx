@@ -11,6 +11,7 @@ import {
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
+import { useQuery } from '@tanstack/react-query';
 import { ScreenHeader } from '@/src/components/ScreenHeader';
 import { PaginationBar } from '@/src/components/PaginationBar';
 import { ActionButton } from '@/src/components/ActionButton';
@@ -32,38 +33,42 @@ function formatReadableValue(val: any): string {
 
 export default function AdminAuditoriaScreen() {
   const kb = useKeyboardAvoidance();
-  const [logs, setLogs] = useState<AuditLogEntry[]>([]);
-  const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);
   const [tableFilter, setTableFilter] = useState('all');
   const [actionFilter, setActionFilter] = useState('all');
   const [search, setSearch] = useState('');
-  const [loading, setLoading] = useState(true);
+  const [appliedSearch, setAppliedSearch] = useState('');
   const [selected, setSelected] = useState<AuditLogEntry | null>(null);
   const pageSize = 12;
 
-  const loadLogs = useCallback(async (targetPage = page) => {
-    setLoading(true);
-    try {
-      const res = await adminService.getAuditLogsEnriched({
+  const { data: logsRes, isLoading: loading, refetch } = useQuery({
+    queryKey: ['admin-auditoria', tableFilter, actionFilter, appliedSearch, page],
+    queryFn: () =>
+      adminService.getAuditLogsEnriched({
         tableName: tableFilter,
         action: actionFilter,
-        search,
-        page: targetPage,
+        search: appliedSearch,
+        page,
         pageSize,
-      });
-      setLogs(res.items || []);
-      setTotal(res.total || 0);
-      setPage(res.page || targetPage);
-    } catch (err: any) {
-      showAlert('Error', err.message || 'No se pudo cargar la auditoría.');
-    } finally {
-      setLoading(false);
-    }
-  }, [tableFilter, actionFilter, search, page]);
+      }),
+  });
+
+  const logs = logsRes?.items || [];
+  const total = logsRes?.total || 0;
+
+  const loadLogs = useCallback(
+    (targetPage = page) => {
+      const nextSearch = search.trim();
+      const sameParams = targetPage === page && nextSearch === appliedSearch;
+      setAppliedSearch(nextSearch);
+      setPage(targetPage);
+      if (sameParams) refetch();
+    },
+    [search, page, appliedSearch, refetch]
+  );
 
   useEffect(() => {
-    loadLogs(1);
+    setPage(1);
   }, [tableFilter, actionFilter]);
 
   const diffKeys = selected

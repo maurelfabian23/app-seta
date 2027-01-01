@@ -7,17 +7,15 @@ import {
   FlatList,
   ActivityIndicator,
   RefreshControl,
-  Platform,
-  StatusBar,
 } from 'react-native';
 import { useRouter } from 'expo-router';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { authService } from '@/src/services/auth';
 import { adminService } from '@/src/services/adminService';
 import { taxService } from '@/src/services/taxService';
 import { notificationService } from '@/src/services/notificationService';
 import { useAuthStore } from '@/src/stores/authStore';
+import { useStatusBarTop } from '@/src/hooks/useStatusBarTop';
 import { PaginationBar } from '@/src/components/PaginationBar';
 import { NotificationsModal } from '@/src/components/NotificationsModal';
 import { SelectPicker } from '@/src/components/SelectPicker';
@@ -39,9 +37,7 @@ const MUNICIPIO_FILTER_OPTIONS = [
 
 export default function AdminHomeScreen() {
   const router = useRouter();
-  const insets = useSafeAreaInsets();
-  const statusBarTop =
-    insets.top > 0 ? insets.top : Platform.OS === 'android' ? StatusBar.currentHeight ?? 0 : 0;
+  const statusBarTop = useStatusBarTop();
   const queryClient = useQueryClient();
   const { profile } = useAuthStore();
   const [refreshing, setRefreshing] = useState(false);

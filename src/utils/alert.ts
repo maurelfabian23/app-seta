@@ -7,15 +7,42 @@ export interface AlertButton {
   style?: 'default' | 'cancel' | 'destructive';
 }
 
+export interface AlertRequest {
+  id: number;
+  title: string;
+  message?: string;
+  buttons?: AlertButton[];
+}
+
+type AlertListener = (req: AlertRequest) => void;
+
+let alertCounter = 0;
+let activeListener: AlertListener | null = null;
+
+export function registerAlertListener(listener: AlertListener | null) {
+  activeListener = listener;
+}
+
 /**
- * Muestra alertas compatibles tanto en Web (donde Alert.alert de react-native-web es vacía)
- * como en dispositivos móviles (Android / iOS).
+ * Muestra alertas institucionales compatibles en Android, iOS y Web.
+ * Usa AppAlertModal cuando está montado en el layout raíz y mantiene
+ * fallback nativo/navegador si se invoca antes del montaje.
  */
 export function showAlert(
   title: string,
   message?: string,
   buttons?: AlertButton[]
 ) {
+  if (activeListener) {
+    activeListener({
+      id: ++alertCounter,
+      title,
+      message,
+      buttons,
+    });
+    return;
+  }
+
   if (Platform.OS === 'web') {
     const fullMessage = message ? `${title}\n\n${message}` : title;
 
@@ -40,4 +67,3 @@ export function showAlert(
     Alert.alert(title, message, buttons);
   }
 }
-

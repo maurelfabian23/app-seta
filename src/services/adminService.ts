@@ -1,5 +1,6 @@
 // src/services/adminService.ts
 import { supabase } from './supabase';
+import { isDeviceOnline, isNetworkError, offlineActionQueue } from './offlineActionQueue';
 import {
   AuditLogEntry,
   DebtorRankingItem,
@@ -43,30 +44,79 @@ export const adminService = {
     return data as PaginatedResult<PaymentObligationGroup>;
   },
 
-  async approvePayment(paymentId: string, adminId?: string) {
-    const { data, error } = await supabase.rpc('aprobar_pago_transaccional', {
-      p_payment_id: paymentId,
-      p_admin_id: adminId || null,
-    });
-    if (error) throw new Error(error.message || 'No se pudo aprobar el pago.');
-    return data as {
-      payment_id: string;
-      obligation_id: string;
-      obligation_status: string;
-      receipt_serial: string;
-      applied_amount: number;
-      credit_generated: number;
-      new_credit_balance: number;
+  async approvePayment(paymentId: string, adminId?: string): Promise<{
+    payment_id: string;
+    obligation_id: string;
+    obligation_status: string;
+    receipt_serial: string;
+    applied_amount: number;
+    credit_generated: number;
+    new_credit_balance: number;
+    _queuedOffline?: boolean;
+  }> {
+    const queueIt = async () => {
+      await offlineActionQueue.enqueue(
+        'approve_payment',
+        'Aprobar pago en conciliación',
+        { paymentId, adminId: adminId || null }
+      );
+      return {
+        payment_id: paymentId,
+        obligation_id: '',
+        obligation_status: 'pending',
+        receipt_serial: 'PENDIENTE-SYNC',
+        applied_amount: 0,
+        credit_generated: 0,
+        new_credit_balance: 0,
+        _queuedOffline: true,
+      };
     };
+
+    if (!(await isDeviceOnline())) return queueIt();
+
+    try {
+      const { data, error } = await supabase.rpc('aprobar_pago_transaccional', {
+        p_payment_id: paymentId,
+        p_admin_id: adminId || null,
+      });
+      if (error) {
+        if (isNetworkError(error)) return queueIt();
+        throw new Error(error.message || 'No se pudo aprobar el pago.');
+      }
+      return data as any;
+    } catch (err) {
+      if (isNetworkError(err)) return queueIt();
+      throw err;
+    }
   },
 
   async rejectPayment(paymentId: string, reason?: string) {
-    const { data, error } = await supabase.rpc('rechazar_pago_transaccional', {
-      p_payment_id: paymentId,
-      p_reason: reason || 'Comprobante rechazado en conciliación.',
-    });
-    if (error) throw new Error(error.message || 'No se pudo rechazar el pago.');
-    return data;
+    const finalReason = reason || 'Comprobante rechazado en conciliación.';
+    const queueIt = async () => {
+      await offlineActionQueue.enqueue(
+        'reject_payment',
+        'Rechazar pago en conciliación',
+        { paymentId, reason: finalReason }
+      );
+      return { _queuedOffline: true };
+    };
+
+    if (!(await isDeviceOnline())) return queueIt();
+
+    try {
+      const { data, error } = await supabase.rpc('rechazar_pago_transaccional', {
+        p_payment_id: paymentId,
+        p_reason: finalReason,
+      });
+      if (error) {
+        if (isNetworkError(error)) return queueIt();
+        throw new Error(error.message || 'No se pudo rechazar el pago.');
+      }
+      return data;
+    } catch (err) {
+      if (isNetworkError(err)) return queueIt();
+      throw err;
+    }
   },
 
   async getTaxpayersPaginated(params: {
@@ -102,21 +152,40 @@ export const adminService = {
     representante_legal?: string;
     cedula_representante?: string;
   }) {
-    const { data, error } = await supabase.rpc('create_insitu_taxpayer', {
-      p_doc_type: params.doc_type,
-      p_doc_number: params.doc_number,
-      p_full_name: params.full_name,
-      p_phone_area_code: params.phone_area_code,
-      p_phone_number: params.phone_number,
-      p_municipio: params.municipio,
-      p_parroquia: params.parroquia || null,
-      p_direccion_fiscal: params.direccion_fiscal,
-      p_email: params.email || null,
-      p_representante_legal: params.representante_legal || null,
-      p_cedula_representante: params.cedula_representante || null,
-    });
-    if (error) throw new Error(error.message || 'No se pudo registrar el contribuyente in situ.');
-    return data;
+    const queueIt = async () => {
+      await offlineActionQueue.enqueue(
+        'create_insitu_taxpayer',
+        `Registrar contribuyente ${params.doc_type}-${params.doc_number}`,
+        params
+      );
+      return { _queuedOffline: true };
+    };
+
+    if (!(await isDeviceOnline())) return queueIt();
+
+    try {
+      const { data, error } = await supabase.rpc('create_insitu_taxpayer', {
+        p_doc_type: params.doc_type,
+        p_doc_number: params.doc_number,
+        p_full_name: params.full_name,
+        p_phone_area_code: params.phone_area_code,
+        p_phone_number: params.phone_number,
+        p_municipio: params.municipio,
+        p_parroquia: params.parroquia || null,
+        p_direccion_fiscal: params.direccion_fiscal,
+        p_email: params.email || null,
+        p_representante_legal: params.representante_legal || null,
+        p_cedula_representante: params.cedula_representante || null,
+      });
+      if (error) {
+        if (isNetworkError(error)) return queueIt();
+        throw new Error(error.message || 'No se pudo registrar el contribuyente in situ.');
+      }
+      return data;
+    } catch (err) {
+      if (isNetworkError(err)) return queueIt();
+      throw err;
+    }
   },
 
   async getTaxpayerSummary(taxpayerId: string, period: 'weekly' | 'monthly' | 'all'): Promise<TaxpayerSummary> {
@@ -147,51 +216,130 @@ export const adminService = {
     if (error) throw error;
   },
 
-  async updateTaxpayerStatus(userId: string, newStatus: TaxStatus) {
-    const { error } = await supabase
-      .from('taxpayers')
-      .update({
-        tax_status: newStatus,
-        is_active: newStatus !== 'inactivo',
-        updated_at: new Date().toISOString(),
-      })
-      .eq('id', userId);
-    if (error) throw error;
+  async updateTaxpayerStatus(userId: string, newStatus: TaxStatus): Promise<{ _queuedOffline?: boolean }> {
+    const queueIt = async () => {
+      await offlineActionQueue.enqueue(
+        'update_taxpayer_status',
+        `Cambiar estatus de contribuyente a ${newStatus}`,
+        { userId, newStatus }
+      );
+      return { _queuedOffline: true };
+    };
+
+    if (!(await isDeviceOnline())) return queueIt();
+
+    try {
+      const { error } = await supabase
+        .from('taxpayers')
+        .update({
+          tax_status: newStatus,
+          is_active: newStatus !== 'inactivo',
+          updated_at: new Date().toISOString(),
+        })
+        .eq('id', userId);
+      if (error) {
+        if (isNetworkError(error)) return queueIt();
+        throw error;
+      }
+      return {};
+    } catch (err) {
+      if (isNetworkError(err)) return queueIt();
+      throw err;
+    }
   },
 
-  async assignDebt(taxpayerId: string, amount: number, description: string) {
-    const { error } = await supabase
-      .from('taxpayers')
-      .update({
-        assigned_debt: amount,
-        debt_description: description,
-        tax_status: amount > 0 ? 'deudor' : 'solvente',
-        updated_at: new Date().toISOString(),
-      })
-      .eq('id', taxpayerId);
-    if (error) throw error;
+  async assignDebt(taxpayerId: string, amount: number, description: string): Promise<{ _queuedOffline?: boolean }> {
+    const queueIt = async () => {
+      await offlineActionQueue.enqueue(
+        'assign_debt',
+        `Asignar deuda Bs. ${amount.toFixed(2)}`,
+        { taxpayerId, amount, description }
+      );
+      return { _queuedOffline: true };
+    };
+
+    if (!(await isDeviceOnline())) return queueIt();
+
+    try {
+      const { error } = await supabase
+        .from('taxpayers')
+        .update({
+          assigned_debt: amount,
+          debt_description: description,
+          tax_status: amount > 0 ? 'deudor' : 'solvente',
+          updated_at: new Date().toISOString(),
+        })
+        .eq('id', taxpayerId);
+      if (error) {
+        if (isNetworkError(error)) return queueIt();
+        throw error;
+      }
+      return {};
+    } catch (err) {
+      if (isNetworkError(err)) return queueIt();
+      throw err;
+    }
   },
 
-  async reviewTaxpayerKyc(taxpayerId: string, status: TaxStatus, isVerified: boolean) {
-    const { error } = await supabase
-      .from('taxpayers')
-      .update({
-        tax_status: status,
-        is_verified: isVerified,
-        ritea_completed: isVerified,
-        updated_at: new Date().toISOString(),
-      })
-      .eq('id', taxpayerId);
-    if (error) throw error;
+  async reviewTaxpayerKyc(taxpayerId: string, status: TaxStatus, isVerified: boolean): Promise<{ _queuedOffline?: boolean }> {
+    const queueIt = async () => {
+      await offlineActionQueue.enqueue(
+        'review_taxpayer_kyc',
+        isVerified ? 'Aprobar verificación KYC' : 'Observar verificación KYC',
+        { taxpayerId, status, isVerified }
+      );
+      return { _queuedOffline: true };
+    };
+
+    if (!(await isDeviceOnline())) return queueIt();
+
+    try {
+      const { error } = await supabase
+        .from('taxpayers')
+        .update({
+          tax_status: status,
+          is_verified: isVerified,
+          ritea_completed: isVerified,
+          updated_at: new Date().toISOString(),
+        })
+        .eq('id', taxpayerId);
+      if (error) {
+        if (isNetworkError(error)) return queueIt();
+        throw error;
+      }
+      return {};
+    } catch (err) {
+      if (isNetworkError(err)) return queueIt();
+      throw err;
+    }
   },
 
   async toggleCollectorStatus(userId: string, isActive: boolean) {
-    const { data, error } = await supabase.rpc('toggle_collector_status', {
-      p_user_id: userId,
-      p_is_active: isActive,
-    });
-    if (error) throw new Error(error.message || 'No se pudo cambiar el estatus del recaudador.');
-    return data;
+    const queueIt = async () => {
+      await offlineActionQueue.enqueue(
+        'toggle_collector_status',
+        isActive ? 'Activar recaudador' : 'Desactivar recaudador',
+        { userId, isActive }
+      );
+      return { _queuedOffline: true };
+    };
+
+    if (!(await isDeviceOnline())) return queueIt();
+
+    try {
+      const { data, error } = await supabase.rpc('toggle_collector_status', {
+        p_user_id: userId,
+        p_is_active: isActive,
+      });
+      if (error) {
+        if (isNetworkError(error)) return queueIt();
+        throw new Error(error.message || 'No se pudo cambiar el estatus del recaudador.');
+      }
+      return data;
+    } catch (err) {
+      if (isNetworkError(err)) return queueIt();
+      throw err;
+    }
   },
 
   async getDebtorRanking(params: {

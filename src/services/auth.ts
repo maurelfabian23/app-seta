@@ -4,6 +4,7 @@ import { createClient } from '@supabase/supabase-js';
 import { supabase } from '@/src/services/supabase';
 import { clearQueryCache } from '@/src/lib/queryClient';
 import { DocType, UserProfile, UserRole } from '@/src/types';
+import { isDeviceOnline, isNetworkError, offlineActionQueue } from './offlineActionQueue';
 
 const CACHED_PROFILE_KEY = '@seta_cached_profile_v2';
 
@@ -250,56 +251,122 @@ export const authService = {
     return data;
   },
 
-  /** Actualiza expediente fiscal RITEA del usuario autenticado */
-  async updateRiteaProfile(taxpayerId: string, data: Partial<UserProfile>) {
-    const { data: updated, error } = await supabase
-      .from('taxpayers')
-      .update({
+  /** Actualiza expediente fiscal RITEA del usuario autenticado (con soporte offline + imagen local) */
+  async updateRiteaProfile(
+    taxpayerId: string,
+    data: Partial<UserProfile>,
+    options?: { localKycUri?: string | null; localKycMime?: string | null }
+  ): Promise<UserProfile & { _queuedOffline?: boolean }> {
+    const queueIt = async () => {
+      const cached = (await authService.getCachedProfile()) || ({} as UserProfile);
+      const optimistic: UserProfile = {
+        ...cached,
         ...data,
+        id: taxpayerId,
+        name: data.full_name || cached.name,
         ritea_completed: true,
         updated_at: new Date().toISOString(),
-      })
-      .eq('id', taxpayerId)
-      .select()
-      .single();
-
-    if (error) throw error;
-    const formatted: UserProfile = {
-      ...(updated as UserProfile),
-      name: (updated as any).full_name,
-      credit_balance: Number((updated as any).credit_balance) || 0,
-      assigned_debt: Number((updated as any).assigned_debt) || 0,
+      };
+      await authService.saveCachedProfile(optimistic);
+      await offlineActionQueue.enqueue('update_ritea_profile', 'Actualizar expediente RITEA', {
+        taxpayerId,
+        data,
+        localKycUri: options?.localKycUri || null,
+        localKycMime: options?.localKycMime || null,
+      });
+      return { ...optimistic, _queuedOffline: true };
     };
-    await authService.saveCachedProfile(formatted);
-    return formatted;
+
+    if (!(await isDeviceOnline())) return queueIt();
+
+    try {
+      const { data: updated, error } = await supabase
+        .from('taxpayers')
+        .update({
+          ...data,
+          ritea_completed: true,
+          updated_at: new Date().toISOString(),
+        })
+        .eq('id', taxpayerId)
+        .select()
+        .single();
+
+      if (error) {
+        if (isNetworkError(error)) return queueIt();
+        throw error;
+      }
+      const formatted: UserProfile = {
+        ...(updated as UserProfile),
+        name: (updated as any).full_name,
+        credit_balance: Number((updated as any).credit_balance) || 0,
+        assigned_debt: Number((updated as any).assigned_debt) || 0,
+      };
+      await authService.saveCachedProfile(formatted);
+      return formatted;
+    } catch (err) {
+      if (isNetworkError(err)) return queueIt();
+      throw err;
+    }
   },
 
-  /** Actualiza datos básicos del propio perfil (usado por Admin y usuarios) */
-  async updateOwnProfile(taxpayerId: string, data: Partial<UserProfile>) {
-    const { data: updated, error } = await supabase
-      .from('taxpayers')
-      .update({
-        full_name: data.full_name,
-        razon_social: data.full_name,
-        phone_area_code: data.phone_area_code,
-        phone_number: data.phone_number,
-        municipio: data.municipio,
-        direccion_fiscal: data.direccion_fiscal,
+  /** Actualiza datos básicos del propio perfil (usado por Admin y usuarios, con soporte offline) */
+  async updateOwnProfile(
+    taxpayerId: string,
+    data: Partial<UserProfile>
+  ): Promise<UserProfile & { _queuedOffline?: boolean }> {
+    const queueIt = async () => {
+      const cached = (await authService.getCachedProfile()) || ({} as UserProfile);
+      const optimistic: UserProfile = {
+        ...cached,
+        ...data,
+        id: taxpayerId,
+        full_name: data.full_name || cached.full_name,
+        razon_social: data.full_name || cached.razon_social,
+        name: data.full_name || cached.name,
         updated_at: new Date().toISOString(),
-      })
-      .eq('id', taxpayerId)
-      .select()
-      .single();
-
-    if (error) throw error;
-    const formatted: UserProfile = {
-      ...(updated as UserProfile),
-      name: (updated as any).full_name,
-      credit_balance: Number((updated as any).credit_balance) || 0,
-      assigned_debt: Number((updated as any).assigned_debt) || 0,
+      };
+      await authService.saveCachedProfile(optimistic);
+      await offlineActionQueue.enqueue('update_own_profile', 'Actualizar perfil de usuario', {
+        taxpayerId,
+        data,
+      });
+      return { ...optimistic, _queuedOffline: true };
     };
-    await authService.saveCachedProfile(formatted);
-    return formatted;
+
+    if (!(await isDeviceOnline())) return queueIt();
+
+    try {
+      const { data: updated, error } = await supabase
+        .from('taxpayers')
+        .update({
+          full_name: data.full_name,
+          razon_social: data.full_name,
+          phone_area_code: data.phone_area_code,
+          phone_number: data.phone_number,
+          municipio: data.municipio,
+          direccion_fiscal: data.direccion_fiscal,
+          updated_at: new Date().toISOString(),
+        })
+        .eq('id', taxpayerId)
+        .select()
+        .single();
+
+      if (error) {
+        if (isNetworkError(error)) return queueIt();
+        throw error;
+      }
+      const formatted: UserProfile = {
+        ...(updated as UserProfile),
+        name: (updated as any).full_name,
+        credit_balance: Number((updated as any).credit_balance) || 0,
+        assigned_debt: Number((updated as any).assigned_debt) || 0,
+      };
+      await authService.saveCachedProfile(formatted);
+      return formatted;
+    } catch (err) {
+      if (isNetworkError(err)) return queueIt();
+      throw err;
+    }
   },
 
   /** Cambia la contraseña verificando primero la contraseña actual */

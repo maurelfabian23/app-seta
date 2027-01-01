@@ -46,6 +46,7 @@ export default function PerfilRiteaScreen() {
   const [representanteLegal, setRepresentanteLegal] = useState(profile?.representante_legal || '');
   const [cedulaRepresentante, setCedulaRepresentante] = useState(profile?.cedula_representante || '');
   const [rifDocumentUrl, setRifDocumentUrl] = useState<string | null>(profile?.rif_document_url || null);
+  const [localKycMime, setLocalKycMime] = useState<string | null>(null);
   const [uploadingDoc, setUploadingDoc] = useState(false);
   const [loading, setLoading] = useState(false);
 
@@ -71,18 +72,51 @@ export default function PerfilRiteaScreen() {
     if (!profile?.id) return;
     setUploadingDoc(true);
     try {
+      const { isDeviceOnline, isNetworkError } = await import('@/src/services/offlineActionQueue');
+      if (!(await isDeviceOnline())) {
+        setRifDocumentUrl(uri);
+        setLocalKycMime(mimeType);
+        showAlert(
+          'Documento guardado localmente',
+          'Sin conexión. La imagen KYC se subirá automáticamente al guardar tu expediente y reconectarte.'
+        );
+        return;
+      }
+
       const response = await fetch(uri);
       const blob = await response.blob();
       const fileName = `kyc_${profile.id}_${Date.now()}.jpg`;
       const { error } = await supabase.storage
         .from('kyc_documents')
         .upload(fileName, blob, { contentType: mimeType, upsert: true });
-      if (error) throw error;
+      if (error) {
+        if (isNetworkError(error)) {
+          setRifDocumentUrl(uri);
+          setLocalKycMime(mimeType);
+          showAlert(
+            'Documento guardado localmente',
+            'Sin conexión estable. La imagen KYC se subirá automáticamente al reconectarte.'
+          );
+          return;
+        }
+        throw error;
+      }
       const { data } = supabase.storage.from('kyc_documents').getPublicUrl(fileName);
       setRifDocumentUrl(data.publicUrl);
+      setLocalKycMime(null);
       showAlert('Documento cargado', 'Imagen del documento KYC guardada correctamente.');
     } catch (err: any) {
-      showAlert('Error al subir', err.message || 'No se pudo cargar el documento.');
+      const { isNetworkError } = await import('@/src/services/offlineActionQueue');
+      if (isNetworkError(err)) {
+        setRifDocumentUrl(uri);
+        setLocalKycMime(mimeType);
+        showAlert(
+          'Documento guardado localmente',
+          'Sin conexión. La imagen KYC se subirá automáticamente al reconectarte.'
+        );
+      } else {
+        showAlert('Error al subir', err.message || 'No se pudo cargar el documento.');
+      }
     } finally {
       setUploadingDoc(false);
     }
@@ -110,24 +144,33 @@ export default function PerfilRiteaScreen() {
         return;
       }
       const v = validation.data;
+      const isLocalUri = Boolean(v.rif_document_url && !v.rif_document_url.startsWith('http'));
       setLoading(true);
       try {
-        const updated = await authService.updateRiteaProfile(profile.id, {
-          full_name: v.razon_social,
-          razon_social: v.razon_social,
-          phone_area_code: v.phone_area_code,
-          phone_number: v.phone_number,
-          municipio: v.municipio,
-          parroquia: v.parroquia,
-          direccion_fiscal: v.direccion_fiscal,
-          representante_legal: isJuridico ? v.representante_legal : null,
-          cedula_representante: isJuridico ? v.cedula_representante : null,
-          rif_document_url: v.rif_document_url,
-        });
+        const updated = await authService.updateRiteaProfile(
+          profile.id,
+          {
+            full_name: v.razon_social,
+            razon_social: v.razon_social,
+            phone_area_code: v.phone_area_code,
+            phone_number: v.phone_number,
+            municipio: v.municipio,
+            parroquia: v.parroquia,
+            direccion_fiscal: v.direccion_fiscal,
+            representante_legal: isJuridico ? v.representante_legal : null,
+            cedula_representante: isJuridico ? v.cedula_representante : null,
+            rif_document_url: v.rif_document_url,
+          },
+          isLocalUri ? { localKycUri: v.rif_document_url, localKycMime } : undefined
+        );
         setProfile(updated);
-        showAlert('Expediente actualizado', 'Tus datos RITEA se guardaron y fueron enviados para verificación.', [
-          { text: 'Aceptar', onPress: () => router.back() },
-        ]);
+        showAlert(
+          updated._queuedOffline ? 'Guardado en cola sin conexión' : 'Expediente actualizado',
+          updated._queuedOffline
+            ? 'Tus cambios del expediente RITEA se guardaron localmente y se enviarán automáticamente al reconectarte.'
+            : 'Tus datos RITEA se guardaron y fueron enviados para verificación.',
+          [{ text: 'Aceptar', onPress: () => router.back() }]
+        );
       } catch (err: any) {
         showAlert('Error', err.message || 'No se pudo actualizar el expediente.');
       } finally {

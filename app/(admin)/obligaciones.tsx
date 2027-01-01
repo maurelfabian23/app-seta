@@ -220,10 +220,17 @@ export default function AdminObligacionesScreen() {
         });
         setCreateOpen(false);
         setSelectedConceptId(''); setConcept(''); setAmount(''); setPeriod(''); setReferenceCode(''); setRegisterPaymentNow(false);
-        showAlert(
-          registerPaymentNow ? 'Obligación y pago in situ registrados' : 'Obligación creada',
-          `Planilla ${res.planilla_code} emitida correctamente.`
-        );
+        if ((res as any)?._queuedOffline) {
+          showAlert(
+            'Guardado en cola sin conexión',
+            'La emisión de la obligación quedó en cola local y se registrará automáticamente al reconectarte.'
+          );
+        } else {
+          showAlert(
+            registerPaymentNow ? 'Obligación y pago in situ registrados' : 'Obligación creada',
+            `Planilla ${res.planilla_code} emitida correctamente.`
+          );
+        }
         setPage(1);
         await queryClient.invalidateQueries({ queryKey: ['admin-obligaciones'] });
         await queryClient.invalidateQueries({ queryKey: ['admin-dashboard'] });
@@ -245,9 +252,14 @@ export default function AdminObligacionesScreen() {
     }
     setSaving(true);
     try {
-      await obligationService.applyLateFee(manageObl.id, fee, dueISO);
+      const res = await obligationService.applyLateFee(manageObl.id, fee, dueISO);
       setManageObl(null);
-      showAlert('Actualizado', 'Se aplicó el recargo o prórroga y se notificó al contribuyente.');
+      showAlert(
+        (res as any)?._queuedOffline ? 'Guardado en cola sin conexión' : 'Actualizado',
+        (res as any)?._queuedOffline
+          ? 'El recargo o prórroga se guardó localmente y se aplicará automáticamente al reconectarte.'
+          : 'Se aplicó el recargo o prórroga y se notificó al contribuyente.'
+      );
       await queryClient.invalidateQueries({ queryKey: ['admin-obligaciones'] });
       await queryClient.invalidateQueries({ queryKey: ['admin-dashboard'] });
     } catch (err: any) {
@@ -265,7 +277,13 @@ export default function AdminObligacionesScreen() {
         style: 'destructive',
         onPress: async () => {
           try {
-            await obligationService.cancelObligation(obl.id);
+            const res = await obligationService.cancelObligation(obl.id);
+            if (res?._queuedOffline) {
+              showAlert(
+                'Guardado en cola sin conexión',
+                `La anulación de ${obl.planilla_code} se guardó localmente y se sincronizará al reconectarte.`
+              );
+            }
             await queryClient.invalidateQueries({ queryKey: ['admin-obligaciones'] });
             await queryClient.invalidateQueries({ queryKey: ['admin-dashboard'] });
           } catch (e: any) {

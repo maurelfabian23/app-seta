@@ -92,7 +92,12 @@ export default function AdminTarifasScreen() {
         const upd = await taxService.updateBcvRate(val.data.bcv_rate, profile?.id);
         setSettings(upd);
         setBcvInput(String(upd.bcv_rate));
-        showAlert('Tasa actualizada', `Nueva tasa oficial BCV/TCMMV: Bs. ${upd.bcv_rate.toFixed(4)}`);
+        showAlert(
+          upd._queuedOffline ? 'Guardado en cola sin conexión' : 'Tasa actualizada',
+          upd._queuedOffline
+            ? `La nueva tasa BCV (Bs. ${upd.bcv_rate.toFixed(4)}) se aplicó localmente y se sincronizará al reconectarte.`
+            : `Nueva tasa oficial BCV/TCMMV: Bs. ${upd.bcv_rate.toFixed(4)}`
+        );
       } catch (err: any) {
         showAlert('Error', err.message);
       } finally {
@@ -204,11 +209,21 @@ export default function AdminTarifasScreen() {
           formula_variables: calcType === 'formula' ? variables : [],
         };
         if (editingItem) {
-          await taxService.updateCatalogItem(editingItem.id, payload);
-          showAlert('Concepto actualizado', 'El cambio quedó registrado en el historial de auditoría del concepto.');
+          const upd = await taxService.updateCatalogItem(editingItem.id, payload);
+          showAlert(
+            upd._queuedOffline ? 'Guardado en cola sin conexión' : 'Concepto actualizado',
+            upd._queuedOffline
+              ? 'El cambio del concepto se aplicó localmente y se sincronizará al reconectarte.'
+              : 'El cambio quedó registrado en el historial de auditoría del concepto.'
+          );
         } else {
-          await taxService.createCatalogItem(payload);
-          showAlert('Concepto creado', 'El nuevo concepto tributario está disponible.');
+          const created = await taxService.createCatalogItem(payload);
+          showAlert(
+            created._queuedOffline ? 'Guardado en cola sin conexión' : 'Concepto creado',
+            created._queuedOffline
+              ? 'El nuevo concepto se guardó localmente y se sincronizará al reconectarte.'
+              : 'El nuevo concepto tributario está disponible.'
+          );
         }
         setEditorOpen(false);
         loadData();

@@ -1,39 +1,41 @@
 // app/(fiscal)/index.tsx
-import React, { useState, useEffect } from 'react';
-import { View, Text, ScrollView, RefreshControl, Platform, StatusBar } from 'react-native';
+import React, { useState } from 'react';
+import { View, Text, ScrollView, RefreshControl } from 'react-native';
 import { useRouter } from 'expo-router';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useQuery } from '@tanstack/react-query';
 import { useAuthStore } from '@/src/stores/authStore';
+import { useStatusBarTop } from '@/src/hooks/useStatusBarTop';
 import { authService } from '@/src/services/auth';
 import { supabase } from '@/src/services/supabase';
+import { fiscalOfflineCache } from '@/src/services/fiscalOfflineCache';
 import { ActionButton } from '@/src/components/ActionButton';
 import { SetaIcon } from '@/src/components/SetaIcon';
 
 export default function FiscalDashboardScreen() {
   const router = useRouter();
-  const insets = useSafeAreaInsets();
-  const statusBarTop =
-    insets.top > 0 ? insets.top : Platform.OS === 'android' ? StatusBar.currentHeight ?? 0 : 0;
+  const statusBarTop = useStatusBarTop();
   const { profile } = useAuthStore();
   const [refreshing, setRefreshing] = useState(false);
-  const [inspectionsCount, setInspectionsCount] = useState(0);
 
-  const fetchFiscalData = async () => {
-    if (!profile?.id) return;
-    try {
-      const { count } = await supabase
-        .from('inspections')
-        .select('*', { count: 'exact', head: true })
-        .eq('inspector_id', profile.id);
-      setInspectionsCount(count || 0);
-    } catch (err) {
-      console.warn('Error cargando fiscal:', err);
-    }
-  };
+  const { data: fiscalStats, refetch } = useQuery({
+    queryKey: ['fiscal-dashboard', profile?.id],
+    enabled: Boolean(profile?.id),
+    queryFn: async () => {
+      const [{ count }, cachedCount] = await Promise.all([
+        supabase
+          .from('inspections')
+          .select('*', { count: 'exact', head: true })
+          .eq('inspector_id', profile!.id),
+        fiscalOfflineCache.refreshDirectory(),
+      ]);
+      return {
+        inspectionsCount: count || 0,
+        cachedTaxpayersCount: cachedCount || (await fiscalOfflineCache.getCount()),
+      };
+    },
+  });
 
-  useEffect(() => {
-    fetchFiscalData();
-  }, [profile?.id]);
+  const inspectionsCount = fiscalStats?.inspectionsCount ?? 0;
 
   return (
     <View className="flex-1 bg-[#0B1120]" style={{ paddingTop: statusBarTop }}>
@@ -51,7 +53,7 @@ export default function FiscalDashboardScreen() {
             refreshing={refreshing}
             onRefresh={async () => {
               setRefreshing(true);
-              await fetchFiscalData();
+              await refetch();
               setRefreshing(false);
             }}
             tintColor="#f59e0b"

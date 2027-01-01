@@ -65,7 +65,12 @@ export default function AdminPerfilScreen() {
           direccion_fiscal: direccion.trim(),
         });
         setProfile(updated);
-        showAlert('Perfil actualizado', 'Tus datos de administrador se guardaron.');
+        showAlert(
+          updated._queuedOffline ? 'Guardado en cola sin conexión' : 'Perfil actualizado',
+          updated._queuedOffline
+            ? 'Tus datos de administrador se guardaron localmente y se sincronizarán al reconectarte.'
+            : 'Tus datos de administrador se guardaron.'
+        );
       } catch (err: any) {
         showAlert('Error', err.message || 'No se pudo actualizar el perfil.');
       } finally {

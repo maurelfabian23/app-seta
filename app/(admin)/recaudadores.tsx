@@ -12,6 +12,7 @@ import {
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
+import { useQuery } from '@tanstack/react-query';
 import { ScreenHeader } from '@/src/components/ScreenHeader';
 import { IdentityDocInput } from '@/src/components/IdentityDocInput';
 import { PhoneInput } from '@/src/components/PhoneInput';
@@ -33,11 +34,9 @@ export default function AdminRecaudadoresScreen() {
   const kb = useKeyboardAvoidance();
   const modalKb = useKeyboardAvoidance(true);
   const { runGuarded } = useRateLimit(2000);
-  const [items, setItems] = useState<UserProfile[]>([]);
-  const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState('');
-  const [loading, setLoading] = useState(true);
+  const [appliedSearch, setAppliedSearch] = useState('');
   const [modalOpen, setModalOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const [togglingId, setTogglingId] = useState<string | null>(null);
@@ -55,38 +54,46 @@ export default function AdminRecaudadoresScreen() {
   const [badgeNumber, setBadgeNumber] = useState('');
   const pageSize = 10;
 
-  const loadCollectors = useCallback(async (targetPage = page) => {
-    setLoading(true);
-    try {
-      const res = await adminService.getTaxpayersPaginated({
+  const { data: collectorsRes, isLoading: loading, refetch } = useQuery({
+    queryKey: ['admin-recaudadores', appliedSearch, page],
+    queryFn: () =>
+      adminService.getTaxpayersPaginated({
         role: 'collectors',
-        search,
-        page: targetPage,
+        search: appliedSearch,
+        page,
         pageSize,
-      });
-      setItems(res.items || []);
-      setTotal(res.total || 0);
-      setPage(res.page || targetPage);
-    } catch (err: any) {
-      showAlert('Error', err.message || 'No se pudieron cargar los recaudadores.');
-    } finally {
-      setLoading(false);
-    }
-  }, [search, page]);
+      }),
+  });
 
-  useEffect(() => {
-    loadCollectors(1);
-  }, []);
+  const items = collectorsRes?.items || [];
+  const total = collectorsRes?.total || 0;
+
+  const loadCollectors = useCallback(
+    (targetPage = page) => {
+      const nextSearch = search.trim();
+      const sameParams = targetPage === page && nextSearch === appliedSearch;
+      setAppliedSearch(nextSearch);
+      setPage(targetPage);
+      if (sameParams) refetch();
+    },
+    [search, page, appliedSearch, refetch]
+  );
 
   const handleToggle = async (u: UserProfile) => {
     setTogglingId(u.id);
     try {
-      await adminService.toggleCollectorStatus(u.id, !u.is_active);
+      const res = await adminService.toggleCollectorStatus(u.id, !u.is_active);
       showAlert(
-        u.is_active ? 'Cuenta desactivada' : 'Cuenta activada',
-        `${u.full_name} quedó ${u.is_active ? 'inactivo' : 'activo'}.`
+        (res as any)?._queuedOffline
+          ? 'Guardado en cola sin conexión'
+          : u.is_active
+          ? 'Cuenta desactivada'
+          : 'Cuenta activada',
+        (res as any)?._queuedOffline
+          ? `El cambio de estatus de ${u.full_name} se guardó localmente y se aplicará al reconectarte.`
+          : `${u.full_name} quedó ${u.is_active ? 'inactivo' : 'activo'}.`
       );
-      loadCollectors(page);
+      if (!(res as any)?._queuedOffline) refetch();
     } catch (err: any) {
       showAlert('Error', err.message || 'No se pudo actualizar el estatus.');
     } finally {

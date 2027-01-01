@@ -10,11 +10,15 @@ import NetInfo from '@react-native-community/netinfo';
 import { isSupabaseConfigured, supabase } from '@/src/services/supabase';
 import { useAuthStore } from '@/src/stores/authStore';
 import { authService } from '@/src/services/auth';
-import { offlineSyncService } from '@/src/services/offlineSyncService';
+import { offlineSyncService, subscribePaymentQueue } from '@/src/services/offlineSyncService';
+import { offlineActionQueue, subscribeOfflineQueue } from '@/src/services/offlineActionQueue';
 import { notificationService } from '@/src/services/notificationService';
 import { hydrateQueryCache, schedulePersistQueryCache, queryClient } from '@/src/lib/queryClient';
 import { SetaLogo } from '@/src/components/SetaLogo';
 import { SetaIcon } from '@/src/components/SetaIcon';
+import { AppAlertModal } from '@/src/components/AppAlertModal';
+import { OfflineQueueModal } from '@/src/components/OfflineQueueModal';
+import { TopBannerInsetContext, useRawStatusBarTop } from '@/src/hooks/useStatusBarTop';
 import { showAlert } from '@/src/utils/alert';
 
 try {
@@ -69,12 +73,96 @@ class AppErrorBoundary extends React.Component<
   }
 }
 
+function RootLayoutShell({
+  isOffline,
+  isLoading,
+  pendingTotal,
+  pendingFailed,
+  onOpenQueue,
+}: {
+  isOffline: boolean;
+  isLoading: boolean;
+  pendingTotal: number;
+  pendingFailed: number;
+  onOpenQueue: () => void;
+}) {
+  const rawStatusBarTop = useRawStatusBarTop();
+  const hasTopBanner = !isSupabaseConfigured || isOffline || pendingTotal > 0;
+
+  return (
+    <TopBannerInsetContext.Provider value={hasTopBanner}>
+      <View className="flex-1 bg-[#0B1120]">
+        {hasTopBanner && (
+          <View className="bg-[#0B1120]" style={{ paddingTop: rawStatusBarTop }}>
+            {!isSupabaseConfigured && (
+              <View className="bg-red-700 px-4 py-2 items-center justify-center">
+                <Text className="text-white text-xs font-semibold text-center">
+                  Configuración de servidor incompleta en esta compilación.
+                </Text>
+              </View>
+            )}
+            {isOffline && (
+              <Pressable
+                onPress={pendingTotal > 0 ? onOpenQueue : undefined}
+                accessibilityRole={pendingTotal > 0 ? 'button' : 'text'}
+                className="bg-amber-700 px-4 py-2 flex-row items-center justify-center gap-2"
+              >
+                <SetaIcon name="wifi-off" size={14} color="#ffffff" />
+                <Text className="text-white text-xs font-semibold shrink">
+                  Sin conexión. {pendingTotal > 0 ? `${pendingTotal} operación(es) en cola local.` : 'Caché y cola local activos.'}
+                </Text>
+                {pendingTotal > 0 && (
+                  <View className="bg-black/25 px-2 py-0.5 rounded-md">
+                    <Text className="text-white text-xs font-semibold">Ver cola</Text>
+                  </View>
+                )}
+              </Pressable>
+            )}
+            {!isOffline && pendingTotal > 0 && (
+              <Pressable
+                onPress={onOpenQueue}
+                accessibilityRole="button"
+                className={`${pendingFailed > 0 ? 'bg-red-800' : 'bg-[#071738] border-b border-amber-500/40'} px-4 py-2 flex-row items-center justify-center gap-2`}
+              >
+                <SetaIcon name="sync" size={14} color="#fbbf24" />
+                <Text className="text-white text-xs font-semibold shrink">
+                  {pendingFailed > 0
+                    ? `${pendingFailed} operación(es) con error de sincronización`
+                    : `${pendingTotal} operación(es) pendiente(s) de sincronizar`}
+                </Text>
+                <View className="bg-amber-500/20 border border-amber-500/40 px-2 py-0.5 rounded-md">
+                  <Text className="text-amber-300 text-xs font-semibold">Abrir</Text>
+                </View>
+              </Pressable>
+            )}
+          </View>
+        )}
+        <Stack
+          screenOptions={{
+            headerShown: false,
+            contentStyle: { backgroundColor: '#0B1120' },
+          }}
+        />
+        {isLoading && (
+          <View className="absolute inset-0 bg-[#0B1120] justify-center items-center p-6 z-50">
+            <SetaLogo size="lg" variant="full" />
+            <ActivityIndicator size="large" color="#f59e0b" className="mt-6" />
+          </View>
+        )}
+        <AppAlertModal />
+      </View>
+    </TopBannerInsetContext.Provider>
+  );
+}
+
 function RootLayoutContent() {
   const { session, profile, profileResolved, isLoading, setAuth, setLoading } = useAuthStore();
   const segments = useSegments();
   const router = useRouter();
   const rootNavigationState = useRootNavigationState();
   const [isOffline, setIsOffline] = useState(false);
+  const [pendingSummary, setPendingSummary] = useState({ total: 0, failed: 0 });
+  const [queueModalVisible, setQueueModalVisible] = useState(false);
 
   useEffect(() => {
     if (typeof document !== 'undefined') {
@@ -149,7 +237,15 @@ function RootLayoutContent() {
 
   useEffect(() => {
     let unsubNetState: (() => void) | undefined;
-    let unsubSync: (() => void) | undefined;
+    let unsubActions: (() => void) | undefined;
+    let unsubPayments: (() => void) | undefined;
+
+    const refreshPending = async () => {
+      try {
+        const summary = await offlineActionQueue.getTotalPendingSummary();
+        setPendingSummary({ total: summary.total, failed: summary.failed });
+      } catch (_) {}
+    };
 
     try {
       offlineSyncService.initDatabase();
@@ -157,28 +253,41 @@ function RootLayoutContent() {
       console.warn('Error iniciando BD offline:', err);
     }
 
+    refreshPending();
+    unsubActions = subscribeOfflineQueue(refreshPending);
+    unsubPayments = subscribePaymentQueue(refreshPending);
+
     try {
-      unsubNetState = NetInfo.addEventListener((state) => {
-        setIsOffline(state.isConnected === false);
+      unsubNetState = NetInfo.addEventListener(async (state) => {
+        const offline = state.isConnected === false;
+        setIsOffline(offline);
+
+        if (state.isConnected && state.isInternetReachable !== false) {
+          try {
+            const res = await offlineActionQueue.syncAllOfflineQueues();
+            await refreshPending();
+            if (res.totalSynced > 0) {
+              const detailParts: string[] = [];
+              if (res.syncedPayments > 0) detailParts.push(`${res.syncedPayments} pago(s)`);
+              if (res.syncedActions > 0) detailParts.push(`${res.syncedActions} operación(es)`);
+              showAlert(
+                'Sincronización completada',
+                `Se enviaron ${detailParts.join(' y ')} guardado(s) sin conexión al servidor del SETA.`
+              );
+            }
+          } catch (err) {
+            console.warn('Error sincronizando colas offline:', err);
+          }
+        }
       });
     } catch (err) {
       console.warn('Error listener NetInfo:', err);
     }
 
-    try {
-      unsubSync = offlineSyncService.initOfflineSyncListener((syncedCount) => {
-        showAlert(
-          'Sincronización completada',
-          `Se enviaron ${syncedCount} pago(s) guardados sin conexión al servidor del SETA.`
-        );
-      });
-    } catch (err) {
-      console.warn('Error listener offlineSync:', err);
-    }
-
     return () => {
       unsubNetState?.();
-      unsubSync?.();
+      unsubActions?.();
+      unsubPayments?.();
     };
   }, []);
 
@@ -217,35 +326,17 @@ function RootLayoutContent() {
     <SafeAreaProvider initialMetrics={initialWindowMetrics}>
       <QueryClientProvider client={queryClient}>
         <ExpoStatusBar style="light" />
-        <View className="flex-1 bg-[#0B1120]">
-          {!isSupabaseConfigured && (
-            <View className="bg-red-700 px-4 py-2 items-center justify-center">
-              <Text className="text-white text-xs font-semibold">
-                Configuración de servidor incompleta en esta compilación.
-              </Text>
-            </View>
-          )}
-          {isOffline && (
-            <View className="bg-amber-700 px-4 py-2 flex-row items-center justify-center gap-2">
-              <SetaIcon name="wifi-off" size={14} color="#ffffff" />
-              <Text className="text-white text-xs font-semibold">
-                Sin conexión. Los datos en caché y la cola local siguen activos.
-              </Text>
-            </View>
-          )}
-          <Stack
-            screenOptions={{
-              headerShown: false,
-              contentStyle: { backgroundColor: '#0B1120' },
-            }}
-          />
-          {isLoading && (
-            <View className="absolute inset-0 bg-[#0B1120] justify-center items-center p-6 z-50">
-              <SetaLogo size="lg" variant="full" />
-              <ActivityIndicator size="large" color="#f59e0b" className="mt-6" />
-            </View>
-          )}
-        </View>
+        <RootLayoutShell
+          isOffline={isOffline}
+          isLoading={isLoading}
+          pendingTotal={pendingSummary.total}
+          pendingFailed={pendingSummary.failed}
+          onOpenQueue={() => setQueueModalVisible(true)}
+        />
+        <OfflineQueueModal
+          visible={queueModalVisible}
+          onClose={() => setQueueModalVisible(false)}
+        />
       </QueryClientProvider>
     </SafeAreaProvider>
   );

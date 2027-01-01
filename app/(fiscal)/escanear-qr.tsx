@@ -18,12 +18,13 @@ import { SetaIcon } from '@/src/components/SetaIcon';
 import { supabase } from '@/src/services/supabase';
 import { useAuthStore } from '@/src/stores/authStore';
 import { obligationService } from '@/src/services/obligationService';
+import { fiscalOfflineCache, CachedFiscalTaxpayer } from '@/src/services/fiscalOfflineCache';
+import { isDeviceOnline, isNetworkError, offlineActionQueue } from '@/src/services/offlineActionQueue';
 import { formatBs, getTaxStatusMeta } from '@/src/constants/theme';
 import { decimalAmount, getTodayISO, safeAlphanumeric } from '@/src/utils/inputSanitizers';
 import { showAlert } from '@/src/utils/alert';
 import { useRateLimit } from '@/src/hooks/useRateLimit';
 import { useKeyboardAvoidance } from '@/src/hooks/useKeyboardAvoidance';
-import { UserProfile } from '@/src/types';
 
 export default function EscanearQrScreen() {
   const { profile } = useAuthStore();
@@ -34,9 +35,7 @@ export default function EscanearQrScreen() {
   const [scanned, setScanned] = useState(false);
   const [loading, setLoading] = useState(false);
   const [savingInspection, setSavingInspection] = useState(false);
-  const [taxpayerData, setTaxpayerData] = useState<
-    (UserProfile & { unpaid_obligations_count?: number; unpaid_obligations_total?: number }) | null
-  >(null);
+  const [taxpayerData, setTaxpayerData] = useState<CachedFiscalTaxpayer | null>(null);
   const [modalVisible, setModalVisible] = useState(false);
 
   const [manualDoc, setManualDoc] = useState('');
@@ -48,6 +47,22 @@ export default function EscanearQrScreen() {
   useEffect(() => {
     if (permission && !permission.granted) requestPermission();
   }, [permission]);
+
+  const openTaxpayerModal = (found: CachedFiscalTaxpayer) => {
+    setTaxpayerData(found);
+    const isSolvente =
+      found.tax_status === 'solvente' &&
+      Number(found.unpaid_obligations_total ?? found.assigned_debt ?? 0) === 0;
+    setResultStatus(isSolvente ? 'aprobada' : 'infraccion');
+    setNotes(
+      isSolvente
+        ? 'Inspección satisfactoria: contribuyente solvente.'
+        : 'Contribuyente presenta obligaciones pendientes. Se levanta acta de fiscalización.'
+    );
+    setFineAmount('0');
+    setCreateFineObligation(false);
+    setModalVisible(true);
+  };
 
   const verifyIdentifier = async (rawData: string) => {
     if (loading) return;
@@ -61,23 +76,49 @@ export default function EscanearQrScreen() {
           lookupKey = parsed.uid || parsed.id || parsed.doc || lookupKey;
         } catch (_) {}
       }
-      const { data: rpcData, error } = await supabase.rpc('verify_taxpayer_qr', {
-        p_identifier: lookupKey,
-      });
-      if (error || !rpcData) {
-        throw new Error('Contribuyente no encontrado en el registro RITEA.');
+
+      const online = await isDeviceOnline();
+      if (!online) {
+        const localMatch = await fiscalOfflineCache.findLocal(lookupKey);
+        if (!localMatch) {
+          throw new Error(
+            'Sin conexión y este contribuyente no está en el directorio local descargado.'
+          );
+        }
+        openTaxpayerModal(localMatch);
+        return;
       }
-      setTaxpayerData(rpcData as any);
-      const isSolvente = rpcData.tax_status === 'solvente' && Number(rpcData.unpaid_obligations_total || 0) === 0;
-      setResultStatus(isSolvente ? 'aprobada' : 'infraccion');
-      setNotes(
-        isSolvente
-          ? 'Inspección satisfactoria: contribuyente solvente.'
-          : 'Contribuyente presenta obligaciones pendientes. Se levanta acta de fiscalización.'
-      );
-      setFineAmount('0');
-      setCreateFineObligation(false);
-      setModalVisible(true);
+
+      try {
+        const { data: rpcData, error } = await supabase.rpc('verify_taxpayer_qr', {
+          p_identifier: lookupKey,
+        });
+        if (error) {
+          if (isNetworkError(error)) {
+            const localMatch = await fiscalOfflineCache.findLocal(lookupKey);
+            if (localMatch) {
+              openTaxpayerModal(localMatch);
+              return;
+            }
+          }
+          throw new Error('Contribuyente no encontrado en el registro RITEA.');
+        }
+        if (!rpcData) {
+          throw new Error('Contribuyente no encontrado en el registro RITEA.');
+        }
+        const resolved = rpcData as CachedFiscalTaxpayer;
+        await fiscalOfflineCache.upsertTaxpayer(resolved);
+        openTaxpayerModal(resolved);
+      } catch (innerErr: any) {
+        if (isNetworkError(innerErr)) {
+          const localMatch = await fiscalOfflineCache.findLocal(lookupKey);
+          if (localMatch) {
+            openTaxpayerModal(localMatch);
+            return;
+          }
+        }
+        throw innerErr;
+      }
     } catch (err: any) {
       showAlert('Verificación fallida', err.message || 'No se pudo verificar el código QR.', [
         { text: 'Reintentar', onPress: () => setScanned(false) },
@@ -96,8 +137,46 @@ export default function EscanearQrScreen() {
         return;
       }
 
+      const issuedAtISO = getTodayISO();
+      const dueDateISO = getTodayISO(15);
+
+      const queueInspection = async () => {
+        await offlineActionQueue.enqueue(
+          'record_fiscal_inspection',
+          `Acta fiscal: ${taxpayerData.full_name}`,
+          {
+            inspectorId: profile.id,
+            taxpayerId: taxpayerData.id,
+            resultStatus,
+            notes: notes.trim(),
+            fineAmount: fineNum,
+            createFineObligation,
+            issuedAtISO,
+            dueDateISO,
+          }
+        );
+        showAlert(
+          'Acta guardada en cola sin conexión',
+          'El acta de fiscalización se guardó en tu dispositivo y se enviará automáticamente al reconectarte.',
+          [
+            {
+              text: 'Aceptar',
+              onPress: () => {
+                setModalVisible(false);
+                setScanned(false);
+              },
+            },
+          ]
+        );
+      };
+
       setSavingInspection(true);
       try {
+        if (!(await isDeviceOnline())) {
+          await queueInspection();
+          return;
+        }
+
         let obligationId: string | null = null;
         if (resultStatus === 'infraccion' && createFineObligation && fineNum > 0) {
           const res = await obligationService.createObligationAdmin({
@@ -105,11 +184,15 @@ export default function EscanearQrScreen() {
             category: 'multa',
             concept: `Acta de fiscalización: ${notes.trim().slice(0, 140)}`,
             amount: fineNum,
-            issuedAtISO: getTodayISO(),
-            dueDateISO: getTodayISO(15),
+            issuedAtISO,
+            dueDateISO,
             registerPaymentNow: false,
           });
-          obligationId = res?.obligation_id || null;
+          if ((res as any)?._queuedOffline) {
+            await queueInspection();
+            return;
+          }
+          obligationId = (res as any)?.obligation_id || null;
         }
 
         const { error } = await supabase.from('inspections').insert({
@@ -120,7 +203,13 @@ export default function EscanearQrScreen() {
           fine_amount: fineNum,
           obligation_id: obligationId,
         });
-        if (error) throw error;
+        if (error) {
+          if (isNetworkError(error)) {
+            await queueInspection();
+            return;
+          }
+          throw error;
+        }
 
         showAlert('Acta registrada', 'El acta de fiscalización fue guardada.', [
           {
@@ -132,7 +221,11 @@ export default function EscanearQrScreen() {
           },
         ]);
       } catch (err: any) {
-        showAlert('Error', err.message || 'No se pudo registrar el acta.');
+        if (isNetworkError(err)) {
+          await queueInspection();
+        } else {
+          showAlert('Error', err.message || 'No se pudo registrar el acta.');
+        }
       } finally {
         setSavingInspection(false);
       }

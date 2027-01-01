@@ -32,6 +32,22 @@ export interface EnqueueResult {
 
 const OFFLINE_QUEUE_KEY = '@seta_pending_payments_queue_v2';
 let isSyncing = false;
+const paymentQueueListeners = new Set<() => void>();
+
+function notifyPaymentQueueListeners() {
+  paymentQueueListeners.forEach((fn) => {
+    try {
+      fn();
+    } catch (_) {}
+  });
+}
+
+export function subscribePaymentQueue(listener: () => void): () => void {
+  paymentQueueListeners.add(listener);
+  return () => {
+    paymentQueueListeners.delete(listener);
+  };
+}
 
 async function readQueue(): Promise<PendingPaymentQueueItem[]> {
   try {
@@ -51,6 +67,7 @@ async function writeQueue(queue: PendingPaymentQueueItem[]): Promise<void> {
   } catch (err) {
     console.warn('Error guardando cola offline en AsyncStorage:', err);
   }
+  notifyPaymentQueueListeners();
 }
 
 async function updateItemStatus(

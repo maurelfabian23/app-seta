@@ -13,6 +13,7 @@ import {
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
+import { useQuery } from '@tanstack/react-query';
 import { ScreenHeader } from '@/src/components/ScreenHeader';
 import { IdentityDocInput } from '@/src/components/IdentityDocInput';
 import { PhoneInput } from '@/src/components/PhoneInput';
@@ -51,12 +52,10 @@ export default function AdminUsuariosScreen() {
   const kb = useKeyboardAvoidance();
   const modalKb = useKeyboardAvoidance(true);
   const { runGuarded } = useRateLimit(2000);
-  const [users, setUsers] = useState<UserProfile[]>([]);
-  const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState('');
+  const [appliedSearch, setAppliedSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
-  const [loading, setLoading] = useState(true);
 
   // Modal Expediente 3 pestañas
   const [selectedUser, setSelectedUser] = useState<UserProfile | null>(null);
@@ -86,28 +85,34 @@ export default function AdminUsuariosScreen() {
 
   const pageSize = 10;
 
-  const loadUsers = useCallback(async (targetPage = page) => {
-    setLoading(true);
-    try {
-      const res = await adminService.getTaxpayersPaginated({
+  const { data: usersRes, isLoading: loading, refetch } = useQuery({
+    queryKey: ['admin-usuarios', statusFilter, appliedSearch, page],
+    queryFn: () =>
+      adminService.getTaxpayersPaginated({
         role: 'all',
         status: statusFilter,
-        search,
-        page: targetPage,
+        search: appliedSearch,
+        page,
         pageSize,
-      });
-      setUsers(res.items || []);
-      setTotal(res.total || 0);
-      setPage(res.page || targetPage);
-    } catch (err: any) {
-      showAlert('Error', err.message || 'No se pudieron cargar los contribuyentes.');
-    } finally {
-      setLoading(false);
-    }
-  }, [statusFilter, search, page]);
+      }),
+  });
+
+  const users = usersRes?.items || [];
+  const total = usersRes?.total || 0;
+
+  const loadUsers = useCallback(
+    (targetPage = page) => {
+      const nextSearch = search.trim();
+      const sameParams = targetPage === page && nextSearch === appliedSearch;
+      setAppliedSearch(nextSearch);
+      setPage(targetPage);
+      if (sameParams) refetch();
+    },
+    [search, page, appliedSearch, refetch]
+  );
 
   useEffect(() => {
-    loadUsers(1);
+    setPage(1);
   }, [statusFilter]);
 
   const openExpediente = (u: UserProfile) => {
@@ -154,11 +159,16 @@ export default function AdminUsuariosScreen() {
     if (!selectedUser) return;
     setBusyAction(true);
     try {
-      await adminService.updateTaxpayerStatus(selectedUser.id, status);
+      const res = await adminService.updateTaxpayerStatus(selectedUser.id, status);
       const upd = { ...selectedUser, tax_status: status, is_active: status !== 'inactivo' };
       setSelectedUser(upd);
-      setUsers((prev) => prev.map((x) => (x.id === upd.id ? upd : x)));
-      showAlert('Estatus actualizado', `El contribuyente ahora figura como: ${status}.`);
+      showAlert(
+        res?._queuedOffline ? 'Guardado en cola sin conexión' : 'Estatus actualizado',
+        res?._queuedOffline
+          ? `El cambio a "${status}" quedó en cola local y se sincronizará al reconectarte.`
+          : `El contribuyente ahora figura como: ${status}.`
+      );
+      if (!res?._queuedOffline) refetch();
     } catch (err: any) {
       showAlert('Error', err.message);
     } finally {
@@ -170,11 +180,16 @@ export default function AdminUsuariosScreen() {
     if (!selectedUser) return;
     setBusyAction(true);
     try {
-      await adminService.reviewTaxpayerKyc(selectedUser.id, status, isVerified);
+      const res = await adminService.reviewTaxpayerKyc(selectedUser.id, status, isVerified);
       const upd = { ...selectedUser, tax_status: status, is_verified: isVerified, ritea_completed: isVerified };
       setSelectedUser(upd);
-      setUsers((prev) => prev.map((x) => (x.id === upd.id ? upd : x)));
-      showAlert(isVerified ? 'KYC aprobado' : 'KYC rechazado', 'El estado de verificación fue actualizado.');
+      showAlert(
+        res?._queuedOffline ? 'Guardado en cola sin conexión' : isVerified ? 'KYC aprobado' : 'KYC rechazado',
+        res?._queuedOffline
+          ? 'La revisión KYC se guardó localmente y se sincronizará al reconectarte.'
+          : 'El estado de verificación fue actualizado.'
+      );
+      if (!res?._queuedOffline) refetch();
     } catch (err: any) {
       showAlert('Error', err.message);
     } finally {
@@ -191,11 +206,16 @@ export default function AdminUsuariosScreen() {
     }
     setBusyAction(true);
     try {
-      await adminService.assignDebt(selectedUser.id, amt, debtDescription.trim());
+      const res = await adminService.assignDebt(selectedUser.id, amt, debtDescription.trim());
       const upd = { ...selectedUser, assigned_debt: amt, debt_description: debtDescription.trim(), tax_status: (amt > 0 ? 'deudor' : 'solvente') as TaxStatus };
       setSelectedUser(upd);
-      setUsers((prev) => prev.map((x) => (x.id === upd.id ? upd : x)));
-      showAlert(amt > 0 ? 'Deuda asignada' : 'Deuda eliminada', `Deuda manual fijada en ${formatBs(amt)}.`);
+      showAlert(
+        res?._queuedOffline ? 'Guardado en cola sin conexión' : amt > 0 ? 'Deuda asignada' : 'Deuda eliminada',
+        res?._queuedOffline
+          ? `La asignación de deuda (${formatBs(amt)}) quedó en cola local y se sincronizará al reconectarte.`
+          : `Deuda manual fijada en ${formatBs(amt)}.`
+      );
+      if (!res?._queuedOffline) refetch();
     } catch (err: any) {
       showAlert('Error', err.message);
     } finally {
@@ -209,13 +229,29 @@ export default function AdminUsuariosScreen() {
     try {
       if (action === 'approve') {
         const res = await adminService.approvePayment(paymentId);
-        showAlert('Pago aprobado', `Comprobante: ${res.receipt_serial}${Number(res.credit_generated) > 0 ? `\nSaldo a favor acreditado: ${formatBs(res.credit_generated)}` : ''}`);
+        showAlert(
+          res._queuedOffline ? 'Guardado en cola sin conexión' : 'Pago aprobado',
+          res._queuedOffline
+            ? 'La aprobación del pago quedó en cola local y se aplicará al reconectarte.'
+            : `Comprobante: ${res.receipt_serial}${Number(res.credit_generated) > 0 ? `\nSaldo a favor acreditado: ${formatBs(res.credit_generated)}` : ''}`
+        );
+        if (!res._queuedOffline) {
+          await loadPaymentsHistory(selectedUser.id);
+          refetch();
+        }
       } else {
-        await adminService.rejectPayment(paymentId, 'Rechazado desde expediente del contribuyente.');
-        showAlert('Pago rechazado', 'Se notificó al contribuyente.');
+        const res = await adminService.rejectPayment(paymentId, 'Rechazado desde expediente del contribuyente.');
+        showAlert(
+          (res as any)?._queuedOffline ? 'Guardado en cola sin conexión' : 'Pago rechazado',
+          (res as any)?._queuedOffline
+            ? 'El rechazo del pago quedó en cola local y se enviará al reconectarte.'
+            : 'Se notificó al contribuyente.'
+        );
+        if (!(res as any)?._queuedOffline) {
+          await loadPaymentsHistory(selectedUser.id);
+          refetch();
+        }
       }
-      await loadPaymentsHistory(selectedUser.id);
-      loadUsers(page);
     } catch (err: any) {
       showAlert('Error', err.message);
     } finally {
@@ -245,7 +281,7 @@ export default function AdminUsuariosScreen() {
       const v = validation.data;
       setBusyAction(true);
       try {
-        await adminService.createInsituTaxpayer({
+        const res = await adminService.createInsituTaxpayer({
           doc_type: v.doc_type,
           doc_number: v.doc_number,
           full_name: v.full_name,
@@ -260,8 +296,13 @@ export default function AdminUsuariosScreen() {
         });
         setInsituOpen(false);
         setInDocNumber(''); setInName(''); setInPhone(''); setInParroquia(''); setInAddress(''); setInEmail(''); setInRepName(''); setInRepDoc('');
-        showAlert('Contribuyente in situ creado', 'Ya puedes asignarle obligaciones y cobros sin cuenta de correo ni contraseña.');
-        loadUsers(1);
+        showAlert(
+          (res as any)?._queuedOffline ? 'Guardado en cola sin conexión' : 'Contribuyente in situ creado',
+          (res as any)?._queuedOffline
+            ? 'El registro in situ quedó en cola local y se creará automáticamente al reconectarte.'
+            : 'Ya puedes asignarle obligaciones y cobros sin cuenta de correo ni contraseña.'
+        );
+        if (!(res as any)?._queuedOffline) loadUsers(1);
       } catch (err: any) {
         showAlert('Error', err.message || 'No se pudo crear el contribuyente.');
       } finally {

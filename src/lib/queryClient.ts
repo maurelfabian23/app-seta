@@ -9,7 +9,7 @@ export const queryClient = new QueryClient({
     queries: {
       networkMode: 'offlineFirst',
       staleTime: 1000 * 60 * 2, // 2 minutos fresco
-      gcTime: 1000 * 60 * 60 * 24, // 24 horas en caché
+      gcTime: 1000 * 60 * 60 * 72, // 72 horas en caché
       retry: 1,
       refetchOnWindowFocus: false,
     },
@@ -25,7 +25,7 @@ export async function hydrateQueryCache() {
     const raw = await AsyncStorage.getItem(QUERY_CACHE_KEY);
     if (!raw) return;
     const entries: Array<{ key: readonly unknown[]; data: unknown; ts: number }> = JSON.parse(raw);
-    const maxAge = 1000 * 60 * 60 * 24;
+    const maxAge = 1000 * 60 * 60 * 72;
     const now = Date.now();
     entries.forEach((entry) => {
       if (now - entry.ts < maxAge && entry.key && entry.data !== undefined) {
@@ -53,7 +53,7 @@ export async function persistQueryCache() {
     const now = Date.now();
     const serialized = cache
       .filter((q) => q.state.status === 'success' && q.state.data !== undefined)
-      .slice(0, 50)
+      .slice(0, 150)
       .map((q) => ({ key: q.queryKey, data: q.state.data, ts: now }));
     await AsyncStorage.setItem(QUERY_CACHE_KEY, JSON.stringify(serialized));
   } catch (err) {

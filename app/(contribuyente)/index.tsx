@@ -6,13 +6,11 @@ import {
   Pressable,
   FlatList,
   RefreshControl,
-  Platform,
-  StatusBar,
 } from 'react-native';
 import { useRouter } from 'expo-router';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useAuthStore } from '@/src/stores/authStore';
+import { useStatusBarTop } from '@/src/hooks/useStatusBarTop';
 import { authService } from '@/src/services/auth';
 import { reportService } from '@/src/services/reportService';
 import { detailedPdfGenerator } from '@/src/utils/detailedPdfGenerator';
@@ -29,9 +27,7 @@ import { AppNotification, Obligation } from '@/src/types';
 
 export default function ContribuyenteDashboard() {
   const router = useRouter();
-  const insets = useSafeAreaInsets();
-  const statusBarTop =
-    insets.top > 0 ? insets.top : Platform.OS === 'android' ? StatusBar.currentHeight ?? 0 : 0;
+  const statusBarTop = useStatusBarTop();
   const queryClient = useQueryClient();
   const { profile, user, setProfile } = useAuthStore();
   const [refreshing, setRefreshing] = useState(false);

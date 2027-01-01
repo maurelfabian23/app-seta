@@ -85,39 +85,46 @@ export default function AdminPagosScreen() {
       setProcessingId(payment.id);
       try {
         const res = await adminService.approvePayment(payment.id, profile?.id);
-        const surplusNote =
-          Number(res.credit_generated) > 0
-            ? `\n\nExcedente acreditado como saldo a favor (no reembolsable): ${formatBs(res.credit_generated)}\nNuevo saldo a favor: ${formatBs(res.new_credit_balance)}`
-            : '';
+        if (res._queuedOffline) {
+          showAlert(
+            'Guardado en cola sin conexión',
+            `La aprobación del pago (Ref. ${payment.reference_number}) se guardó localmente y se aplicará automáticamente al reconectarte.`
+          );
+        } else {
+          const surplusNote =
+            Number(res.credit_generated) > 0
+              ? `\n\nExcedente acreditado como saldo a favor (no reembolsable): ${formatBs(res.credit_generated)}\nNuevo saldo a favor: ${formatBs(res.new_credit_balance)}`
+              : '';
 
-        showAlert(
-          'Pago aprobado y conciliado',
-          `Comprobante oficial: ${res.receipt_serial}\nAplicado a ${group.planilla_code}: ${formatBs(res.applied_amount)}${surplusNote}`,
-          [
-            { text: 'Cerrar', style: 'cancel' },
-            {
-              text: 'Descargar PDF',
-              onPress: () =>
-                exportService.exportReceiptPdf({
-                  payment: {
-                    ...payment,
-                    status: 'approved',
-                    receipt_serial: res.receipt_serial,
-                    credit_generated: res.credit_generated,
-                    reviewed_at: new Date().toISOString(),
-                  },
-                  taxpayerName: group.taxpayer.full_name,
-                  taxpayerDoc: group.taxpayer.doc,
-                  taxpayerAddress: group.taxpayer.direccion_fiscal,
-                  planillaCode: group.planilla_code,
-                  concept: group.concept,
-                  category: group.category,
-                }),
-            },
-          ]
-        );
-        await queryClient.invalidateQueries({ queryKey: ['admin-pagos'] });
-        await queryClient.invalidateQueries({ queryKey: ['admin-dashboard'] });
+          showAlert(
+            'Pago aprobado y conciliado',
+            `Comprobante oficial: ${res.receipt_serial}\nAplicado a ${group.planilla_code}: ${formatBs(res.applied_amount)}${surplusNote}`,
+            [
+              { text: 'Cerrar', style: 'cancel' },
+              {
+                text: 'Descargar PDF',
+                onPress: () =>
+                  exportService.exportReceiptPdf({
+                    payment: {
+                      ...payment,
+                      status: 'approved',
+                      receipt_serial: res.receipt_serial,
+                      credit_generated: res.credit_generated,
+                      reviewed_at: new Date().toISOString(),
+                    },
+                    taxpayerName: group.taxpayer.full_name,
+                    taxpayerDoc: group.taxpayer.doc,
+                    taxpayerAddress: group.taxpayer.direccion_fiscal,
+                    planillaCode: group.planilla_code,
+                    concept: group.concept,
+                    category: group.category,
+                  }),
+              },
+            ]
+          );
+          await queryClient.invalidateQueries({ queryKey: ['admin-pagos'] });
+          await queryClient.invalidateQueries({ queryKey: ['admin-dashboard'] });
+        }
       } catch (err: any) {
         showAlert('Error al aprobar', err.message || 'No se pudo aprobar el pago.');
       } finally {
@@ -131,13 +138,18 @@ export default function AdminPagosScreen() {
     await runGuarded(async () => {
       setProcessingId(rejectModal.paymentId);
       try {
-        await adminService.rejectPayment(
+        const res = await adminService.rejectPayment(
           rejectModal.paymentId,
           rejectReason.trim() || 'Referencia no localizada en estado de cuenta bancario.'
         );
         setRejectModal(null);
         setRejectReason('');
-        showAlert('Pago rechazado', 'El contribuyente fue notificado del rechazo.');
+        showAlert(
+          (res as any)?._queuedOffline ? 'Guardado en cola sin conexión' : 'Pago rechazado',
+          (res as any)?._queuedOffline
+            ? 'El rechazo del pago quedó en cola local y se enviará automáticamente al reconectarte.'
+            : 'El contribuyente fue notificado del rechazo.'
+        );
         await queryClient.invalidateQueries({ queryKey: ['admin-pagos'] });
         await queryClient.invalidateQueries({ queryKey: ['admin-dashboard'] });
       } catch (err: any) {
