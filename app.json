@@ -4,9 +4,14 @@
     "slug": "app-seta",
     "version": "2.0.0",
     "orientation": "portrait",
-    "icon": "./assets/seta-logo.png",
+    "icon": "./assets/app-icon.png",
     "scheme": "appseta",
     "userInterfaceStyle": "dark",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0B1120"
+    },
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "ve.gob.aragua.seta"
@@ -16,8 +21,8 @@
       "versionCode": 1,
       "softwareKeyboardLayoutMode": "resize",
       "adaptiveIcon": {
-        "foregroundImage": "./assets/seta-logo.png",
-        "backgroundColor": "#071738"
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#E30001"
       },
       "permissions": [
         "CAMERA",
@@ -27,7 +32,8 @@
     },
     "web": {
       "bundler": "metro",
-      "output": "static"
+      "output": "static",
+      "favicon": "./assets/favicon.png"
     },
     "plugins": [
       "expo-router",

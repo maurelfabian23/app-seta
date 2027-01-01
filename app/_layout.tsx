@@ -1,7 +1,7 @@
 // app/_layout.tsx
 import '../global.css';
 import React, { useEffect, useState } from 'react';
-import { View, ActivityIndicator, Text, StyleSheet, Pressable, ScrollView } from 'react-native';
+import { View, Text, StyleSheet, Pressable, ScrollView } from 'react-native';
 import { Stack, useRootNavigationState, useRouter, useSegments } from 'expo-router';
 import { SafeAreaProvider, initialWindowMetrics } from 'react-native-safe-area-context';
 import { StatusBar as ExpoStatusBar } from 'expo-status-bar';
@@ -14,7 +14,7 @@ import { offlineSyncService, subscribePaymentQueue } from '@/src/services/offlin
 import { offlineActionQueue, subscribeOfflineQueue } from '@/src/services/offlineActionQueue';
 import { notificationService } from '@/src/services/notificationService';
 import { hydrateQueryCache, schedulePersistQueryCache, queryClient } from '@/src/lib/queryClient';
-import { SetaLogo } from '@/src/components/SetaLogo';
+import { AnimatedSplashOverlay } from '@/src/components/AnimatedSplashOverlay';
 import { SetaIcon } from '@/src/components/SetaIcon';
 import { AppAlertModal } from '@/src/components/AppAlertModal';
 import { OfflineQueueModal } from '@/src/components/OfflineQueueModal';
@@ -143,12 +143,7 @@ function RootLayoutShell({
             contentStyle: { backgroundColor: '#0B1120' },
           }}
         />
-        {isLoading && (
-          <View className="absolute inset-0 bg-[#0B1120] justify-center items-center p-6 z-50">
-            <SetaLogo size="lg" variant="full" />
-            <ActivityIndicator size="large" color="#f59e0b" className="mt-6" />
-          </View>
-        )}
+        <AnimatedSplashOverlay isLoading={isLoading} />
         <AppAlertModal />
       </View>
     </TopBannerInsetContext.Provider>
