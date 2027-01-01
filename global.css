@@ -3,18 +3,19 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
   accent-color: #d97706;
-  caret-color: #f59e0b;
+  caret-color: #d97706;
 }
 
 .dark {
   color-scheme: dark;
+  caret-color: #f59e0b;
 }
 
 ::selection {
-  background-color: rgba(245, 158, 11, 0.3);
-  color: #f8fafc;
+  background-color: rgba(245, 158, 11, 0.28);
+  color: inherit;
 }
 
 *:focus-visible {

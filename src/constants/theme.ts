@@ -89,15 +89,15 @@ export function getCategoryLabel(category: string): string {
 export function getTaxStatusMeta(status: string): { label: string; bg: string; border: string; text: string } {
   switch (status) {
     case 'solvente':
-      return { label: 'SOLVENTE / ACTIVO', bg: 'bg-emerald-500/15', border: 'border-emerald-500/40', text: 'text-emerald-400' };
+      return { label: 'SOLVENTE / ACTIVO', bg: 'bg-emerald-500/15', border: 'border-emerald-500/40', text: 'text-emerald-700 dark:text-emerald-400' };
     case 'deudor':
-      return { label: 'DEUDOR', bg: 'bg-red-500/15', border: 'border-red-500/40', text: 'text-red-400' };
+      return { label: 'DEUDOR', bg: 'bg-red-500/15', border: 'border-red-500/40', text: 'text-red-700 dark:text-red-400' };
     case 'sancionado':
-      return { label: 'SANCIONADO', bg: 'bg-orange-500/15', border: 'border-orange-500/40', text: 'text-orange-400' };
+      return { label: 'SANCIONADO', bg: 'bg-orange-500/15', border: 'border-orange-500/40', text: 'text-orange-700 dark:text-orange-400' };
     case 'inactivo':
-      return { label: 'INACTIVO', bg: 'bg-slate-700/40', border: 'border-slate-600', text: 'text-slate-400' };
+      return { label: 'INACTIVO', bg: 'bg-slate-200 dark:bg-slate-700/40', border: 'border-slate-300 dark:border-slate-600', text: 'text-slate-600 dark:text-slate-400' };
     default:
-      return { label: 'EN REVISIÓN', bg: 'bg-amber-500/15', border: 'border-amber-500/40', text: 'text-amber-400' };
+      return { label: 'EN REVISIÓN', bg: 'bg-amber-500/15', border: 'border-amber-500/40', text: 'text-amber-700 dark:text-amber-400' };
   }
 }
 
@@ -105,15 +105,15 @@ export function getObligationStatusMeta(status: string): { label: string; bg: st
   switch (status) {
     case 'paid':
     case 'approved':
-      return { label: 'PAGADA', bg: 'bg-emerald-500/15', border: 'border-emerald-500/40', text: 'text-emerald-400' };
+      return { label: 'PAGADA', bg: 'bg-emerald-500/15', border: 'border-emerald-500/40', text: 'text-emerald-700 dark:text-emerald-400' };
     case 'partial':
-      return { label: 'PARCIAL', bg: 'bg-sky-500/15', border: 'border-sky-500/40', text: 'text-sky-400' };
+      return { label: 'PARCIAL', bg: 'bg-sky-500/15', border: 'border-sky-500/40', text: 'text-sky-700 dark:text-sky-400' };
     case 'expired':
-      return { label: 'VENCIDA', bg: 'bg-rose-500/20', border: 'border-rose-500/50', text: 'text-rose-400' };
+      return { label: 'VENCIDA', bg: 'bg-rose-500/15 dark:bg-rose-500/20', border: 'border-rose-500/40 dark:border-rose-500/50', text: 'text-rose-700 dark:text-rose-400' };
     case 'rejected':
-      return { label: 'RECHAZADA / ANULADA', bg: 'bg-slate-700/40', border: 'border-slate-600', text: 'text-slate-400' };
+      return { label: 'RECHAZADA / ANULADA', bg: 'bg-slate-200 dark:bg-slate-700/40', border: 'border-slate-300 dark:border-slate-600', text: 'text-slate-600 dark:text-slate-400' };
     default:
-      return { label: 'PENDIENTE', bg: 'bg-amber-500/15', border: 'border-amber-500/40', text: 'text-amber-400' };
+      return { label: 'PENDIENTE', bg: 'bg-amber-500/15', border: 'border-amber-500/40', text: 'text-amber-700 dark:text-amber-400' };
   }
 }
 
@@ -121,11 +121,11 @@ export function getPaymentStatusMeta(status: string): { label: string; bg: strin
   switch (status) {
     case 'approved':
     case 'paid':
-      return { label: 'APROBADO', bg: 'bg-emerald-500/15', border: 'border-emerald-500/40', text: 'text-emerald-400' };
+      return { label: 'APROBADO', bg: 'bg-emerald-500/15', border: 'border-emerald-500/40', text: 'text-emerald-700 dark:text-emerald-400' };
     case 'rejected':
-      return { label: 'RECHAZADO', bg: 'bg-red-500/15', border: 'border-red-500/40', text: 'text-red-400' };
+      return { label: 'RECHAZADO', bg: 'bg-red-500/15', border: 'border-red-500/40', text: 'text-red-700 dark:text-red-400' };
     default:
-      return { label: 'EN REVISIÓN', bg: 'bg-amber-500/15', border: 'border-amber-500/40', text: 'text-amber-400' };
+      return { label: 'EN REVISIÓN', bg: 'bg-amber-500/15', border: 'border-amber-500/40', text: 'text-amber-700 dark:text-amber-400' };
   }
 }
 

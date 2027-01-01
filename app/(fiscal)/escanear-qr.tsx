@@ -239,7 +239,7 @@ export default function EscanearQrScreen() {
       behavior={kb.behavior}
       enabled={kb.enabled}
       style={kb.style}
-      className="flex-1 bg-[#0B1120]"
+      className="flex-1 bg-slate-50 dark:bg-[#0B1120]"
     >
       <ScreenHeader
         title="Escáner QR fiscal"
@@ -247,14 +247,14 @@ export default function EscanearQrScreen() {
         fallbackRoute="/(fiscal)"
       />
 
-      <View className="p-3 bg-slate-900 border-b border-slate-800 flex-row gap-2 max-w-3xl w-full mx-auto">
+      <View className="p-3 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex-row gap-2 max-w-3xl w-full mx-auto">
         <TextInput
           value={manualDoc}
           onChangeText={setManualDoc}
           placeholder="Buscar por cédula o RIF (ej. 30123456)"
           placeholderTextColor="#64748b"
           accessibilityLabel="Buscar contribuyente por cédula o RIF"
-          className="flex-1 min-h-[44px] bg-slate-800 border border-slate-700 rounded-xl px-3.5 text-sm text-white font-mono"
+          className="flex-1 min-h-[44px] bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 text-sm text-slate-900 dark:text-white font-mono"
         />
         <ActionButton
           label="Verificar"
@@ -285,7 +285,7 @@ export default function EscanearQrScreen() {
         </View>
       ) : (
         <View className="flex-1 justify-center items-center p-6 max-w-md w-full mx-auto">
-          <Text className="text-slate-300 text-sm text-center mb-4 leading-5">
+          <Text className="text-slate-700 dark:text-slate-300 text-sm text-center mb-4 leading-5">
             Concede permiso de cámara para escanear códigos QR o usa la búsqueda manual por documento.
           </Text>
           <ActionButton label="Conceder permiso de cámara" icon="camera" onPress={requestPermission} />
@@ -307,39 +307,39 @@ export default function EscanearQrScreen() {
           style={modalKb.style}
           className="flex-1 justify-end bg-black/75"
         >
-          <View className="bg-slate-900 border-t border-slate-700 rounded-t-3xl p-5 max-h-[88%] max-w-2xl w-full mx-auto">
-            <Text className="text-amber-400 text-xs font-semibold">Resultado de verificación</Text>
+          <View className="bg-white dark:bg-slate-900 border-t border-slate-300 dark:border-slate-700 rounded-t-3xl p-5 max-h-[88%] max-w-2xl w-full mx-auto">
+            <Text className="text-amber-700 dark:text-amber-400 text-xs font-semibold">Resultado de verificación</Text>
             <Text className="text-white text-lg font-bold mb-3">{taxpayerData?.full_name}</Text>
 
             <ScrollView keyboardShouldPersistTaps="handled">
-              <View className="border-y border-slate-800 py-3 mb-4 gap-1">
-                <Text className="text-slate-200 text-xs font-mono">
+              <View className="border-y border-slate-200 dark:border-slate-800 py-3 mb-4 gap-1">
+                <Text className="text-slate-800 dark:text-slate-200 text-xs font-mono">
                   Documento: {taxpayerData?.doc_type}-{taxpayerData?.doc_number}
                 </Text>
-                <Text className="text-slate-300 text-xs font-mono">
+                <Text className="text-slate-700 dark:text-slate-300 text-xs font-mono">
                   Teléfono: {taxpayerData?.phone_area_code}-{taxpayerData?.phone_number}
                 </Text>
-                <Text className="text-slate-300 text-xs">
+                <Text className="text-slate-700 dark:text-slate-300 text-xs">
                   {taxpayerData?.municipio}: {taxpayerData?.direccion_fiscal}
                 </Text>
-                <View className="flex-row items-center justify-between mt-2 pt-2 border-t border-slate-800">
+                <View className="flex-row items-center justify-between mt-2 pt-2 border-t border-slate-200 dark:border-slate-800">
                   <View className={`px-2.5 py-0.5 rounded-full border ${statusMeta.bg} ${statusMeta.border}`}>
                     <Text className={`text-xs font-semibold ${statusMeta.text}`}>{statusMeta.label}</Text>
                   </View>
-                  <Text className="text-amber-400 text-xs font-mono font-bold">
+                  <Text className="text-amber-700 dark:text-amber-400 text-xs font-mono font-bold">
                     Deuda: {formatBs(taxpayerData?.unpaid_obligations_total || 0)}
                   </Text>
                 </View>
               </View>
 
-              <Text className="text-slate-300 text-xs font-semibold mb-2">Dictamen del acta</Text>
+              <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-2">Dictamen del acta</Text>
               <View className="flex-row gap-2 mb-3">
                 <Pressable
                   onPress={() => setResultStatus('aprobada')}
                   accessibilityRole="radio"
                   accessibilityState={{ selected: resultStatus === 'aprobada' }}
                   className={`flex-1 min-h-[42px] rounded-xl border items-center justify-center ${
-                    resultStatus === 'aprobada' ? 'bg-amber-600 border-amber-500' : 'bg-slate-800 border-slate-700'
+                    resultStatus === 'aprobada' ? 'bg-amber-600 border-amber-500' : 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700'
                   }`}
                 >
                   <Text className="text-white text-xs font-semibold">Aprobada</Text>
@@ -349,7 +349,7 @@ export default function EscanearQrScreen() {
                   accessibilityRole="radio"
                   accessibilityState={{ selected: resultStatus === 'observacion' }}
                   className={`flex-1 min-h-[42px] rounded-xl border items-center justify-center ${
-                    resultStatus === 'observacion' ? 'bg-amber-600 border-amber-500' : 'bg-slate-800 border-slate-700'
+                    resultStatus === 'observacion' ? 'bg-amber-600 border-amber-500' : 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700'
                   }`}
                 >
                   <Text className="text-white text-xs font-semibold">Observación</Text>
@@ -359,33 +359,33 @@ export default function EscanearQrScreen() {
                   accessibilityRole="radio"
                   accessibilityState={{ selected: resultStatus === 'infraccion' }}
                   className={`flex-1 min-h-[42px] rounded-xl border items-center justify-center ${
-                    resultStatus === 'infraccion' ? 'bg-amber-600 border-amber-500' : 'bg-slate-800 border-slate-700'
+                    resultStatus === 'infraccion' ? 'bg-amber-600 border-amber-500' : 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700'
                   }`}
                 >
                   <Text className="text-white text-xs font-semibold">Infracción</Text>
                 </Pressable>
               </View>
 
-              <Text className="text-slate-300 text-xs font-semibold mb-1">Observaciones</Text>
+              <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-1">Observaciones</Text>
               <TextInput
                 value={notes}
                 onChangeText={(t) => setNotes(safeAlphanumeric(t, 250))}
                 multiline
                 numberOfLines={3}
                 accessibilityLabel="Observaciones de fiscalización"
-                className="min-h-[72px] bg-slate-800 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white mb-3"
+                className="min-h-[72px] bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-white mb-3"
               />
 
               {resultStatus === 'infraccion' && (
                 <>
-                  <Text className="text-slate-300 text-xs font-semibold mb-1">
+                  <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-1">
                     Monto de multa en Bs. (0 si solo es citación)
                   </Text>
                   <TextInput
                     value={fineAmount}
                     onChangeText={(t) => setFineAmount(decimalAmount(t))}
                     keyboardType="numeric"
-                    className="min-h-[46px] bg-slate-800 border border-slate-700 rounded-xl px-4 py-2.5 text-base text-amber-400 font-mono mb-2"
+                    className="min-h-[46px] bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-base text-amber-700 dark:text-amber-400 font-mono mb-2"
                   />
                   <Pressable
                     onPress={() => setCreateFineObligation(!createFineObligation)}
@@ -395,12 +395,12 @@ export default function EscanearQrScreen() {
                   >
                     <View
                       className={`w-5 h-5 rounded border items-center justify-center ${
-                        createFineObligation ? 'bg-amber-600 border-amber-500' : 'border-slate-600'
+                        createFineObligation ? 'bg-amber-600 border-amber-500' : 'border-slate-300 dark:border-slate-600'
                       }`}
                     >
                       {createFineObligation && <SetaIcon name="check" size={13} color="#ffffff" />}
                     </View>
-                    <Text className="text-slate-300 text-xs">Generar obligación de multa automáticamente</Text>
+                    <Text className="text-slate-700 dark:text-slate-300 text-xs">Generar obligación de multa automáticamente</Text>
                   </Pressable>
                 </>
               )}

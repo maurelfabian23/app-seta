@@ -30,9 +30,9 @@ export const PhoneInput: React.FC<PhoneInputProps> = ({
   return (
     <View className="mb-4">
       <View className="flex-row items-center justify-between mb-1.5">
-        <Text className="text-slate-300 text-xs font-semibold">{label}</Text>
+        <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold">{label}</Text>
         {optional && (
-          <Text className="text-xs text-slate-400">Opcional</Text>
+          <Text className="text-xs text-slate-600 dark:text-slate-400">Opcional</Text>
         )}
       </View>
 
@@ -55,10 +55,10 @@ export const PhoneInput: React.FC<PhoneInputProps> = ({
           accessibilityLabel={`${label} (7 dígitos)`}
           placeholder="1234567"
           placeholderTextColor="#64748b"
-          className="flex-1 min-h-[46px] bg-slate-800 border border-slate-700 rounded-xl px-4 py-2.5 text-base text-white font-mono"
+          className="flex-1 min-h-[46px] bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-base text-slate-900 dark:text-white font-mono"
         />
       </View>
-      <Text className="text-xs text-slate-400 mt-1">
+      <Text className="text-xs text-slate-600 dark:text-slate-400 mt-1">
         Código {areaCode} más 7 dígitos numéricos.
       </Text>
     </View>

@@ -13,6 +13,7 @@ import { authService } from '@/src/services/auth';
 import { useAuthStore } from '@/src/stores/authStore';
 import { SetaLogo } from '@/src/components/SetaLogo';
 import { ActionButton } from '@/src/components/ActionButton';
+import { ThemeToggleButton } from '@/src/components/ThemeToggleButton';
 import { showAlert } from '@/src/utils/alert';
 import { useRateLimit } from '@/src/hooks/useRateLimit';
 import { useKeyboardAvoidance } from '@/src/hooks/useKeyboardAvoidance';
@@ -54,11 +55,15 @@ export default function LoginScreen() {
   };
 
   return (
-    <View className="flex-1 bg-[#0B1120]" style={{ paddingTop: statusBarTop }}>
+    <View className="flex-1 bg-slate-50 dark:bg-[#0B1120]" style={{ paddingTop: statusBarTop }}>
       <View className="h-[2px] w-full flex-row">
         <View className="flex-1 bg-amber-500" />
         <View className="flex-1 bg-red-700" />
         <View className="flex-1 bg-blue-700" />
+      </View>
+
+      <View className="px-5 pt-3 flex-row justify-end max-w-md w-full mx-auto">
+        <ThemeToggleButton variant="icon" tone="surface" />
       </View>
 
       <KeyboardAvoidingView
@@ -77,13 +82,13 @@ export default function LoginScreen() {
             <SetaLogo size="lg" variant="full" />
           </View>
 
-          <View className="bg-slate-900 rounded-2xl p-6 border border-slate-800">
-            <Text className="text-white text-xl font-bold mb-1">Iniciar sesión</Text>
-            <Text className="text-slate-400 text-xs mb-6 leading-5">
+          <View className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800">
+            <Text className="text-slate-900 dark:text-white text-xl font-bold mb-1">Iniciar sesión</Text>
+            <Text className="text-slate-600 dark:text-slate-400 text-xs mb-6 leading-5">
               Ingresa con tu RIF, cédula (ej. J-30123456) o correo registrado.
             </Text>
 
-            <Text className="text-slate-300 text-xs font-semibold mb-1.5">
+            <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-1.5">
               RIF, cédula o correo electrónico
             </Text>
             <TextInput
@@ -96,10 +101,10 @@ export default function LoginScreen() {
               onSubmitEditing={() => passwordInputRef.current?.focus()}
               accessibilityLabel="RIF, cédula o correo electrónico"
               placeholderTextColor="#64748b"
-              className="min-h-[48px] bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-base text-white mb-4"
+              className="min-h-[48px] bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-3 text-base text-slate-900 dark:text-white mb-4"
             />
 
-            <Text className="text-slate-300 text-xs font-semibold mb-1.5">
+            <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-1.5">
               Contraseña
             </Text>
             <TextInput
@@ -112,7 +117,7 @@ export default function LoginScreen() {
               onSubmitEditing={handleLogin}
               accessibilityLabel="Contraseña"
               placeholderTextColor="#64748b"
-              className="min-h-[48px] bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-base text-white mb-6"
+              className="min-h-[48px] bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-3 text-base text-slate-900 dark:text-white mb-6"
             />
 
             <ActionButton
@@ -128,9 +133,9 @@ export default function LoginScreen() {
               className="mt-4 min-h-[44px] items-center justify-center"
               style={({ pressed }) => ({ opacity: pressed ? 0.75 : 1 })}
             >
-              <Text className="text-slate-400 text-xs">
+              <Text className="text-slate-600 dark:text-slate-400 text-xs">
                 ¿Aún no tienes cuenta RITEA?{' '}
-                <Text className="text-amber-400 font-semibold">Regístrate aquí</Text>
+                <Text className="text-amber-700 dark:text-amber-400 font-semibold">Regístrate aquí</Text>
               </Text>
             </Pressable>
           </View>

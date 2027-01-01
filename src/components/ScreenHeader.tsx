@@ -35,7 +35,7 @@ export const ScreenHeader: React.FC<ScreenHeaderProps> = ({
 
   return (
     <View
-      className="bg-[#071738] border-b border-slate-800"
+      className="bg-white dark:bg-[#071738] border-b border-slate-200 dark:border-slate-800"
       style={{ paddingTop: statusBarTop }}
     >
       {/* Firma institucional Aragua: línea tricolor 2px */}
@@ -53,20 +53,20 @@ export const ScreenHeader: React.FC<ScreenHeaderProps> = ({
               accessibilityRole="button"
               accessibilityLabel="Volver a la pantalla anterior"
               hitSlop={6}
-              className="min-h-[40px] px-2.5 rounded-xl bg-slate-900/90 border border-slate-700 flex-row items-center gap-1.5 shrink-0"
+              className="min-h-[40px] px-2.5 rounded-xl bg-slate-100 dark:bg-slate-900/90 border border-slate-300 dark:border-slate-700 flex-row items-center gap-1.5 shrink-0"
               style={({ pressed }) => ({ opacity: pressed ? 0.78 : 1 })}
             >
-              <SetaIcon name="arrow-left" size={15} color="#f59e0b" />
-              <Text className="text-amber-400 font-semibold text-xs">Volver</Text>
+              <SetaIcon name="arrow-left" size={15} color="#d97706" />
+              <Text className="text-amber-700 dark:text-amber-400 font-semibold text-xs">Volver</Text>
             </Pressable>
           )}
 
           <View className="flex-1 min-w-0">
-            <Text className="text-white text-base font-bold" numberOfLines={1}>
+            <Text className="text-slate-900 dark:text-white text-base font-bold" numberOfLines={1}>
               {title}
             </Text>
             {subtitle ? (
-              <Text className="text-slate-400 text-xs mt-0.5" numberOfLines={1}>
+              <Text className="text-slate-600 dark:text-slate-400 text-xs mt-0.5" numberOfLines={1}>
                 {subtitle}
               </Text>
             ) : null}

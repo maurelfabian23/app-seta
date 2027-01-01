@@ -129,7 +129,7 @@ export default function ComprobantesScreen() {
   };
 
   return (
-    <View className="flex-1 bg-[#0B1120]">
+    <View className="flex-1 bg-slate-50 dark:bg-[#0B1120]">
       <ScreenHeader
         title="Carnet QR y comprobantes"
         subtitle="Verificación en sitio y recibos conciliados"
@@ -155,21 +155,21 @@ export default function ComprobantesScreen() {
           <View className="max-w-3xl w-full mx-auto">
             {activeFocusId && (
               <View className="bg-amber-500/10 border border-amber-500/40 rounded-xl p-3 mb-4 flex-row items-center justify-between gap-2">
-                <Text className="text-amber-300 text-xs font-semibold flex-1">
+                <Text className="text-amber-700 dark:text-amber-300 text-xs font-semibold flex-1">
                   Comprobante seleccionado desde tu notificación resaltado al inicio del historial.
                 </Text>
                 <Pressable
                   onPress={() => setDismissedFocus(true)}
                   accessibilityRole="button"
-                  className="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700"
+                  className="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700"
                 >
-                  <Text className="text-slate-300 text-xs font-semibold">Ocultar</Text>
+                  <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold">Ocultar</Text>
                 </Pressable>
               </View>
             )}
-            <View className="bg-slate-900 border border-slate-800 rounded-2xl p-6 items-center mb-5">
-              <Text className="text-slate-400 text-xs font-semibold mb-1">Carnet digital de fiscalización</Text>
-              <Text className="text-white text-base font-bold mb-4 text-center">
+            <View className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 items-center mb-5">
+              <Text className="text-slate-600 dark:text-slate-400 text-xs font-semibold mb-1">Carnet digital de fiscalización</Text>
+              <Text className="text-slate-900 dark:text-white text-base font-bold mb-4 text-center">
                 {profile?.full_name || 'Contribuyente'}
               </Text>
 
@@ -181,10 +181,10 @@ export default function ComprobantesScreen() {
                 <Text className={`text-xs font-semibold ${statusMeta.text}`}>{statusMeta.label}</Text>
               </View>
 
-              <Text className="text-xs text-slate-400 text-center font-mono">
+              <Text className="text-xs text-slate-600 dark:text-slate-400 text-center font-mono">
                 {profile?.doc_type}-{profile?.doc_number}
               </Text>
-              <Text className="text-xs text-slate-400 text-center mt-1">
+              <Text className="text-xs text-slate-600 dark:text-slate-400 text-center mt-1">
                 Presenta este código ante el fiscal SETA para verificación inmediata.
               </Text>
             </View>
@@ -192,7 +192,7 @@ export default function ComprobantesScreen() {
             {offlineQueue.length > 0 && (
               <View className="mb-5">
                 <View className="flex-row justify-between items-center mb-2">
-                  <Text className="text-amber-400 text-sm font-bold">
+                  <Text className="text-amber-700 dark:text-amber-400 text-sm font-bold">
                     Cola sin conexión ({offlineQueue.length})
                   </Text>
                   <ActionButton
@@ -205,8 +205,8 @@ export default function ComprobantesScreen() {
                 </View>
                 {offlineQueue.map((item) => (
                   <View key={item.local_id} className="py-3 border-b border-amber-500/30">
-                    <Text className="text-white font-semibold text-xs">{item.concept}</Text>
-                    <Text className="text-slate-400 text-xs font-mono">
+                    <Text className="text-slate-900 dark:text-white font-semibold text-xs">{item.concept}</Text>
+                    <Text className="text-slate-600 dark:text-slate-400 text-xs font-mono">
                       Ref: {item.reference_number} | {formatBs(item.amount)}
                     </Text>
                   </View>
@@ -215,7 +215,7 @@ export default function ComprobantesScreen() {
             )}
 
             <View className="flex-row justify-between items-center mb-3">
-              <Text className="text-slate-300 text-sm font-bold">Historial de pagos ({total})</Text>
+              <Text className="text-slate-700 dark:text-slate-300 text-sm font-bold">Historial de pagos ({total})</Text>
               <ActionButton
                 label="Estado de cuenta"
                 icon="download"
@@ -231,8 +231,8 @@ export default function ComprobantesScreen() {
         }
         ListEmptyComponent={
           !loading ? (
-            <View className="max-w-3xl w-full mx-auto py-8 items-center border-y border-slate-800">
-              <Text className="text-slate-400 text-xs">Aún no posees pagos registrados.</Text>
+            <View className="max-w-3xl w-full mx-auto py-8 items-center border-y border-slate-200 dark:border-slate-800">
+              <Text className="text-slate-600 dark:text-slate-400 text-xs">Aún no posees pagos registrados.</Text>
             </View>
           ) : undefined
         }
@@ -241,21 +241,21 @@ export default function ComprobantesScreen() {
           const isFocused = Boolean(activeFocusId && (p.id === activeFocusId || p.obligation_id === activeFocusId));
           return (
             <View
-              className={`max-w-3xl w-full mx-auto bg-slate-900 border rounded-2xl p-4 mb-3 ${
-                isFocused ? 'border-amber-500' : 'border-slate-800'
+              className={`max-w-3xl w-full mx-auto bg-white dark:bg-slate-900 border rounded-2xl p-4 mb-3 ${
+                isFocused ? 'border-amber-500' : 'border-slate-200 dark:border-slate-800'
               }`}
             >
               {isFocused && (
-                <Text className="text-amber-400 text-xs font-semibold mb-1.5">
+                <Text className="text-amber-700 dark:text-amber-400 text-xs font-semibold mb-1.5">
                   Comprobante seleccionado desde notificación
                 </Text>
               )}
               <View className="flex-row justify-between items-start mb-2">
                 <View className="flex-1 mr-2">
-                  <Text className="text-amber-400 text-xs font-mono font-semibold">
+                  <Text className="text-amber-700 dark:text-amber-400 text-xs font-mono font-semibold">
                     {p.obligation?.planilla_code || 'Planilla'} | Ref: {p.reference_number}
                   </Text>
-                  <Text className="text-white font-bold text-sm mt-0.5">
+                  <Text className="text-slate-900 dark:text-white font-bold text-sm mt-0.5">
                     {p.obligation?.concept || 'Pago tributario'}
                   </Text>
                 </View>
@@ -264,21 +264,21 @@ export default function ComprobantesScreen() {
                 </View>
               </View>
 
-              <View className="flex-row justify-between items-center pt-2 border-t border-slate-800">
-                <Text className="text-slate-400 text-xs font-mono">
+              <View className="flex-row justify-between items-center pt-2 border-t border-slate-200 dark:border-slate-800">
+                <Text className="text-slate-600 dark:text-slate-400 text-xs font-mono">
                   {p.payment_date} | {p.payment_method.replace('_', ' ')}
                 </Text>
-                <Text className="text-white font-bold text-sm font-mono">{formatBs(p.amount)}</Text>
+                <Text className="text-slate-900 dark:text-white font-bold text-sm font-mono">{formatBs(p.amount)}</Text>
               </View>
 
               {Number(p.credit_generated) > 0 && (
-                <Text className="text-sky-400 text-xs mt-1.5 font-semibold">
+                <Text className="text-sky-700 dark:text-sky-400 text-xs mt-1.5 font-semibold">
                   Saldo a favor acreditado: {formatBs(p.credit_generated)}
                 </Text>
               )}
 
               {p.status === 'rejected' && p.rejection_reason && (
-                <Text className="text-red-400 text-xs mt-1.5">
+                <Text className="text-red-700 dark:text-red-400 text-xs mt-1.5">
                   Motivo: {p.rejection_reason}
                 </Text>
               )}

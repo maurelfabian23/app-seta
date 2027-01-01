@@ -116,7 +116,7 @@ export default function PagarCuotasScreen() {
       behavior={kb.behavior}
       enabled={kb.enabled}
       style={kb.style}
-      className="flex-1 bg-[#0B1120]"
+      className="flex-1 bg-slate-50 dark:bg-[#0B1120]"
     >
       <ScreenHeader
         title="Convenio de pago en cuotas"
@@ -125,72 +125,72 @@ export default function PagarCuotasScreen() {
       />
 
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerClassName="p-4 pb-12 max-w-3xl w-full mx-auto">
-        <View className="border-b border-slate-800 pb-4 mb-4">
-          <Text className="text-slate-400 text-xs">Total a fraccionar</Text>
-          <Text className="text-amber-400 text-3xl font-bold font-mono mt-1">{formatBs(totalAmount)}</Text>
+        <View className="border-b border-slate-200 dark:border-slate-800 pb-4 mb-4">
+          <Text className="text-slate-600 dark:text-slate-400 text-xs">Total a fraccionar</Text>
+          <Text className="text-amber-700 dark:text-amber-400 text-3xl font-bold font-mono mt-1">{formatBs(totalAmount)}</Text>
         </View>
 
-        <View className="bg-slate-900 border border-slate-800 p-5 rounded-2xl mb-4">
-          <Text className="text-white text-sm font-bold mb-3">Modalidad de pago</Text>
+        <View className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 rounded-2xl mb-4">
+          <Text className="text-slate-900 dark:text-white text-sm font-bold mb-3">Modalidad de pago</Text>
           <View className="gap-2.5">
             <Pressable
               onPress={() => setNumCuotas(1)}
               accessibilityRole="radio"
               accessibilityState={{ selected: numCuotas === 1 }}
               className={`p-3.5 min-h-[56px] rounded-xl border flex-row justify-between items-center ${
-                numCuotas === 1 ? 'bg-amber-600/15 border-amber-500' : 'bg-slate-800 border-slate-700'
+                numCuotas === 1 ? 'bg-amber-600/15 border-amber-500' : 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700'
               }`}
             >
               <View className="flex-1 mr-2">
-                <Text className={`font-semibold text-sm ${numCuotas === 1 ? 'text-amber-300' : 'text-white'}`}>
+                <Text className={`font-semibold text-sm ${numCuotas === 1 ? 'text-amber-700 dark:text-amber-300' : 'text-white'}`}>
                   Pago total (1 cuota)
                 </Text>
-                <Text className="text-xs text-slate-400">Sujeto a validación administrativa</Text>
+                <Text className="text-xs text-slate-600 dark:text-slate-400">Sujeto a validación administrativa</Text>
               </View>
-              <Text className="font-mono font-bold text-sm text-white">{formatBs(totalAmount)}</Text>
+              <Text className="font-mono font-bold text-sm text-slate-900 dark:text-white">{formatBs(totalAmount)}</Text>
             </Pressable>
             <Pressable
               onPress={() => setNumCuotas(2)}
               accessibilityRole="radio"
               accessibilityState={{ selected: numCuotas === 2 }}
               className={`p-3.5 min-h-[56px] rounded-xl border flex-row justify-between items-center ${
-                numCuotas === 2 ? 'bg-amber-600/15 border-amber-500' : 'bg-slate-800 border-slate-700'
+                numCuotas === 2 ? 'bg-amber-600/15 border-amber-500' : 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700'
               }`}
             >
               <View className="flex-1 mr-2">
-                <Text className={`font-semibold text-sm ${numCuotas === 2 ? 'text-amber-300' : 'text-white'}`}>
+                <Text className={`font-semibold text-sm ${numCuotas === 2 ? 'text-amber-700 dark:text-amber-300' : 'text-white'}`}>
                   2 cuotas quincenales
                 </Text>
-                <Text className="text-xs text-slate-400">50% hoy y 50% en 15 días</Text>
+                <Text className="text-xs text-slate-600 dark:text-slate-400">50% hoy y 50% en 15 días</Text>
               </View>
-              <Text className="font-mono font-bold text-sm text-white">{formatBs(totalAmount / 2)}</Text>
+              <Text className="font-mono font-bold text-sm text-slate-900 dark:text-white">{formatBs(totalAmount / 2)}</Text>
             </Pressable>
             <Pressable
               onPress={() => setNumCuotas(3)}
               accessibilityRole="radio"
               accessibilityState={{ selected: numCuotas === 3 }}
               className={`p-3.5 min-h-[56px] rounded-xl border flex-row justify-between items-center ${
-                numCuotas === 3 ? 'bg-amber-600/15 border-amber-500' : 'bg-slate-800 border-slate-700'
+                numCuotas === 3 ? 'bg-amber-600/15 border-amber-500' : 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700'
               }`}
             >
               <View className="flex-1 mr-2">
-                <Text className={`font-semibold text-sm ${numCuotas === 3 ? 'text-amber-300' : 'text-white'}`}>
+                <Text className={`font-semibold text-sm ${numCuotas === 3 ? 'text-amber-700 dark:text-amber-300' : 'text-white'}`}>
                   3 cuotas mensuales
                 </Text>
-                <Text className="text-xs text-slate-400">33% mensual</Text>
+                <Text className="text-xs text-slate-600 dark:text-slate-400">33% mensual</Text>
               </View>
-              <Text className="font-mono font-bold text-sm text-white">{formatBs(totalAmount / 3)}</Text>
+              <Text className="font-mono font-bold text-sm text-slate-900 dark:text-white">{formatBs(totalAmount / 3)}</Text>
             </Pressable>
           </View>
         </View>
 
-        <View className="bg-slate-900 border border-slate-800 p-4 rounded-2xl mb-4">
-          <Text className="text-amber-400 text-xs font-semibold mb-1">Cuenta recaudadora SETA</Text>
-          <Text className="text-slate-200 text-xs font-mono">RIF: G-20000146-0</Text>
-          <Text className="text-slate-300 text-xs font-mono">Pago móvil: 0412-8889900 (Banco de Venezuela 0102)</Text>
+        <View className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-2xl mb-4">
+          <Text className="text-amber-700 dark:text-amber-400 text-xs font-semibold mb-1">Cuenta recaudadora SETA</Text>
+          <Text className="text-slate-800 dark:text-slate-200 text-xs font-mono">RIF: G-20000146-0</Text>
+          <Text className="text-slate-700 dark:text-slate-300 text-xs font-mono">Pago móvil: 0412-8889900 (Banco de Venezuela 0102)</Text>
         </View>
 
-        <View className="bg-slate-900 border border-slate-800 p-5 rounded-2xl mb-5">
+        <View className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 rounded-2xl mb-5">
           <SelectPicker
             label="Banco emisor"
             value={bankCode}
@@ -199,7 +199,7 @@ export default function PagarCuotasScreen() {
             searchPlaceholder="Buscar banco..."
           />
 
-          <Text className="text-slate-300 text-xs font-semibold mb-1.5">
+          <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-1.5">
             Referencia bancaria (6 a 20 dígitos)
           </Text>
           <TextInput
@@ -209,17 +209,17 @@ export default function PagarCuotasScreen() {
             keyboardType="number-pad"
             placeholder="12345678"
             placeholderTextColor="#64748b"
-            className="min-h-[46px] bg-slate-800 border border-slate-700 rounded-xl px-4 text-base text-amber-400 font-mono mb-4"
+            className="min-h-[46px] bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 text-base text-amber-700 dark:text-amber-400 font-mono mb-4"
           />
 
-          <Text className="text-slate-300 text-xs font-semibold mb-2">Comprobante bancario (máximo 5 MB)</Text>
+          <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-2">Comprobante bancario (máximo 5 MB)</Text>
           {receiptUri ? (
             <View className="items-center gap-2 mb-3">
               <Image
                 source={{ uri: receiptUri }}
                 alt="Captura del pago de cuota adjuntada"
                 accessibilityLabel="Captura del pago de cuota adjuntada"
-                className="w-full h-36 rounded-xl bg-slate-950"
+                className="w-full h-36 rounded-xl bg-slate-100 dark:bg-slate-950"
                 resizeMode="contain"
               />
               <ActionButton label="Cambiar foto" variant="secondary" compact onPress={handlePickReceipt} />
@@ -228,16 +228,16 @@ export default function PagarCuotasScreen() {
             <Pressable
               onPress={handlePickReceipt}
               accessibilityRole="button"
-              className="min-h-[80px] border border-dashed border-amber-500/50 bg-slate-800/50 p-5 rounded-xl items-center justify-center gap-1.5 mb-3"
+              className="min-h-[80px] border border-dashed border-amber-500/50 bg-slate-100/80 dark:bg-slate-800/50 p-5 rounded-xl items-center justify-center gap-1.5 mb-3"
             >
               <SetaIcon name="upload" size={19} color="#f59e0b" />
-              <Text className="text-amber-400 font-semibold text-xs">Adjuntar captura del pago</Text>
+              <Text className="text-amber-700 dark:text-amber-400 font-semibold text-xs">Adjuntar captura del pago</Text>
             </Pressable>
           )}
 
-          <View className="flex-row justify-between items-center border-t border-slate-800 pt-3">
-            <Text className="text-slate-400 text-xs">Monto de la cuota</Text>
-            <Text className="text-emerald-400 font-bold font-mono text-base">{formatBs(quotaAmount)}</Text>
+          <View className="flex-row justify-between items-center border-t border-slate-200 dark:border-slate-800 pt-3">
+            <Text className="text-slate-600 dark:text-slate-400 text-xs">Monto de la cuota</Text>
+            <Text className="text-emerald-700 dark:text-emerald-400 font-bold font-mono text-base">{formatBs(quotaAmount)}</Text>
           </View>
         </View>
 

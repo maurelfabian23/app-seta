@@ -24,10 +24,13 @@ import { SetaIcon, SetaIconName } from '@/src/components/SetaIcon';
 import { showAlert } from '@/src/utils/alert';
 import { formatBs, getObligationStatusMeta, getTaxStatusMeta } from '@/src/constants/theme';
 import { AppNotification, Obligation } from '@/src/types';
+import { ThemeToggleButton } from '@/src/components/ThemeToggleButton';
+import { useAppTheme } from '@/src/stores/themeStore';
 
 export default function ContribuyenteDashboard() {
   const router = useRouter();
   const statusBarTop = useStatusBarTop();
+  const { colors } = useAppTheme();
   const queryClient = useQueryClient();
   const { profile, user, setProfile } = useAuthStore();
   const [refreshing, setRefreshing] = useState(false);
@@ -179,38 +182,41 @@ export default function ContribuyenteDashboard() {
       {/* Cabecera del contribuyente */}
       <View className="flex-row items-center justify-between mb-4 pt-1">
         <View className="flex-1 mr-3">
-          <Text className="text-white text-xl font-bold" numberOfLines={1}>
+          <Text className="text-slate-900 dark:text-white text-xl font-bold" numberOfLines={1}>
             {displayName}
           </Text>
           <View className="flex-row items-center mt-1 gap-2">
-            <Text className="text-amber-400 text-xs font-mono font-semibold">{docFormatted}</Text>
-            <Text className="text-slate-400 text-xs" numberOfLines={1}>
+            <Text className="text-amber-700 dark:text-amber-400 text-xs font-mono font-semibold">{docFormatted}</Text>
+            <Text className="text-slate-600 dark:text-slate-400 text-xs" numberOfLines={1}>
               {profile?.municipio || 'Estado Aragua'}
             </Text>
           </View>
         </View>
 
-        <Pressable
-          onPress={() => setNotifModalVisible(true)}
-          accessibilityRole="button"
-          accessibilityLabel={`Notificaciones, ${unreadCount} sin leer`}
-          className="w-11 h-11 rounded-xl bg-slate-900 border border-slate-800 items-center justify-center relative"
-          style={({ pressed }) => ({ opacity: pressed ? 0.78 : 1 })}
-        >
-          <SetaIcon name="bell" size={19} color="#e2e8f0" />
-          {unreadCount > 0 && (
-            <View className="absolute -top-1 -right-1 bg-amber-600 min-w-[18px] h-[18px] rounded-full items-center justify-center px-1 border border-[#0B1120]">
-              <Text className="text-white text-[10px] font-bold">{unreadCount}</Text>
-            </View>
-          )}
-        </Pressable>
+        <View className="flex-row items-center gap-2 shrink-0">
+          <ThemeToggleButton variant="icon" tone="header" />
+          <Pressable
+            onPress={() => setNotifModalVisible(true)}
+            accessibilityRole="button"
+            accessibilityLabel={`Notificaciones, ${unreadCount} sin leer`}
+            className="w-11 h-11 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 items-center justify-center relative"
+            style={({ pressed }) => ({ opacity: pressed ? 0.78 : 1 })}
+          >
+            <SetaIcon name="bell" size={19} color={colors.icon} />
+            {unreadCount > 0 && (
+              <View className="absolute -top-1 -right-1 bg-amber-600 min-w-[18px] h-[18px] rounded-full items-center justify-center px-1 border border-slate-50 dark:border-[#0B1120]">
+                <Text className="text-white text-[10px] font-bold">{unreadCount}</Text>
+              </View>
+            )}
+          </Pressable>
+        </View>
       </View>
 
       {/* Banda informativa de tasa y saldo a favor */}
-      <View className="flex-row border-y border-slate-800 py-2.5 mb-4 gap-4">
+      <View className="flex-row border-y border-slate-200 dark:border-slate-800 py-2.5 mb-4 gap-4">
         <View className="flex-1">
-          <Text className="text-slate-400 text-xs">Tasa oficial BCV / TCMMV</Text>
-          <Text className="text-white text-sm font-bold font-mono mt-0.5">Bs. {bcvRate.toFixed(2)}</Text>
+          <Text className="text-slate-600 dark:text-slate-400 text-xs">Tasa oficial BCV / TCMMV</Text>
+          <Text className="text-slate-900 dark:text-white text-sm font-bold font-mono mt-0.5">Bs. {bcvRate.toFixed(2)}</Text>
         </View>
         {creditBalance > 0 && (
           <Pressable
@@ -218,8 +224,8 @@ export default function ContribuyenteDashboard() {
             accessibilityRole="button"
             className="flex-1 items-end"
           >
-            <Text className="text-sky-300 text-xs">Saldo a favor</Text>
-            <Text className="text-sky-400 text-sm font-bold font-mono mt-0.5">{formatBs(creditBalance)}</Text>
+            <Text className="text-sky-700 dark:text-sky-300 text-xs">Saldo a favor</Text>
+            <Text className="text-sky-700 dark:text-sky-400 text-sm font-bold font-mono mt-0.5">{formatBs(creditBalance)}</Text>
           </Pressable>
         )}
       </View>
@@ -234,27 +240,27 @@ export default function ContribuyenteDashboard() {
         >
           <SetaIcon name="alert" size={18} color="#f59e0b" />
           <View className="flex-1">
-            <Text className="text-xs font-bold text-amber-300">Completa tu expediente RITEA</Text>
-            <Text className="text-xs text-slate-300 mt-0.5">
+            <Text className="text-xs font-bold text-amber-700 dark:text-amber-300">Completa tu expediente RITEA</Text>
+            <Text className="text-xs text-slate-700 dark:text-slate-300 mt-0.5">
               Adjunta tu RIF o cédula para verificación KYC.
             </Text>
           </View>
-          <Text className="text-amber-400 text-xs font-semibold">Completar</Text>
+          <Text className="text-amber-700 dark:text-amber-400 text-xs font-semibold">Completar</Text>
         </Pressable>
       )}
 
       {/* Foco principal: Situación fiscal y acción primaria */}
-      <View className="bg-slate-900 border border-slate-800 rounded-2xl p-5 mb-5">
+      <View className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 mb-5">
         <View className="flex-row items-center justify-between mb-3">
-          <Text className="text-slate-300 text-xs font-semibold">Deuda pendiente consolidada</Text>
+          <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold">Deuda pendiente consolidada</Text>
           <View className={`px-2.5 py-1 rounded-full border ${statusMeta.bg} ${statusMeta.border}`}>
             <Text className={`text-xs font-semibold ${statusMeta.text}`}>{statusMeta.label}</Text>
           </View>
         </View>
 
         <View className="flex-row items-baseline justify-between mb-4">
-          <Text className="text-white text-3xl font-bold font-mono">{formatBs(totalDebt)}</Text>
-          <Text className="text-amber-400 text-xs font-mono font-semibold">
+          <Text className="text-slate-900 dark:text-white text-3xl font-bold font-mono">{formatBs(totalDebt)}</Text>
+          <Text className="text-amber-700 dark:text-amber-400 text-xs font-mono font-semibold">
             {totalDebtTcmmv.toFixed(2)} TCMMV
           </Text>
         </View>
@@ -296,8 +302,8 @@ export default function ContribuyenteDashboard() {
       </View>
 
       {/* Trámites directos en lista limpia sin contenedores excesivos */}
-      <Text className="text-slate-300 text-sm font-bold mb-2">Trámites frecuentes</Text>
-      <View className="bg-slate-900 border border-slate-800 rounded-2xl mb-5 overflow-hidden">
+      <Text className="text-slate-700 dark:text-slate-300 text-sm font-bold mb-2">Trámites frecuentes</Text>
+      <View className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl mb-5 overflow-hidden">
         {quickItems.map((item, idx) => (
           <Pressable
             key={item.title}
@@ -315,8 +321,8 @@ export default function ContribuyenteDashboard() {
             <View className="flex-row items-center gap-3 flex-1">
               <SetaIcon name={item.icon} size={18} color="#f59e0b" />
               <View className="flex-1">
-                <Text className="text-white font-semibold text-sm">{item.title}</Text>
-                <Text className="text-slate-400 text-xs">{item.sub}</Text>
+                <Text className="text-slate-900 dark:text-white font-semibold text-sm">{item.title}</Text>
+                <Text className="text-slate-600 dark:text-slate-400 text-xs">{item.sub}</Text>
               </View>
             </View>
             <SetaIcon name="chevron-right" size={16} color="#64748b" />
@@ -350,7 +356,7 @@ export default function ContribuyenteDashboard() {
       {/* Cola offline si existe */}
       {offlineItems.length > 0 && (
         <View className="mb-5">
-          <Text className="text-amber-400 text-sm font-bold mb-2">
+          <Text className="text-amber-700 dark:text-amber-400 text-sm font-bold mb-2">
             Pagos en cola offline ({offlineItems.length})
           </Text>
           {offlineItems.map((off) => (
@@ -359,12 +365,12 @@ export default function ContribuyenteDashboard() {
               className="py-3 px-3 border-b border-amber-500/30 bg-amber-500/5 flex-row justify-between items-center"
             >
               <View className="flex-1 mr-3">
-                <Text className="text-white font-semibold text-xs" numberOfLines={1}>{off.concept}</Text>
-                <Text className="text-slate-400 text-xs font-mono mt-0.5">Ref: {off.reference_number}</Text>
+                <Text className="text-slate-900 dark:text-white font-semibold text-xs" numberOfLines={1}>{off.concept}</Text>
+                <Text className="text-slate-600 dark:text-slate-400 text-xs font-mono mt-0.5">Ref: {off.reference_number}</Text>
               </View>
               <View className="items-end">
-                <Text className="text-white font-bold text-sm font-mono">{formatBs(off.amount)}</Text>
-                <Text className="text-amber-400 text-xs font-semibold">Pendiente de envío</Text>
+                <Text className="text-slate-900 dark:text-white font-bold text-sm font-mono">{formatBs(off.amount)}</Text>
+                <Text className="text-amber-700 dark:text-amber-400 text-xs font-semibold">Pendiente de envío</Text>
               </View>
             </View>
           ))}
@@ -372,20 +378,20 @@ export default function ContribuyenteDashboard() {
       )}
 
       <View className="flex-row justify-between items-center mb-2">
-        <Text className="text-slate-300 text-sm font-bold">Obligaciones recientes</Text>
+        <Text className="text-slate-700 dark:text-slate-300 text-sm font-bold">Obligaciones recientes</Text>
         <Pressable
           onPress={() => router.push('/(contribuyente)/mis-obligaciones' as any)}
           accessibilityRole="link"
           className="min-h-[36px] justify-center px-1"
         >
-          <Text className="text-amber-400 text-xs font-semibold">Ver todas</Text>
+          <Text className="text-amber-700 dark:text-amber-400 text-xs font-semibold">Ver todas</Text>
         </Pressable>
       </View>
     </View>
   );
 
   return (
-    <View className="flex-1 bg-[#0B1120]" style={{ paddingTop: statusBarTop }}>
+    <View className="flex-1 bg-slate-50 dark:bg-[#0B1120]" style={{ paddingTop: statusBarTop }}>
       <View className="h-[2px] w-full flex-row">
         <View className="flex-1 bg-amber-500" />
         <View className="flex-1 bg-red-700" />
@@ -399,8 +405,8 @@ export default function ContribuyenteDashboard() {
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#f59e0b" />}
         ListHeaderComponent={renderHeader}
         ListEmptyComponent={
-          <View className="max-w-3xl w-full mx-auto py-6 items-center border-y border-slate-800">
-            <Text className="text-slate-400 text-xs">No tienes obligaciones registradas.</Text>
+          <View className="max-w-3xl w-full mx-auto py-6 items-center border-y border-slate-200 dark:border-slate-800">
+            <Text className="text-slate-600 dark:text-slate-400 text-xs">No tienes obligaciones registradas.</Text>
           </View>
         }
         renderItem={({ item: obl }) => {
@@ -409,17 +415,17 @@ export default function ContribuyenteDashboard() {
             <Pressable
               onPress={() => router.push('/(contribuyente)/mis-obligaciones' as any)}
               accessibilityRole="button"
-              className="max-w-3xl w-full mx-auto py-3.5 px-2 border-b border-slate-800 flex-row justify-between items-center"
+              className="max-w-3xl w-full mx-auto py-3.5 px-2 border-b border-slate-200 dark:border-slate-800 flex-row justify-between items-center"
               style={({ pressed }) => ({ backgroundColor: pressed ? '#111827' : 'transparent' })}
             >
               <View className="flex-1 mr-3">
-                <Text className="text-white font-semibold text-sm" numberOfLines={1}>{obl.concept}</Text>
-                <Text className="text-slate-400 text-xs font-mono mt-0.5">
+                <Text className="text-slate-900 dark:text-white font-semibold text-sm" numberOfLines={1}>{obl.concept}</Text>
+                <Text className="text-slate-600 dark:text-slate-400 text-xs font-mono mt-0.5">
                   {obl.planilla_code} | Vence {obl.due_date}
                 </Text>
               </View>
               <View className="items-end">
-                <Text className="text-white font-bold text-sm font-mono">{formatBs(obl.amount)}</Text>
+                <Text className="text-slate-900 dark:text-white font-bold text-sm font-mono">{formatBs(obl.amount)}</Text>
                 <View className={`px-2 py-0.5 rounded-full border mt-1 ${pill.bg} ${pill.border}`}>
                   <Text className={`text-[10px] font-semibold ${pill.text}`}>{pill.label}</Text>
                 </View>

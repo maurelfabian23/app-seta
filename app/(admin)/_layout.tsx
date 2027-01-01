@@ -2,19 +2,21 @@
 import { View } from 'react-native';
 import { Stack } from 'expo-router';
 import { useAuthStore } from '@/src/stores/authStore';
+import { useAppTheme } from '@/src/stores/themeStore';
 
 export default function AdminLayout() {
   const { session, profile, profileResolved } = useAuthStore();
+  const { colors } = useAppTheme();
 
   if (!session || !profileResolved || profile?.role !== 'admin') {
-    return <View className="flex-1 bg-[#0B1120]" />;
+    return <View className="flex-1 bg-slate-50 dark:bg-[#0B1120]" />;
   }
 
   return (
     <Stack
       screenOptions={{
         headerShown: false,
-        contentStyle: { backgroundColor: '#0B1120' },
+        contentStyle: { backgroundColor: colors.canvas },
       }}
     />
   );

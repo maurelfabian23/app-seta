@@ -317,14 +317,14 @@ export default function AdminUsuariosScreen() {
     const meta = getTaxStatusMeta(u.tax_status);
     const totalDebt = Number(u.pending_obligations_amount || 0) + Number(u.assigned_debt || 0);
     return (
-      <View className="bg-slate-900 border border-slate-800 rounded-xl p-4 mb-3">
+      <View className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 mb-3">
         <View className="flex-row justify-between items-start mb-2">
           <View className="flex-1 mr-3">
-            <Text className="text-white font-semibold text-sm">{u.full_name}</Text>
-            <Text className="text-amber-400 font-mono text-xs mt-0.5">
+            <Text className="text-slate-900 dark:text-white font-semibold text-sm">{u.full_name}</Text>
+            <Text className="text-amber-700 dark:text-amber-400 font-mono text-xs mt-0.5">
               {u.doc_type}-{u.doc_number} · {u.role} {!u.has_auth_account ? '· In situ' : ''}
             </Text>
-            <Text className="text-slate-400 text-xs mt-0.5">
+            <Text className="text-slate-600 dark:text-slate-400 text-xs mt-0.5">
               {u.phone_area_code}-{u.phone_number} · {u.municipio}
             </Text>
           </View>
@@ -333,15 +333,15 @@ export default function AdminUsuariosScreen() {
               <Text className={`text-[11px] font-semibold ${meta.text}`}>{meta.label}</Text>
             </View>
             {Number(u.pending_payments_count) > 0 && (
-              <Text className="text-amber-400 text-[11px] font-semibold">
+              <Text className="text-amber-700 dark:text-amber-400 text-[11px] font-semibold">
                 {u.pending_payments_count} pago(s) pend.
               </Text>
             )}
           </View>
         </View>
 
-        <View className="flex-row justify-between items-center pt-2.5 border-t border-slate-800">
-          <Text className="text-slate-400 text-xs font-mono">
+        <View className="flex-row justify-between items-center pt-2.5 border-t border-slate-200 dark:border-slate-800">
+          <Text className="text-slate-600 dark:text-slate-400 text-xs font-mono">
             Deuda: <Text className="text-rose-400 font-bold">{formatBs(totalDebt)}</Text>
           </Text>
           <ActionButton
@@ -360,7 +360,7 @@ export default function AdminUsuariosScreen() {
       behavior={kb.behavior}
       enabled={kb.enabled}
       style={kb.style}
-      className="flex-1 bg-[#0B1120]"
+      className="flex-1 bg-slate-50 dark:bg-[#0B1120]"
     >
       <ScreenHeader
         title="Contribuyentes y cuentas"
@@ -394,7 +394,7 @@ export default function AdminUsuariosScreen() {
                 returnKeyType="search"
                 onSubmitEditing={() => loadUsers(1)}
                 accessibilityLabel="Buscar contribuyentes"
-                className="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-4 min-h-[44px] text-sm text-white"
+                className="flex-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-4 min-h-[44px] text-sm text-slate-900 dark:text-white"
               />
               <ActionButton
                 label="Buscar"
@@ -419,7 +419,7 @@ export default function AdminUsuariosScreen() {
                     accessibilityRole="button"
                     accessibilityState={{ selected: active }}
                     className={`px-3.5 min-h-[36px] justify-center rounded-xl border ${
-                      active ? 'bg-amber-600 border-amber-500' : 'bg-slate-900 border-slate-800'
+                      active ? 'bg-amber-600 border-amber-500' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800'
                     }`}
                   >
                     <Text className="text-xs font-semibold text-white">{st.label}</Text>
@@ -433,8 +433,8 @@ export default function AdminUsuariosScreen() {
           loading ? (
             <ActivityIndicator size="large" color="#f59e0b" className="my-10" />
           ) : (
-            <View className="bg-slate-900 border border-slate-800 rounded-xl p-6 items-center">
-              <Text className="text-slate-400 text-sm">No se encontraron contribuyentes con este filtro.</Text>
+            <View className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 items-center">
+              <Text className="text-slate-600 dark:text-slate-400 text-sm">No se encontraron contribuyentes con este filtro.</Text>
             </View>
           )
         }
@@ -451,17 +451,17 @@ export default function AdminUsuariosScreen() {
           style={modalKb.style}
           className="flex-1 bg-black/75 justify-end"
         >
-          <View className="bg-slate-900 border-t border-slate-700 rounded-t-3xl p-5 max-h-[92%] max-w-3xl w-full mx-auto">
-            <View className="flex-row justify-between items-center mb-3 pb-3 border-b border-slate-800">
+          <View className="bg-white dark:bg-slate-900 border-t border-slate-300 dark:border-slate-700 rounded-t-3xl p-5 max-h-[92%] max-w-3xl w-full mx-auto">
+            <View className="flex-row justify-between items-center mb-3 pb-3 border-b border-slate-200 dark:border-slate-800">
               <View className="flex-1 mr-3">
                 <Text className="text-white text-base font-bold">Nuevo contribuyente in situ</Text>
-                <Text className="text-slate-400 text-xs mt-0.5">No requiere correo ni contraseña para cobros en sitio</Text>
+                <Text className="text-slate-600 dark:text-slate-400 text-xs mt-0.5">No requiere correo ni contraseña para cobros en sitio</Text>
               </View>
               <Pressable
                 onPress={() => setInsituOpen(false)}
                 accessibilityRole="button"
                 accessibilityLabel="Cerrar formulario in situ"
-                className="w-10 h-10 rounded-xl bg-slate-800 items-center justify-center"
+                className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 items-center justify-center"
               >
                 <SetaIcon name="close" size={18} color="#94a3b8" />
               </Pressable>
@@ -475,13 +475,13 @@ export default function AdminUsuariosScreen() {
                 onChangeDocNumber={setInDocNumber}
               />
 
-              <Text className="text-slate-300 text-xs font-semibold mb-1.5">
+              <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-1.5">
                 {isInsituJuridico ? 'Razón social *' : 'Nombres y apellidos *'}
               </Text>
               <TextInput
                 value={inName}
                 onChangeText={(t) => setInName(safeAlphanumeric(t, 120))}
-                className="bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white mb-4"
+                className="bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-white mb-4"
               />
 
               <PhoneInput
@@ -500,44 +500,44 @@ export default function AdminUsuariosScreen() {
                 searchPlaceholder="Buscar municipio de Aragua..."
               />
 
-              <Text className="text-slate-300 text-xs font-semibold mb-1.5">Domicilio fiscal obligatorio * (mín. 10)</Text>
+              <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-1.5">Domicilio fiscal obligatorio * (mín. 10)</Text>
               <TextInput
                 value={inAddress}
                 onChangeText={(t) => setInAddress(safeAlphanumeric(t, 250))}
                 multiline
-                className="bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white mb-3 min-h-[72px]"
+                className="bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-white mb-3 min-h-[72px]"
               />
 
               <View className="flex-row justify-between items-center mb-1.5">
-                <Text className="text-slate-300 text-xs font-semibold">Parroquia</Text>
-                <Text className="text-[11px] text-slate-400 bg-slate-800 px-2 py-0.5 rounded-full">Opcional</Text>
+                <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold">Parroquia</Text>
+                <Text className="text-[11px] text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-full">Opcional</Text>
               </View>
               <TextInput
                 value={inParroquia}
                 onChangeText={(t) => setInParroquia(safeAlphanumeric(t, 80))}
-                className="bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white mb-3"
+                className="bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-white mb-3"
               />
 
               <View className="flex-row justify-between items-center mb-1.5">
-                <Text className="text-slate-300 text-xs font-semibold">Correo electrónico</Text>
-                <Text className="text-[11px] text-slate-400 bg-slate-800 px-2 py-0.5 rounded-full">Opcional</Text>
+                <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold">Correo electrónico</Text>
+                <Text className="text-[11px] text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-full">Opcional</Text>
               </View>
               <TextInput
                 value={inEmail}
                 onChangeText={setInEmail}
                 autoCapitalize="none"
                 keyboardType="email-address"
-                className="bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white mb-3"
+                className="bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-white mb-3"
               />
 
               {isInsituJuridico && (
                 <View className="mb-3">
                   <View className="flex-row justify-between items-center mb-1.5">
-                    <Text className="text-slate-300 text-xs font-semibold">Representante legal</Text>
-                    <Text className="text-[11px] text-slate-400 bg-slate-800 px-2 py-0.5 rounded-full">Opcional</Text>
+                    <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold">Representante legal</Text>
+                    <Text className="text-[11px] text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-full">Opcional</Text>
                   </View>
-                  <TextInput value={inRepName} onChangeText={(t) => setInRepName(onlyLetters(t, 100))} className="bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white mb-2" />
-                  <TextInput value={inRepDoc} onChangeText={(t) => setInRepDoc(onlyNumbers(t, 10))} keyboardType="number-pad" placeholder="Cédula representante (opcional)" placeholderTextColor="#64748b" className="bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white font-mono" />
+                  <TextInput value={inRepName} onChangeText={(t) => setInRepName(onlyLetters(t, 100))} className="bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-white mb-2" />
+                  <TextInput value={inRepDoc} onChangeText={(t) => setInRepDoc(onlyNumbers(t, 10))} keyboardType="number-pad" placeholder="Cédula representante (opcional)" placeholderTextColor="#64748b" className="bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-white font-mono" />
                 </View>
               )}
 
@@ -561,11 +561,11 @@ export default function AdminUsuariosScreen() {
           style={modalKb.style}
           className="flex-1 bg-black/75 justify-end"
         >
-          <View className="bg-slate-900 border-t border-slate-700 rounded-t-3xl p-5 max-h-[92%] max-w-3xl w-full mx-auto">
-            <View className="flex-row justify-between items-center mb-3 pb-3 border-b border-slate-800">
+          <View className="bg-white dark:bg-slate-900 border-t border-slate-300 dark:border-slate-700 rounded-t-3xl p-5 max-h-[92%] max-w-3xl w-full mx-auto">
+            <View className="flex-row justify-between items-center mb-3 pb-3 border-b border-slate-200 dark:border-slate-800">
               <View className="flex-1 mr-3">
                 <Text className="text-white text-base font-bold" numberOfLines={1}>{selectedUser?.full_name}</Text>
-                <Text className="text-amber-400 font-mono text-xs mt-0.5">
+                <Text className="text-amber-700 dark:text-amber-400 font-mono text-xs mt-0.5">
                   {selectedUser?.doc_type}-{selectedUser?.doc_number} · Saldo a favor: {formatBs(selectedUser?.credit_balance || 0)}
                 </Text>
               </View>
@@ -573,7 +573,7 @@ export default function AdminUsuariosScreen() {
                 onPress={() => setSelectedUser(null)}
                 accessibilityRole="button"
                 accessibilityLabel="Cerrar expediente"
-                className="w-10 h-10 rounded-xl bg-slate-800 items-center justify-center"
+                className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 items-center justify-center"
               >
                 <SetaIcon name="close" size={18} color="#94a3b8" />
               </Pressable>
@@ -585,38 +585,38 @@ export default function AdminUsuariosScreen() {
                 onPress={() => switchTab('datos')}
                 accessibilityRole="tab"
                 accessibilityState={{ selected: modalTab === 'datos' }}
-                className={`flex-1 min-h-[40px] rounded-xl border items-center justify-center ${modalTab === 'datos' ? 'bg-amber-600/20 border-amber-500' : 'bg-slate-800 border-slate-700'}`}
+                className={`flex-1 min-h-[40px] rounded-xl border items-center justify-center ${modalTab === 'datos' ? 'bg-amber-600/20 border-amber-500' : 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700'}`}
               >
-                <Text className={`text-xs font-semibold ${modalTab === 'datos' ? 'text-amber-400' : 'text-slate-400'}`}>Datos y KYC</Text>
+                <Text className={`text-xs font-semibold ${modalTab === 'datos' ? 'text-amber-700 dark:text-amber-400' : 'text-slate-600 dark:text-slate-400'}`}>Datos y KYC</Text>
               </Pressable>
               <Pressable
                 onPress={() => switchTab('resumen')}
                 accessibilityRole="tab"
                 accessibilityState={{ selected: modalTab === 'resumen' }}
-                className={`flex-1 min-h-[40px] rounded-xl border items-center justify-center ${modalTab === 'resumen' ? 'bg-amber-600/20 border-amber-500' : 'bg-slate-800 border-slate-700'}`}
+                className={`flex-1 min-h-[40px] rounded-xl border items-center justify-center ${modalTab === 'resumen' ? 'bg-amber-600/20 border-amber-500' : 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700'}`}
               >
-                <Text className={`text-xs font-semibold ${modalTab === 'resumen' ? 'text-amber-400' : 'text-slate-400'}`}>Resumen</Text>
+                <Text className={`text-xs font-semibold ${modalTab === 'resumen' ? 'text-amber-700 dark:text-amber-400' : 'text-slate-600 dark:text-slate-400'}`}>Resumen</Text>
               </Pressable>
               <Pressable
                 onPress={() => switchTab('pagos')}
                 accessibilityRole="tab"
                 accessibilityState={{ selected: modalTab === 'pagos' }}
-                className={`flex-1 min-h-[40px] rounded-xl border items-center justify-center ${modalTab === 'pagos' ? 'bg-amber-600/20 border-amber-500' : 'bg-slate-800 border-slate-700'}`}
+                className={`flex-1 min-h-[40px] rounded-xl border items-center justify-center ${modalTab === 'pagos' ? 'bg-amber-600/20 border-amber-500' : 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700'}`}
               >
-                <Text className={`text-xs font-semibold ${modalTab === 'pagos' ? 'text-amber-400' : 'text-slate-400'}`}>Historial pagos</Text>
+                <Text className={`text-xs font-semibold ${modalTab === 'pagos' ? 'text-amber-700 dark:text-amber-400' : 'text-slate-600 dark:text-slate-400'}`}>Historial pagos</Text>
               </Pressable>
             </View>
 
             {modalTab === 'datos' && selectedUser && (
               <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
                 <View className="gap-3 pb-4">
-                  <View className="bg-slate-800/70 rounded-xl p-3.5 gap-1">
-                    <Text className="text-slate-200 text-xs">Teléfono: {selectedUser.phone_area_code}-{selectedUser.phone_number}</Text>
-                    <Text className="text-slate-200 text-xs">Domicilio: {selectedUser.municipio}, {selectedUser.direccion_fiscal}</Text>
-                    <Text className="text-slate-400 text-xs">Correo: {selectedUser.email || 'Sin cuenta auth (in situ)'}</Text>
+                  <View className="bg-slate-100 dark:bg-slate-800/70 rounded-xl p-3.5 gap-1">
+                    <Text className="text-slate-800 dark:text-slate-200 text-xs">Teléfono: {selectedUser.phone_area_code}-{selectedUser.phone_number}</Text>
+                    <Text className="text-slate-800 dark:text-slate-200 text-xs">Domicilio: {selectedUser.municipio}, {selectedUser.direccion_fiscal}</Text>
+                    <Text className="text-slate-600 dark:text-slate-400 text-xs">Correo: {selectedUser.email || 'Sin cuenta auth (in situ)'}</Text>
                   </View>
 
-                  <Text className="text-slate-300 text-xs font-semibold">Gestión de estatus</Text>
+                  <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold">Gestión de estatus</Text>
                   <FlatList
                     horizontal
                     showsHorizontalScrollIndicator={false}
@@ -632,7 +632,7 @@ export default function AdminUsuariosScreen() {
                           accessibilityRole="button"
                           accessibilityState={{ selected: active, disabled: busyAction }}
                           className={`px-3.5 min-h-[40px] justify-center rounded-xl border ${
-                            active ? 'bg-amber-600 border-amber-500' : 'bg-slate-800 border-slate-700'
+                            active ? 'bg-amber-600 border-amber-500' : 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700'
                           }`}
                         >
                           <Text className="text-white text-xs font-semibold">{st.label}</Text>
@@ -641,17 +641,17 @@ export default function AdminUsuariosScreen() {
                     }}
                   />
 
-                  <Text className="text-slate-300 text-xs font-semibold mt-1">Verificación KYC</Text>
+                  <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mt-1">Verificación KYC</Text>
                   {selectedUser.rif_document_url ? (
                     <Image
                       source={{ uri: selectedUser.rif_document_url }}
                       alt={`Documento RIF de ${selectedUser.full_name}`}
                       accessibilityLabel={`Documento RIF de ${selectedUser.full_name}`}
-                      className="w-full h-40 rounded-xl bg-slate-950"
+                      className="w-full h-40 rounded-xl bg-slate-100 dark:bg-slate-950"
                       resizeMode="contain"
                     />
                   ) : (
-                    <Text className="text-slate-400 text-xs">Sin documento KYC adjunto aún.</Text>
+                    <Text className="text-slate-600 dark:text-slate-400 text-xs">Sin documento KYC adjunto aún.</Text>
                   )}
                   <View className="flex-row gap-2">
                     <View className="flex-1">
@@ -676,21 +676,21 @@ export default function AdminUsuariosScreen() {
                     </View>
                   </View>
 
-                  <Text className="text-slate-300 text-xs font-semibold mt-2">Asignación de deuda manual</Text>
+                  <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mt-2">Asignación de deuda manual</Text>
                   <TextInput
                     value={debtAmount}
                     onChangeText={(t) => setDebtAmount(decimalAmount(t))}
                     keyboardType="numeric"
                     placeholder="0.00"
                     placeholderTextColor="#64748b"
-                    className="bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white font-mono"
+                    className="bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-white font-mono"
                   />
                   <TextInput
                     value={debtDescription}
                     onChangeText={(t) => setDebtDescription(safeAlphanumeric(t, 200))}
                     placeholder="Descripción de la deuda..."
                     placeholderTextColor="#64748b"
-                    className="bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white"
+                    className="bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-white"
                   />
                   <ActionButton
                     label="Guardar deuda manual"
@@ -713,21 +713,21 @@ export default function AdminUsuariosScreen() {
                       <Pressable
                         onPress={() => { setSummaryPeriod('weekly'); loadSummary(selectedUser.id, 'weekly'); }}
                         accessibilityRole="button"
-                        className={`flex-1 min-h-[38px] rounded-xl border items-center justify-center ${summaryPeriod === 'weekly' ? 'bg-amber-600 border-amber-500' : 'bg-slate-800 border-slate-700'}`}
+                        className={`flex-1 min-h-[38px] rounded-xl border items-center justify-center ${summaryPeriod === 'weekly' ? 'bg-amber-600 border-amber-500' : 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700'}`}
                       >
                         <Text className="text-white text-xs font-semibold">Semanal</Text>
                       </Pressable>
                       <Pressable
                         onPress={() => { setSummaryPeriod('monthly'); loadSummary(selectedUser.id, 'monthly'); }}
                         accessibilityRole="button"
-                        className={`flex-1 min-h-[38px] rounded-xl border items-center justify-center ${summaryPeriod === 'monthly' ? 'bg-amber-600 border-amber-500' : 'bg-slate-800 border-slate-700'}`}
+                        className={`flex-1 min-h-[38px] rounded-xl border items-center justify-center ${summaryPeriod === 'monthly' ? 'bg-amber-600 border-amber-500' : 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700'}`}
                       >
                         <Text className="text-white text-xs font-semibold">Mensual</Text>
                       </Pressable>
                       <Pressable
                         onPress={() => { setSummaryPeriod('all'); loadSummary(selectedUser.id, 'all'); }}
                         accessibilityRole="button"
-                        className={`flex-1 min-h-[38px] rounded-xl border items-center justify-center ${summaryPeriod === 'all' ? 'bg-amber-600 border-amber-500' : 'bg-slate-800 border-slate-700'}`}
+                        className={`flex-1 min-h-[38px] rounded-xl border items-center justify-center ${summaryPeriod === 'all' ? 'bg-amber-600 border-amber-500' : 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700'}`}
                       >
                         <Text className="text-white text-xs font-semibold">Histórico</Text>
                       </Pressable>
@@ -738,34 +738,34 @@ export default function AdminUsuariosScreen() {
                     ) : summary ? (
                       <View className="mb-3">
                         <View className="flex-row gap-2 mb-3">
-                          <View className="flex-1 bg-slate-800 rounded-xl p-3">
-                            <Text className="text-slate-400 text-xs">Pagados ({summary.paid_count})</Text>
-                            <Text className="text-emerald-400 font-bold font-mono text-sm mt-0.5">{formatBs(summary.paid_total)}</Text>
+                          <View className="flex-1 bg-slate-100 dark:bg-slate-800 rounded-xl p-3">
+                            <Text className="text-slate-600 dark:text-slate-400 text-xs">Pagados ({summary.paid_count})</Text>
+                            <Text className="text-emerald-700 dark:text-emerald-400 font-bold font-mono text-sm mt-0.5">{formatBs(summary.paid_total)}</Text>
                           </View>
-                          <View className="flex-1 bg-slate-800 rounded-xl p-3">
-                            <Text className="text-slate-400 text-xs">Pendiente</Text>
-                            <Text className="text-amber-400 font-bold font-mono text-sm mt-0.5">{formatBs(summary.pending_total)}</Text>
+                          <View className="flex-1 bg-slate-100 dark:bg-slate-800 rounded-xl p-3">
+                            <Text className="text-slate-600 dark:text-slate-400 text-xs">Pendiente</Text>
+                            <Text className="text-amber-700 dark:text-amber-400 font-bold font-mono text-sm mt-0.5">{formatBs(summary.pending_total)}</Text>
                           </View>
                         </View>
-                        <Text className="text-slate-300 text-xs font-semibold mb-2">Desglose por tipo de tributo</Text>
+                        <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-2">Desglose por tipo de tributo</Text>
                       </View>
                     ) : null}
                   </View>
                 }
                 ListEmptyComponent={
                   !loadingTab && summary ? (
-                    <Text className="text-slate-400 text-xs py-2">Sin movimientos en este período.</Text>
+                    <Text className="text-slate-600 dark:text-slate-400 text-xs py-2">Sin movimientos en este período.</Text>
                   ) : undefined
                 }
                 renderItem={({ item: b }) => (
-                  <View className="bg-slate-800/70 rounded-xl p-3 mb-2 flex-row justify-between items-center">
+                  <View className="bg-slate-100 dark:bg-slate-800/70 rounded-xl p-3 mb-2 flex-row justify-between items-center">
                     <View className="flex-1 mr-2">
-                      <Text className="text-white font-semibold text-xs">{getCategoryLabel(b.category)}</Text>
-                      <Text className="text-slate-400 text-[11px]">{b.count} obligación(es)</Text>
+                      <Text className="text-slate-900 dark:text-white font-semibold text-xs">{getCategoryLabel(b.category)}</Text>
+                      <Text className="text-slate-600 dark:text-slate-400 text-[11px]">{b.count} obligación(es)</Text>
                     </View>
                     <View className="items-end">
-                      <Text className="text-emerald-400 font-mono text-xs font-semibold">Pag: {formatBs(b.paid_amount)}</Text>
-                      <Text className="text-amber-400 font-mono text-[11px]">Pend: {formatBs(b.pending_amount)}</Text>
+                      <Text className="text-emerald-700 dark:text-emerald-400 font-mono text-xs font-semibold">Pag: {formatBs(b.paid_amount)}</Text>
+                      <Text className="text-amber-700 dark:text-amber-400 font-mono text-[11px]">Pend: {formatBs(b.pending_amount)}</Text>
                     </View>
                   </View>
                 )}
@@ -781,25 +781,25 @@ export default function AdminUsuariosScreen() {
                   loadingTab ? (
                     <ActivityIndicator color="#f59e0b" className="my-6" />
                   ) : (
-                    <Text className="text-slate-400 text-xs text-center py-6">Sin pagos registrados.</Text>
+                    <Text className="text-slate-600 dark:text-slate-400 text-xs text-center py-6">Sin pagos registrados.</Text>
                   )
                 }
                 renderItem={({ item: p }) => {
                   const meta = getPaymentStatusMeta(p.status);
                   return (
-                    <View className="bg-slate-800/70 border border-slate-700 rounded-xl p-3 mb-2.5">
+                    <View className="bg-slate-100 dark:bg-slate-800/70 border border-slate-300 dark:border-slate-700 rounded-xl p-3 mb-2.5">
                       <View className="flex-row justify-between items-start mb-1">
                         <View className="flex-1 mr-2">
-                          <Text className="text-amber-400 font-mono text-[11px]">
+                          <Text className="text-amber-700 dark:text-amber-400 font-mono text-[11px]">
                             {p.obligation?.planilla_code} · {getCategoryLabel(p.obligation?.category || 'tfr')}
                           </Text>
-                          <Text className="text-white font-semibold text-xs mt-0.5">{p.obligation?.concept || 'Pago'}</Text>
-                          <Text className="text-slate-400 text-[11px] font-mono mt-0.5">
+                          <Text className="text-slate-900 dark:text-white font-semibold text-xs mt-0.5">{p.obligation?.concept || 'Pago'}</Text>
+                          <Text className="text-slate-600 dark:text-slate-400 text-[11px] font-mono mt-0.5">
                             Ref: {p.reference_number} · {p.payment_date}
                           </Text>
                         </View>
                         <View className="items-end">
-                          <Text className="text-white font-bold font-mono text-xs">{formatBs(p.amount)}</Text>
+                          <Text className="text-slate-900 dark:text-white font-bold font-mono text-xs">{formatBs(p.amount)}</Text>
                           <View className={`px-2 py-0.5 rounded-full border mt-1 ${meta.bg} ${meta.border}`}>
                             <Text className={`text-[10px] font-semibold ${meta.text}`}>{meta.label}</Text>
                           </View>

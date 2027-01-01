@@ -133,7 +133,7 @@ export default function AdminReportesScreen() {
       behavior={kb.behavior}
       enabled={kb.enabled}
       style={kb.style}
-      className="flex-1 bg-[#0B1120]"
+      className="flex-1 bg-slate-50 dark:bg-[#0B1120]"
     >
       <ScreenHeader
         title="Reportes y exportación"
@@ -148,14 +148,14 @@ export default function AdminReportesScreen() {
         contentContainerClassName="p-4 pb-12 max-w-3xl w-full mx-auto"
         ListHeaderComponent={
           <View>
-            <View className="bg-slate-900 border border-slate-800 rounded-xl p-4 mb-4">
-              <Text className="text-slate-300 text-xs font-semibold mb-2">Tipo de reporte</Text>
+            <View className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 mb-4">
+              <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-2">Tipo de reporte</Text>
               <View className="flex-row gap-2 mb-3">
                 <Pressable
                   onPress={() => { setReportType('obligaciones'); setStatus('all'); setResult(null); }}
                   accessibilityRole="button"
                   accessibilityState={{ selected: reportType === 'obligaciones' }}
-                  className={`flex-1 min-h-[42px] rounded-xl border items-center justify-center ${reportType === 'obligaciones' ? 'bg-amber-600 border-amber-500' : 'bg-slate-800 border-slate-700'}`}
+                  className={`flex-1 min-h-[42px] rounded-xl border items-center justify-center ${reportType === 'obligaciones' ? 'bg-amber-600 border-amber-500' : 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700'}`}
                 >
                   <Text className="text-white text-xs font-semibold">Obligaciones</Text>
                 </Pressable>
@@ -163,7 +163,7 @@ export default function AdminReportesScreen() {
                   onPress={() => { setReportType('pagos'); setStatus('all'); setResult(null); }}
                   accessibilityRole="button"
                   accessibilityState={{ selected: reportType === 'pagos' }}
-                  className={`flex-1 min-h-[42px] rounded-xl border items-center justify-center ${reportType === 'pagos' ? 'bg-amber-600 border-amber-500' : 'bg-slate-800 border-slate-700'}`}
+                  className={`flex-1 min-h-[42px] rounded-xl border items-center justify-center ${reportType === 'pagos' ? 'bg-amber-600 border-amber-500' : 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700'}`}
                 >
                   <Text className="text-white text-xs font-semibold">Pagos</Text>
                 </Pressable>
@@ -171,7 +171,7 @@ export default function AdminReportesScreen() {
                   onPress={() => { setReportType('contribuyentes'); setStatus('all'); setResult(null); }}
                   accessibilityRole="button"
                   accessibilityState={{ selected: reportType === 'contribuyentes' }}
-                  className={`flex-1 min-h-[42px] rounded-xl border items-center justify-center ${reportType === 'contribuyentes' ? 'bg-amber-600 border-amber-500' : 'bg-slate-800 border-slate-700'}`}
+                  className={`flex-1 min-h-[42px] rounded-xl border items-center justify-center ${reportType === 'contribuyentes' ? 'bg-amber-600 border-amber-500' : 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700'}`}
                 >
                   <Text className="text-white text-xs font-semibold">Contribuyentes</Text>
                 </Pressable>
@@ -220,13 +220,13 @@ export default function AdminReportesScreen() {
                 searchable={false}
               />
 
-              <Text className="text-slate-300 text-xs font-semibold mb-1.5">Buscar contribuyente (opcional)</Text>
+              <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-1.5">Buscar contribuyente (opcional)</Text>
               <TextInput
                 value={search}
                 onChangeText={setSearch}
                 placeholder="Nombre o número de documento..."
                 placeholderTextColor="#64748b"
-                className="bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white mb-4"
+                className="bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-white mb-4"
               />
 
               <ActionButton
@@ -238,11 +238,11 @@ export default function AdminReportesScreen() {
             </View>
 
             {result && (
-              <View className="bg-slate-900 border border-slate-800 rounded-xl p-4 mb-3">
+              <View className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 mb-3">
                 <View className="flex-row justify-between items-center flex-wrap gap-3">
                   <View>
-                    <Text className="text-white font-bold text-sm">{result.count} registro(s)</Text>
-                    <Text className="text-amber-400 font-mono text-xs font-semibold mt-0.5">
+                    <Text className="text-slate-900 dark:text-white font-bold text-sm">{result.count} registro(s)</Text>
+                    <Text className="text-amber-700 dark:text-amber-400 font-mono text-xs font-semibold mt-0.5">
                       Total: {formatBs(result.total_amount)}
                     </Text>
                   </View>
@@ -268,19 +268,19 @@ export default function AdminReportesScreen() {
           </View>
         }
         renderItem={({ item: row }) => (
-          <View className="bg-slate-900 border border-slate-800 rounded-xl p-3.5 mb-2">
-            <Text className="text-white font-semibold text-xs">{row.contribuyente}</Text>
-            <Text className="text-amber-400 font-mono text-[11px] mt-0.5">
+          <View className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3.5 mb-2">
+            <Text className="text-slate-900 dark:text-white font-semibold text-xs">{row.contribuyente}</Text>
+            <Text className="text-amber-700 dark:text-amber-400 font-mono text-[11px] mt-0.5">
               {row.documento} {row.planilla ? `· ${row.planilla}` : ''} {row.estatus ? `· ${String(row.estatus)}` : ''}
             </Text>
-            <Text className="text-emerald-400 font-mono text-xs font-bold mt-1">
+            <Text className="text-emerald-700 dark:text-emerald-400 font-mono text-xs font-bold mt-1">
               {formatBs(row.monto_bs ?? row.deuda_total_bs ?? 0)}
             </Text>
           </View>
         )}
         ListFooterComponent={
           result && result.rows.length > 20 ? (
-            <Text className="text-slate-400 text-xs text-center mt-2">
+            <Text className="text-slate-600 dark:text-slate-400 text-xs text-center mt-2">
               Vista previa de 20 registros. Exporta en PDF o Excel para ver los {result.rows.length} completos.
             </Text>
           ) : undefined

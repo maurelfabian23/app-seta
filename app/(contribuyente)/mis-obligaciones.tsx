@@ -131,7 +131,7 @@ export default function MisObligacionesScreen() {
       behavior={kb.behavior}
       enabled={kb.enabled}
       style={kb.style}
-      className="flex-1 bg-[#0B1120]"
+      className="flex-1 bg-slate-50 dark:bg-[#0B1120]"
     >
       <ScreenHeader
         title="Mis obligaciones"
@@ -159,27 +159,27 @@ export default function MisObligacionesScreen() {
           <View className="max-w-3xl w-full mx-auto mb-3">
             {activeFocusId && (
               <View className="bg-amber-500/10 border border-amber-500/40 rounded-xl p-3 mb-3 flex-row items-center justify-between gap-2">
-                <Text className="text-amber-300 text-xs font-semibold flex-1">
+                <Text className="text-amber-700 dark:text-amber-300 text-xs font-semibold flex-1">
                   Mostrando primero la obligación seleccionada desde tu notificación.
                 </Text>
                 <Pressable
                   onPress={() => setDismissedFocus(true)}
                   accessibilityRole="button"
-                  className="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700"
+                  className="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700"
                 >
-                  <Text className="text-slate-300 text-xs font-semibold">Ocultar aviso</Text>
+                  <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold">Ocultar aviso</Text>
                 </Pressable>
               </View>
             )}
 
             <View className="bg-sky-500/10 border border-sky-500/40 rounded-xl p-4 mb-4 flex-row justify-between items-center">
               <View className="flex-1 mr-2">
-                <Text className="text-sky-300 text-xs font-bold">Saldo a favor disponible</Text>
-                <Text className="text-slate-300 text-xs mt-0.5">
+                <Text className="text-sky-700 dark:text-sky-300 text-xs font-bold">Saldo a favor disponible</Text>
+                <Text className="text-slate-700 dark:text-slate-300 text-xs mt-0.5">
                   Crédito aplicable a obligaciones abiertas.
                 </Text>
               </View>
-              <Text className="text-sky-400 text-lg font-bold font-mono">
+              <Text className="text-sky-700 dark:text-sky-400 text-lg font-bold font-mono">
                 {formatBs(profile?.credit_balance || 0)}
               </Text>
             </View>
@@ -195,7 +195,7 @@ export default function MisObligacionesScreen() {
                 placeholder="Buscar por planilla o concepto"
                 placeholderTextColor="#64748b"
                 accessibilityLabel="Buscar obligación por planilla o concepto"
-                className="flex-1 min-h-[44px] bg-slate-900 border border-slate-800 rounded-xl px-4 text-sm text-white"
+                className="flex-1 min-h-[44px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-4 text-sm text-slate-900 dark:text-white"
               />
               <ActionButton
                 label="Buscar"
@@ -222,10 +222,10 @@ export default function MisObligacionesScreen() {
                   accessibilityRole="button"
                   accessibilityState={{ selected: statusFilter === f.key }}
                   className={`min-h-[38px] px-3.5 rounded-xl border justify-center ${
-                    statusFilter === f.key ? 'bg-amber-600 border-amber-500' : 'bg-slate-900 border-slate-800'
+                    statusFilter === f.key ? 'bg-amber-600 border-amber-500' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800'
                   }`}
                 >
-                  <Text className={`text-xs font-semibold ${statusFilter === f.key ? 'text-white' : 'text-slate-300'}`}>
+                  <Text className={`text-xs font-semibold ${statusFilter === f.key ? 'text-white' : 'text-slate-700 dark:text-slate-300'}`}>
                     {f.label}
                   </Text>
                 </Pressable>
@@ -236,8 +236,8 @@ export default function MisObligacionesScreen() {
         }
         ListEmptyComponent={
           !loading ? (
-            <View className="max-w-3xl w-full mx-auto py-8 items-center border-y border-slate-800">
-              <Text className="text-slate-400 text-xs">No se encontraron obligaciones con estos filtros.</Text>
+            <View className="max-w-3xl w-full mx-auto py-8 items-center border-y border-slate-200 dark:border-slate-800">
+              <Text className="text-slate-600 dark:text-slate-400 text-xs">No se encontraron obligaciones con estos filtros.</Text>
             </View>
           ) : undefined
         }
@@ -252,37 +252,37 @@ export default function MisObligacionesScreen() {
 
           return (
             <View
-              className={`max-w-3xl w-full mx-auto bg-slate-900 border rounded-2xl p-4 mb-3 ${
-                isFocused ? 'border-amber-500' : 'border-slate-800'
+              className={`max-w-3xl w-full mx-auto bg-white dark:bg-slate-900 border rounded-2xl p-4 mb-3 ${
+                isFocused ? 'border-amber-500' : 'border-slate-200 dark:border-slate-800'
               }`}
             >
               {isFocused && (
-                <Text className="text-amber-400 text-xs font-semibold mb-1.5">
+                <Text className="text-amber-700 dark:text-amber-400 text-xs font-semibold mb-1.5">
                   Registro seleccionado desde notificación
                 </Text>
               )}
               <View className="flex-row justify-between items-start mb-2">
                 <View className="flex-1 mr-2">
-                  <Text className="text-amber-400 font-mono text-xs font-semibold">
+                  <Text className="text-amber-700 dark:text-amber-400 font-mono text-xs font-semibold">
                     {obl.planilla_code} | {getCategoryLabel(obl.category)}
                   </Text>
-                  <Text className="text-white text-sm font-bold mt-0.5">{obl.concept}</Text>
+                  <Text className="text-slate-900 dark:text-white text-sm font-bold mt-0.5">{obl.concept}</Text>
                 </View>
                 <View className={`px-2.5 py-0.5 rounded-full border ${meta.bg} ${meta.border}`}>
                   <Text className={`text-[10px] font-semibold ${meta.text}`}>{meta.label}</Text>
                 </View>
               </View>
 
-              <View className="border-y border-slate-800 py-2.5 my-2 gap-1">
+              <View className="border-y border-slate-200 dark:border-slate-800 py-2.5 my-2 gap-1">
                 <View className="flex-row justify-between">
-                  <Text className="text-slate-400 text-xs">Emisión y vencimiento</Text>
-                  <Text className="text-slate-200 text-xs font-mono">
+                  <Text className="text-slate-600 dark:text-slate-400 text-xs">Emisión y vencimiento</Text>
+                  <Text className="text-slate-800 dark:text-slate-200 text-xs font-mono">
                     {obl.issued_at} / {obl.due_date}
                   </Text>
                 </View>
                 <View className="flex-row justify-between">
-                  <Text className="text-slate-400 text-xs">Total obligación</Text>
-                  <Text className="text-white text-xs font-mono font-semibold">{formatBs(obl.amount)}</Text>
+                  <Text className="text-slate-600 dark:text-slate-400 text-xs">Total obligación</Text>
+                  <Text className="text-slate-900 dark:text-white text-xs font-mono font-semibold">{formatBs(obl.amount)}</Text>
                 </View>
                 {Number(obl.late_fee_amount) > 0 && (
                   <View className="flex-row justify-between">
@@ -291,18 +291,18 @@ export default function MisObligacionesScreen() {
                   </View>
                 )}
                 <View className="flex-row justify-between">
-                  <Text className="text-emerald-400 text-xs">Pagado aprobado</Text>
-                  <Text className="text-emerald-400 text-xs font-mono font-semibold">{formatBs(obl.paid_amount)}</Text>
+                  <Text className="text-emerald-700 dark:text-emerald-400 text-xs">Pagado aprobado</Text>
+                  <Text className="text-emerald-700 dark:text-emerald-400 text-xs font-mono font-semibold">{formatBs(obl.paid_amount)}</Text>
                 </View>
                 {inReview > 0 && (
                   <View className="flex-row justify-between">
-                    <Text className="text-amber-400 text-xs">En revisión</Text>
-                    <Text className="text-amber-400 text-xs font-mono font-semibold">{formatBs(inReview)}</Text>
+                    <Text className="text-amber-700 dark:text-amber-400 text-xs">En revisión</Text>
+                    <Text className="text-amber-700 dark:text-amber-400 text-xs font-mono font-semibold">{formatBs(inReview)}</Text>
                   </View>
                 )}
                 <View className="flex-row justify-between pt-1">
-                  <Text className="text-slate-200 text-xs font-bold">Saldo pendiente</Text>
-                  <Text className="text-amber-400 text-sm font-mono font-bold">{formatBs(remaining)}</Text>
+                  <Text className="text-slate-800 dark:text-slate-200 text-xs font-bold">Saldo pendiente</Text>
+                  <Text className="text-amber-700 dark:text-amber-400 text-sm font-mono font-bold">{formatBs(remaining)}</Text>
                 </View>
               </View>
 
@@ -335,7 +335,7 @@ export default function MisObligacionesScreen() {
               )}
 
               {!canPay && obl.status !== 'paid' && inReview > 0 && (
-                <Text className="text-amber-400 text-xs text-center font-semibold mt-1">
+                <Text className="text-amber-700 dark:text-amber-400 text-xs text-center font-semibold mt-1">
                   Pagos en revisión cubren el 100% del saldo pendiente.
                 </Text>
               )}

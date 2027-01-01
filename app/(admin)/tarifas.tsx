@@ -250,16 +250,16 @@ export default function AdminTarifasScreen() {
   };
 
   const renderCatalogItem = ({ item }: { item: TaxCatalogItem }) => (
-    <View className="bg-slate-900 border border-slate-800 rounded-xl p-4 mb-3">
+    <View className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 mb-3">
       <View className="flex-row justify-between items-start mb-1.5">
         <View className="flex-1 mr-3">
-          <Text className="text-amber-400 font-mono text-xs font-semibold">
+          <Text className="text-amber-700 dark:text-amber-400 font-mono text-xs font-semibold">
             {item.code} · {getCategoryLabel(item.category)}
           </Text>
-          <Text className="text-white font-semibold text-sm mt-0.5">{item.name}</Text>
+          <Text className="text-slate-900 dark:text-white font-semibold text-sm mt-0.5">{item.name}</Text>
         </View>
-        <View className="bg-slate-800 border border-slate-700 px-2.5 py-1 rounded-lg">
-          <Text className="text-emerald-400 text-[11px] font-semibold font-mono">
+        <View className="bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 px-2.5 py-1 rounded-lg">
+          <Text className="text-emerald-700 dark:text-emerald-400 text-[11px] font-semibold font-mono">
             {item.calculation_type === 'formula'
               ? 'Fórmula'
               : item.calculation_type === 'fixed'
@@ -270,14 +270,14 @@ export default function AdminTarifasScreen() {
       </View>
 
       {item.calculation_type === 'formula' && item.formula_expression && (
-        <View className="bg-slate-950/70 border border-slate-800 rounded-xl p-2.5 my-2">
-          <Text className="text-sky-400 font-mono text-xs">{item.formula_expression}</Text>
+        <View className="bg-slate-100 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 rounded-xl p-2.5 my-2">
+          <Text className="text-sky-700 dark:text-sky-400 font-mono text-xs">{item.formula_expression}</Text>
         </View>
       )}
 
-      {item.description ? <Text className="text-slate-400 text-xs mb-2.5">{item.description}</Text> : null}
+      {item.description ? <Text className="text-slate-600 dark:text-slate-400 text-xs mb-2.5">{item.description}</Text> : null}
 
-      <View className="flex-row gap-2 pt-2.5 border-t border-slate-800">
+      <View className="flex-row gap-2 pt-2.5 border-t border-slate-200 dark:border-slate-800">
         <View className="flex-1">
           <ActionButton
             label="Editar"
@@ -307,7 +307,7 @@ export default function AdminTarifasScreen() {
       behavior={kb.behavior}
       enabled={kb.enabled}
       style={kb.style}
-      className="flex-1 bg-[#0B1120]"
+      className="flex-1 bg-slate-50 dark:bg-[#0B1120]"
     >
       <ScreenHeader
         title="Conceptos y tasa BCV"
@@ -331,10 +331,10 @@ export default function AdminTarifasScreen() {
         keyboardShouldPersistTaps="handled"
         contentContainerClassName="p-4 pb-12 max-w-3xl w-full mx-auto"
         ListHeaderComponent={
-          <View className="bg-slate-900 border border-amber-500/40 rounded-xl p-4 mb-5">
-            <Text className="text-white font-bold text-sm">Tasa oficial BCV / TCMMV</Text>
+          <View className="bg-white dark:bg-slate-900 border border-amber-500/40 rounded-xl p-4 mb-5">
+            <Text className="text-slate-900 dark:text-white font-bold text-sm">Tasa oficial BCV / TCMMV</Text>
             {settings?.updated_at ? (
-              <Text className="text-slate-400 text-xs mt-0.5">
+              <Text className="text-slate-600 dark:text-slate-400 text-xs mt-0.5">
                 Última actualización: {new Date(settings.updated_at).toLocaleDateString('es-VE')}
               </Text>
             ) : null}
@@ -344,7 +344,7 @@ export default function AdminTarifasScreen() {
                 onChangeText={(t) => setBcvInput(decimalAmount(t, 4, 6))}
                 keyboardType="numeric"
                 accessibilityLabel="Tasa oficial BCV"
-                className="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-4 min-h-[44px] text-amber-400 font-bold font-mono text-base"
+                className="flex-1 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 min-h-[44px] text-amber-700 dark:text-amber-400 font-bold font-mono text-base"
               />
               <ActionButton
                 label="Actualizar"
@@ -359,8 +359,8 @@ export default function AdminTarifasScreen() {
           loading ? (
             <ActivityIndicator size="large" color="#f59e0b" className="my-8" />
           ) : (
-            <View className="bg-slate-900 border border-slate-800 rounded-xl p-6 items-center">
-              <Text className="text-slate-400 text-sm">No hay conceptos tributarios registrados.</Text>
+            <View className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 items-center">
+              <Text className="text-slate-600 dark:text-slate-400 text-sm">No hay conceptos tributarios registrados.</Text>
             </View>
           )
         }
@@ -374,8 +374,8 @@ export default function AdminTarifasScreen() {
           style={modalKb.style}
           className="flex-1 bg-black/75 justify-end"
         >
-          <View className="bg-slate-900 border-t border-slate-700 rounded-t-3xl p-5 max-h-[92%] max-w-3xl w-full mx-auto">
-            <View className="flex-row justify-between items-center mb-3 pb-3 border-b border-slate-800">
+          <View className="bg-white dark:bg-slate-900 border-t border-slate-300 dark:border-slate-700 rounded-t-3xl p-5 max-h-[92%] max-w-3xl w-full mx-auto">
+            <View className="flex-row justify-between items-center mb-3 pb-3 border-b border-slate-200 dark:border-slate-800">
               <Text className="text-white text-base font-bold">
                 {editingItem ? 'Editar concepto' : 'Nuevo concepto tributario'}
               </Text>
@@ -383,27 +383,27 @@ export default function AdminTarifasScreen() {
                 onPress={() => setEditorOpen(false)}
                 accessibilityRole="button"
                 accessibilityLabel="Cerrar editor de concepto"
-                className="w-10 h-10 rounded-xl bg-slate-800 items-center justify-center"
+                className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 items-center justify-center"
               >
                 <SetaIcon name="close" size={18} color="#94a3b8" />
               </Pressable>
             </View>
 
             <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
-              <Text className="text-slate-300 text-xs font-semibold mb-1.5">Código único * (A-Z, 0-9, -, _)</Text>
+              <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-1.5">Código único * (A-Z, 0-9, -, _)</Text>
               <TextInput
                 value={code}
                 onChangeText={(t) => setCode(sanitizeUniqueCode(t))}
                 placeholder="Ej. DF-MORA-01"
                 placeholderTextColor="#64748b"
-                className="bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-sm text-amber-400 font-mono mb-3"
+                className="bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-3 text-sm text-amber-700 dark:text-amber-400 font-mono mb-3"
               />
 
-              <Text className="text-slate-300 text-xs font-semibold mb-1.5">Nombre *</Text>
+              <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-1.5">Nombre *</Text>
               <TextInput
                 value={name}
                 onChangeText={(t) => setName(safeAlphanumeric(t, 120))}
-                className="bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white mb-3"
+                className="bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-white mb-3"
               />
 
               <SelectPicker
@@ -414,13 +414,13 @@ export default function AdminTarifasScreen() {
                 searchable={false}
               />
 
-              <Text className="text-slate-300 text-xs font-semibold mb-1.5">Tipo de cálculo</Text>
+              <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-1.5">Tipo de cálculo</Text>
               <View className="flex-row gap-2 mb-3">
                 <Pressable
                   onPress={() => setCalcType('fixed')}
                   accessibilityRole="button"
                   accessibilityState={{ selected: calcType === 'fixed' }}
-                  className={`flex-1 min-h-[40px] rounded-xl border items-center justify-center ${calcType === 'fixed' ? 'bg-amber-600 border-amber-500' : 'bg-slate-800 border-slate-700'}`}
+                  className={`flex-1 min-h-[40px] rounded-xl border items-center justify-center ${calcType === 'fixed' ? 'bg-amber-600 border-amber-500' : 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700'}`}
                 >
                   <Text className="text-white text-xs font-semibold">Fijo</Text>
                 </Pressable>
@@ -428,7 +428,7 @@ export default function AdminTarifasScreen() {
                   onPress={() => setCalcType('percentage')}
                   accessibilityRole="button"
                   accessibilityState={{ selected: calcType === 'percentage' }}
-                  className={`flex-1 min-h-[40px] rounded-xl border items-center justify-center ${calcType === 'percentage' ? 'bg-amber-600 border-amber-500' : 'bg-slate-800 border-slate-700'}`}
+                  className={`flex-1 min-h-[40px] rounded-xl border items-center justify-center ${calcType === 'percentage' ? 'bg-amber-600 border-amber-500' : 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700'}`}
                 >
                   <Text className="text-white text-xs font-semibold">Porcentual</Text>
                 </Pressable>
@@ -436,7 +436,7 @@ export default function AdminTarifasScreen() {
                   onPress={() => setCalcType('formula')}
                   accessibilityRole="button"
                   accessibilityState={{ selected: calcType === 'formula' }}
-                  className={`flex-1 min-h-[40px] rounded-xl border items-center justify-center ${calcType === 'formula' ? 'bg-amber-600 border-amber-500' : 'bg-slate-800 border-slate-700'}`}
+                  className={`flex-1 min-h-[40px] rounded-xl border items-center justify-center ${calcType === 'formula' ? 'bg-amber-600 border-amber-500' : 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700'}`}
                 >
                   <Text className="text-white text-xs font-semibold">Fórmula</Text>
                 </Pressable>
@@ -445,20 +445,20 @@ export default function AdminTarifasScreen() {
               {calcType !== 'formula' ? (
                 <View className="flex-row gap-2 mb-3">
                   <View className="flex-1">
-                    <Text className="text-slate-300 text-xs font-semibold mb-1.5">
+                    <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-1.5">
                       {calcType === 'fixed' ? 'Tarifa (TCMMV)' : 'Factor (ej. 0.001)'}
                     </Text>
-                    <TextInput value={rateValue} onChangeText={(t) => setRateValue(decimalAmount(t, 4, 6))} keyboardType="numeric" className="bg-slate-800 border border-slate-700 rounded-xl px-3 py-3 text-sm text-white font-mono" />
+                    <TextInput value={rateValue} onChangeText={(t) => setRateValue(decimalAmount(t, 4, 6))} keyboardType="numeric" className="bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-3 text-sm text-slate-900 dark:text-white font-mono" />
                   </View>
                   <View className="flex-1">
-                    <Text className="text-slate-300 text-xs font-semibold mb-1.5">Unidad</Text>
-                    <TextInput value={unitName} onChangeText={(t) => setUnitName(safeAlphanumeric(t, 20))} className="bg-slate-800 border border-slate-700 rounded-xl px-3 py-3 text-sm text-white" />
+                    <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-1.5">Unidad</Text>
+                    <TextInput value={unitName} onChangeText={(t) => setUnitName(safeAlphanumeric(t, 20))} className="bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-3 text-sm text-slate-900 dark:text-white" />
                   </View>
                 </View>
               ) : (
-                <View className="bg-slate-950/70 border border-slate-800 rounded-xl p-3.5 mb-3">
-                  <Text className="text-amber-400 text-xs font-bold mb-1">Constructor de variables y fórmula</Text>
-                  <Text className="text-slate-400 text-xs mb-2.5">
+                <View className="bg-slate-100 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 rounded-xl p-3.5 mb-3">
+                  <Text className="text-amber-700 dark:text-amber-400 text-xs font-bold mb-1">Constructor de variables y fórmula</Text>
+                  <Text className="text-slate-600 dark:text-slate-400 text-xs mb-2.5">
                     Ejemplo: deuda * [base * dias] + 0.75 (admite paréntesis y corchetes)
                   </Text>
 
@@ -476,7 +476,7 @@ export default function AdminTarifasScreen() {
                         accessibilityLabel={`Eliminar variable ${v.key}`}
                         className="bg-sky-500/20 border border-sky-500/40 px-3 py-1.5 rounded-full flex-row items-center gap-1.5"
                       >
-                        <Text className="text-sky-300 text-xs font-mono">
+                        <Text className="text-sky-700 dark:text-sky-300 text-xs font-mono">
                           {v.key}={v.default_value}
                         </Text>
                         <SetaIcon name="close" size={12} color="#7dd3fc" />
@@ -485,9 +485,9 @@ export default function AdminTarifasScreen() {
                   />
 
                   <View className="flex-row gap-1.5 mb-2.5">
-                    <TextInput value={newVarKey} onChangeText={(t) => setNewVarKey(sanitizeVariableKey(t))} placeholder="clave" placeholderTextColor="#64748b" className="w-20 bg-slate-800 border border-slate-700 rounded-lg px-2.5 min-h-[40px] text-xs text-white font-mono" />
-                    <TextInput value={newVarLabel} onChangeText={setNewVarLabel} placeholder="Etiqueta" placeholderTextColor="#64748b" className="flex-1 bg-slate-800 border border-slate-700 rounded-lg px-2.5 min-h-[40px] text-xs text-white" />
-                    <TextInput value={newVarDefault} onChangeText={(t) => setNewVarDefault(decimalAmount(t, 4))} placeholder="Val" placeholderTextColor="#64748b" keyboardType="numeric" className="w-16 bg-slate-800 border border-slate-700 rounded-lg px-2.5 min-h-[40px] text-xs text-white font-mono" />
+                    <TextInput value={newVarKey} onChangeText={(t) => setNewVarKey(sanitizeVariableKey(t))} placeholder="clave" placeholderTextColor="#64748b" className="w-20 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 min-h-[40px] text-xs text-slate-900 dark:text-white font-mono" />
+                    <TextInput value={newVarLabel} onChangeText={setNewVarLabel} placeholder="Etiqueta" placeholderTextColor="#64748b" className="flex-1 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 min-h-[40px] text-xs text-slate-900 dark:text-white" />
+                    <TextInput value={newVarDefault} onChangeText={(t) => setNewVarDefault(decimalAmount(t, 4))} placeholder="Val" placeholderTextColor="#64748b" keyboardType="numeric" className="w-16 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 min-h-[40px] text-xs text-slate-900 dark:text-white font-mono" />
                     <Pressable
                       onPress={addVariable}
                       accessibilityRole="button"
@@ -503,7 +503,7 @@ export default function AdminTarifasScreen() {
                     onChangeText={setFormulaExpr}
                     placeholder="deuda * (base * dias) + 0.75"
                     placeholderTextColor="#64748b"
-                    className="bg-slate-800 border border-slate-700 rounded-xl px-3 py-3 text-xs text-sky-300 font-mono mb-2"
+                    className="bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-3 text-xs text-sky-700 dark:text-sky-300 font-mono mb-2"
                   />
                   {previewFormula && (
                     <View className="flex-row items-center gap-1.5">
@@ -512,7 +512,7 @@ export default function AdminTarifasScreen() {
                         size={14}
                         color={previewFormula.ok ? '#34d399' : '#f87171'}
                       />
-                      <Text className={`text-xs font-semibold flex-1 ${previewFormula.ok ? 'text-emerald-400' : 'text-red-400'}`}>
+                      <Text className={`text-xs font-semibold flex-1 ${previewFormula.ok ? 'text-emerald-700 dark:text-emerald-400' : 'text-red-700 dark:text-red-400'}`}>
                         {previewFormula.msg}
                       </Text>
                     </View>
@@ -520,12 +520,12 @@ export default function AdminTarifasScreen() {
                 </View>
               )}
 
-              <Text className="text-slate-300 text-xs font-semibold mb-1.5">Descripción / Base legal</Text>
+              <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-1.5">Descripción / Base legal</Text>
               <TextInput
                 value={description}
                 onChangeText={(t) => setDescription(safeAlphanumeric(t, 250))}
                 multiline
-                className="bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white mb-4 min-h-[72px]"
+                className="bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-white mb-4 min-h-[72px]"
               />
 
               <View className="pb-4">
@@ -543,17 +543,17 @@ export default function AdminTarifasScreen() {
       {/* Modal Historial de Modificaciones */}
       <Modal visible={historyOpen} transparent animationType="slide" onRequestClose={() => setHistoryOpen(false)}>
         <View className="flex-1 bg-black/75 justify-end">
-          <View className="bg-slate-900 border-t border-slate-700 rounded-t-3xl p-5 max-h-[82%] max-w-3xl w-full mx-auto">
-            <View className="flex-row justify-between items-center mb-3 pb-3 border-b border-slate-800">
+          <View className="bg-white dark:bg-slate-900 border-t border-slate-300 dark:border-slate-700 rounded-t-3xl p-5 max-h-[82%] max-w-3xl w-full mx-auto">
+            <View className="flex-row justify-between items-center mb-3 pb-3 border-b border-slate-200 dark:border-slate-800">
               <View className="flex-1 mr-3">
                 <Text className="text-white text-base font-bold">Historial de modificaciones</Text>
-                <Text className="text-amber-400 text-xs mt-0.5" numberOfLines={1}>{historyItemName}</Text>
+                <Text className="text-amber-700 dark:text-amber-400 text-xs mt-0.5" numberOfLines={1}>{historyItemName}</Text>
               </View>
               <Pressable
                 onPress={() => setHistoryOpen(false)}
                 accessibilityRole="button"
                 accessibilityLabel="Cerrar historial"
-                className="w-10 h-10 rounded-xl bg-slate-800 items-center justify-center"
+                className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 items-center justify-center"
               >
                 <SetaIcon name="close" size={18} color="#94a3b8" />
               </Pressable>
@@ -567,21 +567,21 @@ export default function AdminTarifasScreen() {
                 loadingHistory ? (
                   <ActivityIndicator color="#f59e0b" className="my-6" />
                 ) : (
-                  <Text className="text-slate-400 text-xs text-center py-6">
+                  <Text className="text-slate-600 dark:text-slate-400 text-xs text-center py-6">
                     Este concepto aún no tiene modificaciones registradas.
                   </Text>
                 )
               }
               renderItem={({ item: h }) => (
-                <View className="bg-slate-800/70 border border-slate-700 rounded-xl p-3 mb-2.5">
-                  <Text className="text-amber-400 text-[11px] font-mono font-semibold">
+                <View className="bg-slate-100 dark:bg-slate-800/70 border border-slate-300 dark:border-slate-700 rounded-xl p-3 mb-2.5">
+                  <Text className="text-amber-700 dark:text-amber-400 text-[11px] font-mono font-semibold">
                     {h.changed_by_name} ({h.changed_by_doc}) · {new Date(h.changed_at).toLocaleString('es-VE')}
                   </Text>
-                  <Text className="text-slate-300 text-xs mt-1">
-                    Tarifa: {h.old_values?.rate_value} → <Text className="text-white font-semibold">{h.new_values?.rate_value}</Text>
+                  <Text className="text-slate-700 dark:text-slate-300 text-xs mt-1">
+                    Tarifa: {h.old_values?.rate_value} → <Text className="text-slate-900 dark:text-white font-semibold">{h.new_values?.rate_value}</Text>
                   </Text>
                   {h.new_values?.formula_expression !== h.old_values?.formula_expression && (
-                    <Text className="text-sky-400 text-xs font-mono mt-1">
+                    <Text className="text-sky-700 dark:text-sky-400 text-xs font-mono mt-1">
                       Fórmula: {h.old_values?.formula_expression || '-'} → {h.new_values?.formula_expression || '-'}
                     </Text>
                   )}

@@ -243,7 +243,7 @@ export default function CrearPlanillaScreen() {
       behavior={kb.behavior}
       enabled={kb.enabled}
       style={kb.style}
-      className="flex-1 bg-[#0B1120]"
+      className="flex-1 bg-slate-50 dark:bg-[#0B1120]"
     >
       <ScreenHeader
         title={linkedObligation ? `Pagar ${linkedObligation.planilla_code}` : 'Declarar y pagar'}
@@ -258,46 +258,46 @@ export default function CrearPlanillaScreen() {
         contentContainerClassName="p-4 pb-12 max-w-3xl w-full mx-auto"
         ListHeaderComponent={
           <View>
-            <View className="flex-row justify-between items-center border-b border-slate-800 pb-3 mb-4">
+            <View className="flex-row justify-between items-center border-b border-slate-200 dark:border-slate-800 pb-3 mb-4">
               <View>
-                <Text className="text-slate-400 text-xs">Tasa oficial BCV / TCMMV</Text>
-                <Text className="text-slate-300 text-xs">Cálculo indexado con respaldo offline</Text>
+                <Text className="text-slate-600 dark:text-slate-400 text-xs">Tasa oficial BCV / TCMMV</Text>
+                <Text className="text-slate-700 dark:text-slate-300 text-xs">Cálculo indexado con respaldo offline</Text>
               </View>
-              <Text className="text-amber-400 text-base font-bold font-mono">
+              <Text className="text-amber-700 dark:text-amber-400 text-base font-bold font-mono">
                 Bs. {taxSettings ? taxSettings.bcv_rate.toFixed(2) : '45.50'}
               </Text>
             </View>
 
             {linkedObligation ? (
-              <View className="bg-slate-900 border border-slate-800 p-4 rounded-2xl mb-4">
-                <Text className="text-amber-400 font-mono text-xs font-semibold mb-1">
+              <View className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-2xl mb-4">
+                <Text className="text-amber-700 dark:text-amber-400 font-mono text-xs font-semibold mb-1">
                   {linkedObligation.planilla_code} | {getCategoryLabel(linkedObligation.category)}
                 </Text>
-                <Text className="text-white font-bold text-sm mb-3">{linkedObligation.concept}</Text>
-                <View className="flex-row justify-between border-y border-slate-800 py-2.5 mb-3">
-                  <Text className="text-slate-400 text-xs">Saldo pendiente</Text>
-                  <Text className="text-amber-400 text-sm font-bold font-mono">
+                <Text className="text-slate-900 dark:text-white font-bold text-sm mb-3">{linkedObligation.concept}</Text>
+                <View className="flex-row justify-between border-y border-slate-200 dark:border-slate-800 py-2.5 mb-3">
+                  <Text className="text-slate-600 dark:text-slate-400 text-xs">Saldo pendiente</Text>
+                  <Text className="text-amber-700 dark:text-amber-400 text-sm font-bold font-mono">
                     {formatBs(linkedRemaining || 0)}
                   </Text>
                 </View>
-                <Text className="text-slate-300 text-xs font-semibold mb-1">Monto a pagar en Bs.</Text>
+                <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-1">Monto a pagar en Bs.</Text>
                 <TextInput
                   value={amount}
                   onChangeText={(t) => setAmount(decimalAmount(t))}
                   keyboardType="numeric"
                   accessibilityLabel="Monto a pagar en bolívares"
-                  className="min-h-[46px] bg-slate-800 border border-slate-700 rounded-xl px-4 text-base font-bold text-emerald-400 font-mono"
+                  className="min-h-[46px] bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 text-base font-bold text-emerald-700 dark:text-emerald-400 font-mono"
                 />
                 {willCreateSurplus && (
-                  <Text className="text-sky-400 text-xs mt-2 leading-4">
+                  <Text className="text-sky-700 dark:text-sky-400 text-xs mt-2 leading-4">
                     El excedente ({formatBs(parsedAmount - (linkedRemaining || 0))}) no es reembolsable y se acreditará como saldo a favor al aprobarse el pago.
                   </Text>
                 )}
               </View>
             ) : (
-              <View className="bg-slate-900 border border-slate-800 p-5 rounded-t-2xl">
-                <Text className="text-white text-base font-bold mb-1">Concepto tributario</Text>
-                <Text className="text-slate-400 text-xs mb-3">
+              <View className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 rounded-t-2xl">
+                <Text className="text-slate-900 dark:text-white text-base font-bold mb-1">Concepto tributario</Text>
+                <Text className="text-slate-600 dark:text-slate-400 text-xs mb-3">
                   Elige el trámite o especie fiscal para calcular el monto.
                 </Text>
 
@@ -322,15 +322,15 @@ export default function CrearPlanillaScreen() {
                     />
 
                     {selectedItem?.calculation_type === 'formula' ? (
-                      <View className="border-t border-slate-800 pt-3">
-                        <Text className="text-amber-400 text-xs font-semibold mb-1">Fórmula compuesta</Text>
-                        <Text className="text-slate-300 font-mono text-xs mb-2">
+                      <View className="border-t border-slate-200 dark:border-slate-800 pt-3">
+                        <Text className="text-amber-700 dark:text-amber-400 text-xs font-semibold mb-1">Fórmula compuesta</Text>
+                        <Text className="text-slate-700 dark:text-slate-300 font-mono text-xs mb-2">
                           {selectedItem.formula_expression}
                         </Text>
                       </View>
                     ) : (
                       <View className="mb-1">
-                        <Text className="text-slate-300 text-xs font-semibold mb-1">
+                        <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-1">
                           {selectedItem?.calculation_type === 'fixed'
                             ? `Cantidad (${selectedItem.unit_name})`
                             : 'Base imponible manual (Bs.)'}
@@ -339,7 +339,7 @@ export default function CrearPlanillaScreen() {
                           value={calculationInput}
                           onChangeText={handleInputChange}
                           keyboardType="numeric"
-                          className="min-h-[46px] bg-slate-800 border border-slate-700 rounded-xl px-4 text-base font-bold text-white font-mono"
+                          className="min-h-[46px] bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 text-base font-bold text-slate-900 dark:text-white font-mono"
                         />
                       </View>
                     )}
@@ -350,8 +350,8 @@ export default function CrearPlanillaScreen() {
           </View>
         }
         renderItem={({ item: v }) => (
-          <View className="bg-slate-900 border-x border-slate-800 px-5 pb-2.5">
-            <Text className="text-slate-300 text-xs font-semibold mb-1">
+          <View className="bg-white dark:bg-slate-900 border-x border-slate-200 dark:border-slate-800 px-5 pb-2.5">
+            <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-1">
               {v.label} ({v.key})
             </Text>
             <TextInput
@@ -360,34 +360,34 @@ export default function CrearPlanillaScreen() {
               keyboardType="numeric"
               placeholder={String(v.default_value)}
               placeholderTextColor="#64748b"
-              className="min-h-[44px] bg-slate-800 border border-slate-700 rounded-xl px-3.5 text-sm text-white font-mono"
+              className="min-h-[44px] bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 text-sm text-slate-900 dark:text-white font-mono"
             />
           </View>
         )}
         ListFooterComponent={
           <View>
             {!linkedObligation && !loadingConfig && (
-              <View className="bg-slate-900 border-x border-b border-slate-800 px-5 pb-5 rounded-b-2xl mb-4">
-                <View className="flex-row justify-between items-center border-y border-slate-800 py-3 mb-3">
-                  <Text className="text-slate-300 text-xs font-semibold">Total a liquidar</Text>
-                  <Text className="text-emerald-400 text-lg font-bold font-mono">
+              <View className="bg-white dark:bg-slate-900 border-x border-b border-slate-200 dark:border-slate-800 px-5 pb-5 rounded-b-2xl mb-4">
+                <View className="flex-row justify-between items-center border-y border-slate-200 dark:border-slate-800 py-3 mb-3">
+                  <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold">Total a liquidar</Text>
+                  <Text className="text-emerald-700 dark:text-emerald-400 text-lg font-bold font-mono">
                     {formatBs(parsedAmount)}
                   </Text>
                 </View>
 
-                <Text className="text-slate-300 text-xs font-semibold mb-1">Concepto en planilla</Text>
+                <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-1">Concepto en planilla</Text>
                 <TextInput
                   value={concept}
                   onChangeText={(t) => setConcept(safeAlphanumeric(t, 200))}
                   maxLength={200}
                   multiline
-                  className="min-h-[60px] bg-slate-800 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white"
+                  className="min-h-[60px] bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-white"
                 />
               </View>
             )}
 
-            <View className="bg-slate-900 border border-slate-800 p-5 rounded-2xl mb-5">
-              <Text className="text-white text-base font-bold mb-3">Comprobante bancario</Text>
+            <View className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 rounded-2xl mb-5">
+              <Text className="text-slate-900 dark:text-white text-base font-bold mb-3">Comprobante bancario</Text>
 
               <View className="flex-row gap-2 mb-4">
                 <Pressable
@@ -395,7 +395,7 @@ export default function CrearPlanillaScreen() {
                   accessibilityRole="radio"
                   accessibilityState={{ selected: paymentMethod === 'pago_movil' }}
                   className={`flex-1 min-h-[44px] rounded-xl border flex-row items-center justify-center gap-1.5 ${
-                    paymentMethod === 'pago_movil' ? 'bg-amber-600 border-amber-500' : 'bg-slate-800 border-slate-700'
+                    paymentMethod === 'pago_movil' ? 'bg-amber-600 border-amber-500' : 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700'
                   }`}
                 >
                   <SetaIcon name="wallet" size={15} color="#ffffff" />
@@ -406,7 +406,7 @@ export default function CrearPlanillaScreen() {
                   accessibilityRole="radio"
                   accessibilityState={{ selected: paymentMethod === 'transferencia' }}
                   className={`flex-1 min-h-[44px] rounded-xl border flex-row items-center justify-center gap-1.5 ${
-                    paymentMethod === 'transferencia' ? 'bg-amber-600 border-amber-500' : 'bg-slate-800 border-slate-700'
+                    paymentMethod === 'transferencia' ? 'bg-amber-600 border-amber-500' : 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700'
                   }`}
                 >
                   <SetaIcon name="bank" size={15} color="#ffffff" />
@@ -425,7 +425,7 @@ export default function CrearPlanillaScreen() {
                 searchPlaceholder="Buscar banco..."
               />
 
-              <Text className="text-slate-300 text-xs font-semibold mb-1.5">
+              <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-1.5">
                 Referencia bancaria (6 a 20 dígitos)
               </Text>
               <TextInput
@@ -435,10 +435,10 @@ export default function CrearPlanillaScreen() {
                 keyboardType="number-pad"
                 placeholder="12345678"
                 placeholderTextColor="#64748b"
-                className="min-h-[46px] bg-slate-800 border border-slate-700 rounded-xl px-4 text-base font-bold text-amber-400 font-mono mb-4"
+                className="min-h-[46px] bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 text-base font-bold text-amber-700 dark:text-amber-400 font-mono mb-4"
               />
 
-              <Text className="text-slate-300 text-xs font-semibold mb-2">
+              <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-2">
                 Captura del comprobante (JPG, PNG o WEBP, máximo 5 MB)
               </Text>
               {receiptUri ? (
@@ -447,7 +447,7 @@ export default function CrearPlanillaScreen() {
                     source={{ uri: receiptUri }}
                     alt="Vista previa del comprobante bancario adjunto"
                     accessibilityLabel="Vista previa del comprobante bancario adjunto"
-                    className="w-full h-44 rounded-xl border border-emerald-500/40 bg-slate-950"
+                    className="w-full h-44 rounded-xl border border-emerald-500/40 bg-slate-100 dark:bg-slate-950"
                     resizeMode="contain"
                   />
                   <ActionButton label="Cambiar imagen" variant="secondary" compact onPress={handlePickImage} />
@@ -457,12 +457,12 @@ export default function CrearPlanillaScreen() {
                   onPress={handlePickImage}
                   accessibilityRole="button"
                   accessibilityLabel="Adjuntar comprobante bancario"
-                  className="min-h-[88px] border border-dashed border-amber-500/50 bg-slate-800/50 p-5 rounded-xl items-center justify-center gap-1.5"
+                  className="min-h-[88px] border border-dashed border-amber-500/50 bg-slate-100/80 dark:bg-slate-800/50 p-5 rounded-xl items-center justify-center gap-1.5"
                   style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}
                 >
                   <SetaIcon name="upload" size={20} color="#f59e0b" />
-                  <Text className="text-amber-400 font-semibold text-xs">Adjuntar comprobante bancario</Text>
-                  <Text className="text-slate-400 text-xs">Tamaño máximo 5 MB</Text>
+                  <Text className="text-amber-700 dark:text-amber-400 font-semibold text-xs">Adjuntar comprobante bancario</Text>
+                  <Text className="text-slate-600 dark:text-slate-400 text-xs">Tamaño máximo 5 MB</Text>
                 </Pressable>
               )}
             </View>

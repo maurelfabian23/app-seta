@@ -103,7 +103,7 @@ export default function RegistroScreen() {
       behavior={kb.behavior}
       enabled={kb.enabled}
       style={kb.style}
-      className="flex-1 bg-[#0B1120]"
+      className="flex-1 bg-slate-50 dark:bg-[#0B1120]"
     >
       <ScreenHeader
         title="Registro RITEA"
@@ -115,9 +115,9 @@ export default function RegistroScreen() {
         keyboardShouldPersistTaps="handled"
         contentContainerClassName="p-4 pb-12 max-w-lg w-full mx-auto"
       >
-        <View className="bg-slate-900 border border-slate-800 rounded-2xl p-5">
-          <Text className="text-white text-lg font-bold mb-1">Crear cuenta tributaria</Text>
-          <Text className="text-slate-400 text-xs mb-5 leading-5">
+        <View className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5">
+          <Text className="text-slate-900 dark:text-white text-lg font-bold mb-1">Crear cuenta tributaria</Text>
+          <Text className="text-slate-600 dark:text-slate-400 text-xs mb-5 leading-5">
             Verificamos la disponibilidad de correo y documento antes de registrar tu cuenta.
           </Text>
 
@@ -128,7 +128,7 @@ export default function RegistroScreen() {
             onChangeDocNumber={setDocNumber}
           />
 
-          <Text className="text-slate-300 text-xs font-semibold mb-1.5">
+          <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-1.5">
             {isJuridico ? 'Razón social (mínimo 3 caracteres)' : 'Nombres y apellidos (mínimo 3 caracteres)'}
           </Text>
           <TextInput
@@ -137,7 +137,7 @@ export default function RegistroScreen() {
             maxLength={120}
             placeholder={isJuridico ? 'Ej. Inversiones Aragua C.A.' : 'Ej. Pedro José Pérez'}
             placeholderTextColor="#64748b"
-            className="min-h-[46px] bg-slate-800 border border-slate-700 rounded-xl px-4 py-2.5 text-base text-white mb-4"
+            className="min-h-[46px] bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-base text-slate-900 dark:text-white mb-4"
           />
 
           <PhoneInput
@@ -156,7 +156,7 @@ export default function RegistroScreen() {
             searchPlaceholder="Buscar municipio de Aragua..."
           />
 
-          <Text className="text-slate-300 text-xs font-semibold mb-1.5">
+          <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-1.5">
             Domicilio fiscal (mínimo 10 caracteres)
           </Text>
           <TextInput
@@ -167,10 +167,10 @@ export default function RegistroScreen() {
             numberOfLines={2}
             placeholder="Av. Las Delicias, Edif. Centro, Piso 2, Maracay"
             placeholderTextColor="#64748b"
-            className="min-h-[64px] bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-base text-white mb-4"
+            className="min-h-[64px] bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-3 text-base text-slate-900 dark:text-white mb-4"
           />
 
-          <Text className="text-slate-300 text-xs font-semibold mb-1.5">Correo electrónico</Text>
+          <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-1.5">Correo electrónico</Text>
           <TextInput
             value={email}
             onChangeText={setEmail}
@@ -178,10 +178,10 @@ export default function RegistroScreen() {
             keyboardType="email-address"
             placeholder="correo@ejemplo.com"
             placeholderTextColor="#64748b"
-            className="min-h-[46px] bg-slate-800 border border-slate-700 rounded-xl px-4 py-2.5 text-base text-white mb-4"
+            className="min-h-[46px] bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-base text-slate-900 dark:text-white mb-4"
           />
 
-          <Text className="text-slate-300 text-xs font-semibold mb-1.5">
+          <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-1.5">
             Contraseña (mínimo 8 caracteres, mayúscula, minúscula y número)
           </Text>
           <TextInput
@@ -190,33 +190,33 @@ export default function RegistroScreen() {
             secureTextEntry
             placeholder="Crea una contraseña segura"
             placeholderTextColor="#64748b"
-            className="min-h-[46px] bg-slate-800 border border-slate-700 rounded-xl px-4 py-2.5 text-base text-white mb-4"
+            className="min-h-[46px] bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-base text-slate-900 dark:text-white mb-4"
           />
 
-          <Text className="text-slate-300 text-xs font-semibold mb-1.5">Confirmar contraseña</Text>
+          <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-1.5">Confirmar contraseña</Text>
           <TextInput
             value={confirmPassword}
             onChangeText={setConfirmPassword}
             secureTextEntry
             placeholder="Repite la contraseña"
             placeholderTextColor="#64748b"
-            className="min-h-[46px] bg-slate-800 border border-slate-700 rounded-xl px-4 py-2.5 text-base text-white mb-4"
+            className="min-h-[46px] bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-base text-slate-900 dark:text-white mb-4"
           />
 
           <Pressable
             onPress={() => setAcceptedTerms(!acceptedTerms)}
             accessibilityRole="checkbox"
             accessibilityState={{ checked: acceptedTerms }}
-            className="flex-row items-center mb-6 p-3 min-h-[48px] bg-slate-800/70 rounded-xl border border-slate-700"
+            className="flex-row items-center mb-6 p-3 min-h-[48px] bg-slate-100 dark:bg-slate-800/70 rounded-xl border border-slate-300 dark:border-slate-700"
           >
             <View
               className={`w-5 h-5 rounded-md border items-center justify-center mr-3 ${
-                acceptedTerms ? 'bg-amber-600 border-amber-500' : 'bg-slate-900 border-slate-600'
+                acceptedTerms ? 'bg-amber-600 border-amber-500' : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-600'
               }`}
             >
               {acceptedTerms && <SetaIcon name="check" size={13} color="#ffffff" />}
             </View>
-            <Text className="flex-1 text-xs text-slate-300 leading-4">
+            <Text className="flex-1 text-xs text-slate-700 dark:text-slate-300 leading-4">
               Acepto los términos de servicio y la política de datos del SETA Aragua.
             </Text>
           </Pressable>

@@ -145,14 +145,14 @@ export const AppAlertModal: React.FC = () => {
   const getButtonStyle = (btn: AlertButton, index: number) => {
     if (btn.style === 'cancel') {
       return {
-        container: 'bg-slate-800 border border-slate-700',
-        text: 'text-slate-200',
+        container: 'bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700',
+        text: 'text-slate-800 dark:text-slate-200',
       };
     }
     if (btn.style === 'destructive') {
       return {
         container: 'bg-red-700/25 border border-red-500/50',
-        text: 'text-red-300',
+        text: 'text-red-700 dark:text-red-300',
       };
     }
     const isPrimary =
@@ -164,8 +164,8 @@ export const AppAlertModal: React.FC = () => {
       };
     }
     return {
-      container: 'bg-slate-800 border border-slate-700',
-      text: 'text-slate-200',
+      container: 'bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700',
+      text: 'text-slate-800 dark:text-slate-200',
     };
   };
 
@@ -178,7 +178,7 @@ export const AppAlertModal: React.FC = () => {
       onRequestClose={handleHardwareClose}
     >
       <View className="flex-1 bg-black/75 justify-center items-center px-5">
-        <View className="bg-slate-900 border border-slate-700/90 rounded-2xl overflow-hidden max-w-sm w-full">
+        <View className="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700/90 rounded-2xl overflow-hidden max-w-sm w-full">
           <View className={`h-[3px] w-full ${visuals.barClass}`} />
 
           <View className="p-5">
@@ -190,11 +190,11 @@ export const AppAlertModal: React.FC = () => {
               </View>
 
               <View className="flex-1 min-w-0 pt-0.5">
-                <Text className="text-white text-base font-bold leading-5">
+                <Text className="text-slate-900 dark:text-white text-base font-bold leading-5">
                   {current.title}
                 </Text>
                 {current.message ? (
-                  <Text className="text-slate-300 text-sm leading-5 mt-2">
+                  <Text className="text-slate-700 dark:text-slate-300 text-sm leading-5 mt-2">
                     {current.message}
                   </Text>
                 ) : null}
@@ -202,7 +202,7 @@ export const AppAlertModal: React.FC = () => {
             </View>
 
             <View
-              className={`mt-5 pt-4 border-t border-slate-800 ${
+              className={`mt-5 pt-4 border-t border-slate-200 dark:border-slate-800 ${
                 isTwoButtons ? 'flex-row gap-2.5' : 'gap-2.5'
               }`}
             >

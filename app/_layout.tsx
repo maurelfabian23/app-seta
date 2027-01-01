@@ -1,7 +1,7 @@
 // app/_layout.tsx
 import '../global.css';
 import React, { useEffect, useState } from 'react';
-import { View, Text, StyleSheet, Pressable, ScrollView } from 'react-native';
+import { Appearance, Platform, View, Text, StyleSheet, Pressable, ScrollView } from 'react-native';
 import { Stack, useRootNavigationState, useRouter, useSegments } from 'expo-router';
 import { SafeAreaProvider, initialWindowMetrics } from 'react-native-safe-area-context';
 import { StatusBar as ExpoStatusBar } from 'expo-status-bar';
@@ -9,6 +9,7 @@ import { QueryClientProvider } from '@tanstack/react-query';
 import NetInfo from '@react-native-community/netinfo';
 import { isSupabaseConfigured, supabase } from '@/src/services/supabase';
 import { useAuthStore } from '@/src/stores/authStore';
+import { useAppTheme, useThemeStore } from '@/src/stores/themeStore';
 import { authService } from '@/src/services/auth';
 import { offlineSyncService, subscribePaymentQueue } from '@/src/services/offlineSyncService';
 import { offlineActionQueue, subscribeOfflineQueue } from '@/src/services/offlineActionQueue';
@@ -87,13 +88,14 @@ function RootLayoutShell({
   onOpenQueue: () => void;
 }) {
   const rawStatusBarTop = useRawStatusBarTop();
+  const { colors } = useAppTheme();
   const hasTopBanner = !isSupabaseConfigured || isOffline || pendingTotal > 0;
 
   return (
     <TopBannerInsetContext.Provider value={hasTopBanner}>
-      <View className="flex-1 bg-[#0B1120]">
+      <View className="flex-1 bg-slate-50 dark:bg-[#0B1120]">
         {hasTopBanner && (
-          <View className="bg-[#0B1120]" style={{ paddingTop: rawStatusBarTop }}>
+          <View className="bg-[#071738]" style={{ paddingTop: rawStatusBarTop }}>
             {!isSupabaseConfigured && (
               <View className="bg-red-700 px-4 py-2 items-center justify-center">
                 <Text className="text-white text-xs font-semibold text-center">
@@ -140,7 +142,7 @@ function RootLayoutShell({
         <Stack
           screenOptions={{
             headerShown: false,
-            contentStyle: { backgroundColor: '#0B1120' },
+            contentStyle: { backgroundColor: colors.canvas },
           }}
         />
         <AnimatedSplashOverlay isLoading={isLoading} />
@@ -152,6 +154,8 @@ function RootLayoutShell({
 
 function RootLayoutContent() {
   const { session, profile, profileResolved, isLoading, setAuth, setLoading } = useAuthStore();
+  const hydrateTheme = useThemeStore((s) => s.hydrateTheme);
+  const syncSystemTheme = useThemeStore((s) => s.syncSystemTheme);
   const segments = useSegments();
   const router = useRouter();
   const rootNavigationState = useRootNavigationState();
@@ -160,15 +164,29 @@ function RootLayoutContent() {
   const [queueModalVisible, setQueueModalVisible] = useState(false);
 
   useEffect(() => {
-    if (typeof document !== 'undefined') {
-      document.documentElement.classList.add('dark');
+    hydrateTheme();
+
+    const appearanceSub = Appearance.addChangeListener(() => {
+      syncSystemTheme();
+    });
+
+    let mediaQuery: MediaQueryList | null = null;
+    const handleWebMediaChange = () => syncSystemTheme();
+    if (Platform.OS === 'web' && typeof window !== 'undefined' && window.matchMedia) {
+      mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+      mediaQuery.addEventListener?.('change', handleWebMediaChange);
     }
+
     hydrateQueryCache();
     const unsubCache = queryClient.getQueryCache().subscribe(() => {
       schedulePersistQueryCache();
     });
-    return () => unsubCache();
-  }, []);
+    return () => {
+      appearanceSub.remove();
+      mediaQuery?.removeEventListener?.('change', handleWebMediaChange);
+      unsubCache();
+    };
+  }, [hydrateTheme, syncSystemTheme]);
 
   useEffect(() => {
     let isMounted = true;
@@ -317,10 +335,12 @@ function RootLayoutContent() {
     }
   }, [session, profile, profileResolved, isLoading, segments, rootNavigationState?.key]);
 
+  const { isDark } = useAppTheme();
+
   return (
     <SafeAreaProvider initialMetrics={initialWindowMetrics}>
       <QueryClientProvider client={queryClient}>
-        <ExpoStatusBar style="light" />
+        <ExpoStatusBar style={isDark ? 'light' : 'dark'} />
         <RootLayoutShell
           isOffline={isOffline}
           isLoading={isLoading}

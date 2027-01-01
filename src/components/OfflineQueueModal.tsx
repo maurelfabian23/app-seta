@@ -135,17 +135,17 @@ export const OfflineQueueModal: React.FC<OfflineQueueModalProps> = ({ visible, o
       onRequestClose={onClose}
     >
       <View className="flex-1 bg-black/75 justify-center items-center px-4 py-8">
-        <View className="bg-slate-900 border border-slate-700 rounded-2xl overflow-hidden max-w-md w-full max-h-[80%]">
+        <View className="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-2xl overflow-hidden max-w-md w-full max-h-[80%]">
           <View className="h-[3px] w-full bg-amber-500" />
 
-          <View className="p-4 border-b border-slate-800 flex-row items-center justify-between gap-2">
+          <View className="p-4 border-b border-slate-200 dark:border-slate-800 flex-row items-center justify-between gap-2">
             <View className="flex-row items-center gap-2.5 flex-1">
               <View className="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/35 items-center justify-center">
                 <SetaIcon name="sync" size={18} color="#fbbf24" />
               </View>
               <View className="flex-1">
-                <Text className="text-white text-base font-bold">Cola de sincronización</Text>
-                <Text className="text-slate-400 text-xs">
+                <Text className="text-slate-900 dark:text-white text-base font-bold">Cola de sincronización</Text>
+                <Text className="text-slate-600 dark:text-slate-400 text-xs">
                   {rows.length} operación(es) guardada(s) en el dispositivo
                 </Text>
               </View>
@@ -154,7 +154,7 @@ export const OfflineQueueModal: React.FC<OfflineQueueModalProps> = ({ visible, o
               onPress={onClose}
               accessibilityRole="button"
               accessibilityLabel="Cerrar cola de sincronización"
-              className="w-10 h-10 rounded-xl bg-slate-800 border border-slate-700 items-center justify-center"
+              className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 items-center justify-center"
             >
               <SetaIcon name="close" size={16} color="#cbd5e1" />
             </Pressable>
@@ -167,10 +167,10 @@ export const OfflineQueueModal: React.FC<OfflineQueueModalProps> = ({ visible, o
             ListEmptyComponent={
               <View className="py-8 items-center">
                 <SetaIcon name="check" size={28} color="#10b981" />
-                <Text className="text-slate-300 text-sm font-semibold mt-2">
+                <Text className="text-slate-700 dark:text-slate-300 text-sm font-semibold mt-2">
                   Todo sincronizado
                 </Text>
-                <Text className="text-slate-400 text-xs text-center mt-1">
+                <Text className="text-slate-600 dark:text-slate-400 text-xs text-center mt-1">
                   No tienes operaciones pendientes en el dispositivo.
                 </Text>
               </View>
@@ -179,13 +179,13 @@ export const OfflineQueueModal: React.FC<OfflineQueueModalProps> = ({ visible, o
               const isFailed = item.status === 'failed';
               const isSyncing = item.status === 'syncing';
               return (
-                <View className="bg-slate-950/70 border border-slate-800 rounded-xl p-3.5">
+                <View className="bg-slate-100 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 rounded-xl p-3.5">
                   <View className="flex-row items-start justify-between gap-2">
                     <View className="flex-1 min-w-0">
-                      <Text className="text-white text-sm font-semibold" numberOfLines={2}>
+                      <Text className="text-slate-900 dark:text-white text-sm font-semibold" numberOfLines={2}>
                         {item.title}
                       </Text>
-                      <Text className="text-slate-400 text-xs font-mono mt-0.5" numberOfLines={1}>
+                      <Text className="text-slate-600 dark:text-slate-400 text-xs font-mono mt-0.5" numberOfLines={1}>
                         {item.subtitle}
                       </Text>
                     </View>
@@ -201,10 +201,10 @@ export const OfflineQueueModal: React.FC<OfflineQueueModalProps> = ({ visible, o
                       <Text
                         className={`text-xs font-semibold ${
                           isFailed
-                            ? 'text-red-300'
+                            ? 'text-red-700 dark:text-red-300'
                             : isSyncing
-                            ? 'text-sky-300'
-                            : 'text-amber-300'
+                            ? 'text-sky-700 dark:text-sky-300'
+                            : 'text-amber-700 dark:text-amber-300'
                         }`}
                       >
                         {isFailed ? 'Error' : isSyncing ? 'Enviando' : 'Pendiente'}
@@ -213,7 +213,7 @@ export const OfflineQueueModal: React.FC<OfflineQueueModalProps> = ({ visible, o
                   </View>
 
                   {item.error_message ? (
-                    <Text className="text-red-300 text-xs mt-2 leading-4">
+                    <Text className="text-red-700 dark:text-red-300 text-xs mt-2 leading-4">
                       {item.error_message}
                     </Text>
                   ) : null}
@@ -222,9 +222,9 @@ export const OfflineQueueModal: React.FC<OfflineQueueModalProps> = ({ visible, o
                     <Pressable
                       onPress={() => handleDiscard(item)}
                       accessibilityRole="button"
-                      className="min-h-[36px] px-3 rounded-lg bg-slate-800 border border-slate-700 justify-center"
+                      className="min-h-[36px] px-3 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 justify-center"
                     >
-                      <Text className="text-slate-300 text-xs font-semibold">Descartar</Text>
+                      <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold">Descartar</Text>
                     </Pressable>
                   </View>
                 </View>
@@ -232,7 +232,7 @@ export const OfflineQueueModal: React.FC<OfflineQueueModalProps> = ({ visible, o
             }}
           />
 
-          <View className="p-4 border-t border-slate-800 flex-row gap-2.5">
+          <View className="p-4 border-t border-slate-200 dark:border-slate-800 flex-row gap-2.5">
             <View className="flex-1">
               <ActionButton label="Cerrar" variant="secondary" compact onPress={onClose} />
             </View>

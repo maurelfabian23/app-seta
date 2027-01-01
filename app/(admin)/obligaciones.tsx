@@ -297,14 +297,14 @@ export default function AdminObligacionesScreen() {
   const renderObligationItem = ({ item: obl }: { item: Obligation }) => {
     const meta = getObligationStatusMeta(obl.status);
     return (
-      <View className="bg-slate-900 border border-slate-800 rounded-xl p-4 mb-3">
+      <View className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 mb-3">
         <View className="flex-row justify-between items-start mb-1.5">
           <View className="flex-1 mr-3">
-            <Text className="text-amber-400 font-mono text-xs font-semibold">
+            <Text className="text-amber-700 dark:text-amber-400 font-mono text-xs font-semibold">
               {obl.planilla_code} · {getCategoryLabel(obl.category)}
             </Text>
-            <Text className="text-white font-semibold text-sm mt-0.5">{obl.concept}</Text>
-            <Text className="text-slate-400 text-xs mt-0.5">
+            <Text className="text-slate-900 dark:text-white font-semibold text-sm mt-0.5">{obl.concept}</Text>
+            <Text className="text-slate-600 dark:text-slate-400 text-xs mt-0.5">
               {obl.taxpayer_name} ({obl.taxpayer_doc})
             </Text>
           </View>
@@ -313,11 +313,11 @@ export default function AdminObligacionesScreen() {
           </View>
         </View>
 
-        <View className="flex-row justify-between items-center pt-2.5 border-t border-slate-800 mt-1.5">
-          <Text className="text-slate-400 text-xs font-mono">
+        <View className="flex-row justify-between items-center pt-2.5 border-t border-slate-200 dark:border-slate-800 mt-1.5">
+          <Text className="text-slate-600 dark:text-slate-400 text-xs font-mono">
             Emisión: {obl.issued_at} | Vence: {obl.due_date}
           </Text>
-          <Text className="text-white font-bold font-mono text-sm">{formatBs(obl.amount)}</Text>
+          <Text className="text-slate-900 dark:text-white font-bold font-mono text-sm">{formatBs(obl.amount)}</Text>
         </View>
 
         {obl.status !== 'paid' && obl.status !== 'rejected' && (
@@ -351,7 +351,7 @@ export default function AdminObligacionesScreen() {
       behavior={kb.behavior}
       enabled={kb.enabled}
       style={kb.style}
-      className="flex-1 bg-[#0B1120]"
+      className="flex-1 bg-slate-50 dark:bg-[#0B1120]"
     >
       <ScreenHeader
         title="Obligaciones tributarias"
@@ -388,7 +388,7 @@ export default function AdminObligacionesScreen() {
                   setPage(1);
                 }}
                 accessibilityLabel="Buscar obligaciones"
-                className="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-4 min-h-[44px] text-sm text-white"
+                className="flex-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-4 min-h-[44px] text-sm text-slate-900 dark:text-white"
               />
               <ActionButton
                 label="Buscar"
@@ -416,7 +416,7 @@ export default function AdminObligacionesScreen() {
                     accessibilityRole="button"
                     accessibilityState={{ selected: active }}
                     className={`px-3.5 min-h-[36px] justify-center rounded-xl border ${
-                      active ? 'bg-amber-600 border-amber-500' : 'bg-slate-900 border-slate-800'
+                      active ? 'bg-amber-600 border-amber-500' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800'
                     }`}
                   >
                     <Text className="text-xs font-semibold text-white">{st.label}</Text>
@@ -437,7 +437,7 @@ export default function AdminObligacionesScreen() {
                   accessibilityRole="button"
                   accessibilityState={{ selected: catFilter === 'all' }}
                   className={`px-3.5 min-h-[36px] justify-center rounded-xl border ${
-                    catFilter === 'all' ? 'bg-sky-600 border-sky-500' : 'bg-slate-900 border-slate-800'
+                    catFilter === 'all' ? 'bg-sky-600 border-sky-500' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800'
                   }`}
                 >
                   <Text className="text-xs font-semibold text-white">Todas las categorías</Text>
@@ -451,7 +451,7 @@ export default function AdminObligacionesScreen() {
                     accessibilityRole="button"
                     accessibilityState={{ selected: active }}
                     className={`px-3.5 min-h-[36px] justify-center rounded-xl border ${
-                      active ? 'bg-sky-600 border-sky-500' : 'bg-slate-900 border-slate-800'
+                      active ? 'bg-sky-600 border-sky-500' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800'
                     }`}
                   >
                     <Text className="text-xs font-semibold text-white">{c.label}</Text>
@@ -465,8 +465,8 @@ export default function AdminObligacionesScreen() {
           loading ? (
             <ActivityIndicator size="large" color="#f59e0b" className="my-10" />
           ) : (
-            <View className="bg-slate-900 border border-slate-800 rounded-xl p-6 items-center">
-              <Text className="text-slate-400 text-sm">No hay obligaciones para estos filtros.</Text>
+            <View className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 items-center">
+              <Text className="text-slate-600 dark:text-slate-400 text-sm">No hay obligaciones para estos filtros.</Text>
             </View>
           )
         }
@@ -483,14 +483,14 @@ export default function AdminObligacionesScreen() {
           style={modalKb.style}
           className="flex-1 bg-black/75 justify-end"
         >
-          <View className="bg-slate-900 border-t border-slate-700 rounded-t-3xl p-5 max-h-[92%] max-w-3xl w-full mx-auto">
-            <View className="flex-row justify-between items-center mb-3 pb-3 border-b border-slate-800">
+          <View className="bg-white dark:bg-slate-900 border-t border-slate-300 dark:border-slate-700 rounded-t-3xl p-5 max-h-[92%] max-w-3xl w-full mx-auto">
+            <View className="flex-row justify-between items-center mb-3 pb-3 border-b border-slate-200 dark:border-slate-800">
               <Text className="text-white text-base font-bold">Emitir obligación tributaria</Text>
               <Pressable
                 onPress={() => setCreateOpen(false)}
                 accessibilityRole="button"
                 accessibilityLabel="Cerrar formulario de emisión"
-                className="w-10 h-10 rounded-xl bg-slate-800 items-center justify-center"
+                className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 items-center justify-center"
               >
                 <SetaIcon name="close" size={18} color="#94a3b8" />
               </Pressable>
@@ -539,7 +539,7 @@ export default function AdminObligacionesScreen() {
 
                   {selectedConceptObj && selectedConceptObj.calculation_type !== 'formula' && (
                     <View className="mb-3">
-                      <Text className="text-slate-300 text-xs font-semibold mb-1.5">
+                      <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-1.5">
                         {selectedConceptObj.calculation_type === 'percentage'
                           ? `Base imponible manual (Bs.) (${(selectedConceptObj.rate_value * 100).toFixed(2)}%)`
                           : `Cantidad (${selectedConceptObj.unit_name})`}
@@ -550,17 +550,17 @@ export default function AdminObligacionesScreen() {
                         keyboardType="numeric"
                         placeholder={selectedConceptObj.calculation_type === 'percentage' ? '1000.00' : '1'}
                         placeholderTextColor="#64748b"
-                        className="bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white font-mono"
+                        className="bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-white font-mono"
                       />
                     </View>
                   )}
 
                   {selectedConceptObj?.calculation_type === 'formula' && (
-                    <View className="bg-slate-950/70 border border-slate-800 rounded-xl p-3 mb-2">
-                      <Text className="text-amber-400 text-xs font-semibold mb-0.5">
+                    <View className="bg-slate-100 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 rounded-xl p-3 mb-2">
+                      <Text className="text-amber-700 dark:text-amber-400 text-xs font-semibold mb-0.5">
                         Fórmula del concepto
                       </Text>
-                      <Text className="text-sky-300 font-mono text-xs">
+                      <Text className="text-sky-700 dark:text-sky-300 font-mono text-xs">
                         {selectedConceptObj.formula_expression}
                       </Text>
                     </View>
@@ -569,7 +569,7 @@ export default function AdminObligacionesScreen() {
               }
               renderItem={({ item: v }) => (
                 <View className="mb-2.5">
-                  <Text className="text-slate-300 text-xs font-semibold mb-1">
+                  <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-1">
                     {v.label} ({v.key})
                   </Text>
                   <TextInput
@@ -578,17 +578,17 @@ export default function AdminObligacionesScreen() {
                     keyboardType="numeric"
                     placeholder={String(v.default_value)}
                     placeholderTextColor="#64748b"
-                    className="bg-slate-800 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white font-mono"
+                    className="bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-white font-mono"
                   />
                 </View>
               )}
               ListFooterComponent={
                 <View>
-                  <Text className="text-slate-300 text-xs font-semibold mb-1.5">Descripción / Concepto *</Text>
-                  <TextInput value={concept} onChangeText={(t) => setConcept(safeAlphanumeric(t, 200))} className="bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white mb-3" />
+                  <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-1.5">Descripción / Concepto *</Text>
+                  <TextInput value={concept} onChangeText={(t) => setConcept(safeAlphanumeric(t, 200))} className="bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-white mb-3" />
 
-                  <Text className="text-slate-300 text-xs font-semibold mb-1.5">Monto (Bs.) *</Text>
-                  <TextInput value={amount} onChangeText={(t) => setAmount(decimalAmount(t))} keyboardType="numeric" className="bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-sm text-amber-400 font-bold font-mono mb-3" />
+                  <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-1.5">Monto (Bs.) *</Text>
+                  <TextInput value={amount} onChangeText={(t) => setAmount(decimalAmount(t))} keyboardType="numeric" className="bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-3 text-sm text-amber-700 dark:text-amber-400 font-bold font-mono mb-3" />
 
                   <DateMaskedInput label="Fecha de emisión *" value={issuedAtDisplay} onChange={setIssuedAtDisplay} />
                   <DateMaskedInput label="Fecha de vencimiento *" value={dueDateDisplay} onChange={setDueDateDisplay} />
@@ -598,21 +598,21 @@ export default function AdminObligacionesScreen() {
                     onPress={() => setRegisterPaymentNow(!registerPaymentNow)}
                     accessibilityRole="checkbox"
                     accessibilityState={{ checked: registerPaymentNow }}
-                    className={`p-3.5 rounded-xl border flex-row items-center gap-3 my-3 ${registerPaymentNow ? 'bg-emerald-500/15 border-emerald-500/50' : 'bg-slate-800 border-slate-700'}`}
+                    className={`p-3.5 rounded-xl border flex-row items-center gap-3 my-3 ${registerPaymentNow ? 'bg-emerald-500/15 border-emerald-500/50' : 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700'}`}
                   >
                     <View className={`w-6 h-6 rounded border items-center justify-center ${registerPaymentNow ? 'bg-emerald-600 border-emerald-400' : 'border-slate-500'}`}>
                       {registerPaymentNow && <SetaIcon name="check" size={14} color="#ffffff" />}
                     </View>
                     <View className="flex-1">
                       <Text className="text-white text-xs font-bold">Registrar pago in situ ahora</Text>
-                      <Text className="text-slate-400 text-xs mt-0.5">
+                      <Text className="text-slate-600 dark:text-slate-400 text-xs mt-0.5">
                         {registerPaymentNow ? 'Se aprobará el pago y emitirá comprobante inmediato.' : 'Referencia y período se ocultan y se envían vacíos.'}
                       </Text>
                     </View>
                   </Pressable>
 
                   {registerPaymentNow && (
-                    <View className="bg-slate-950/70 border border-slate-800 rounded-xl p-3.5 mb-3">
+                    <View className="bg-slate-100 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 rounded-xl p-3.5 mb-3">
                       <SelectPicker
                         label="Método de pago in situ"
                         value={paymentMethod}
@@ -621,11 +621,11 @@ export default function AdminObligacionesScreen() {
                         searchable={false}
                       />
 
-                      <Text className="text-slate-300 text-xs font-semibold mb-1.5">Período (opcional, sin símbolos)</Text>
-                      <TextInput value={period} onChangeText={(t) => setPeriod(t.replace(/[^A-Za-z0-9\-\/\s]/g, '').slice(0, 30))} placeholder="Ej. 2026-Q4" placeholderTextColor="#64748b" className="bg-slate-800 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white mb-2.5" />
+                      <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-1.5">Período (opcional, sin símbolos)</Text>
+                      <TextInput value={period} onChangeText={(t) => setPeriod(t.replace(/[^A-Za-z0-9\-\/\s]/g, '').slice(0, 30))} placeholder="Ej. 2026-Q4" placeholderTextColor="#64748b" className="bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2.5 text-sm text-slate-900 dark:text-white mb-2.5" />
 
-                      <Text className="text-slate-300 text-xs font-semibold mb-1.5">Referencia (solo dígitos si es banco)</Text>
-                      <TextInput value={referenceCode} onChangeText={(t) => setReferenceCode(onlyNumbers(t, 20))} keyboardType="number-pad" placeholder="Ej. 12345678" placeholderTextColor="#64748b" className="bg-slate-800 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white font-mono mb-2.5" />
+                      <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-1.5">Referencia (solo dígitos si es banco)</Text>
+                      <TextInput value={referenceCode} onChangeText={(t) => setReferenceCode(onlyNumbers(t, 20))} keyboardType="number-pad" placeholder="Ej. 12345678" placeholderTextColor="#64748b" className="bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2.5 text-sm text-slate-900 dark:text-white font-mono mb-2.5" />
 
                       {(paymentMethod === 'pago_movil' || paymentMethod === 'transferencia') && (
                         <SelectPicker
@@ -661,11 +661,11 @@ export default function AdminObligacionesScreen() {
           style={modalKb.style}
           className="flex-1 bg-black/75 justify-center items-center p-5"
         >
-          <View className="w-full max-w-sm bg-slate-900 border border-slate-700 rounded-2xl p-5">
+          <View className="w-full max-w-sm bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-2xl p-5">
             <Text className="text-white text-base font-bold mb-1">Gestionar obligación</Text>
-            <Text className="text-amber-400 font-mono text-xs mb-3">{manageObl?.planilla_code}</Text>
-            <Text className="text-slate-300 text-xs font-semibold mb-1.5">Recargo / Mora a sumar (Bs.)</Text>
-            <TextInput value={lateFeeInput} onChangeText={(t) => setLateFeeInput(decimalAmount(t))} keyboardType="numeric" className="bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white font-mono mb-3" />
+            <Text className="text-amber-700 dark:text-amber-400 font-mono text-xs mb-3">{manageObl?.planilla_code}</Text>
+            <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-1.5">Recargo / Mora a sumar (Bs.)</Text>
+            <TextInput value={lateFeeInput} onChangeText={(t) => setLateFeeInput(decimalAmount(t))} keyboardType="numeric" className="bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-3 text-sm text-white font-mono mb-3" />
             <DateMaskedInput label="Nueva fecha de vencimiento" value={newDueDisplay} onChange={setNewDueDisplay} />
             <View className="flex-row gap-2 mt-3">
               <View className="flex-1">

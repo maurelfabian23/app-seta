@@ -35,14 +35,14 @@ export const ActionButton: React.FC<ActionButtonProps> = ({
       iconColor: '#ffffff',
     },
     secondary: {
-      container: 'bg-slate-800 border-slate-700',
-      text: 'text-slate-100',
-      iconColor: '#f59e0b',
+      container: 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700',
+      text: 'text-slate-900 dark:text-slate-100',
+      iconColor: '#d97706',
     },
     danger: {
-      container: 'bg-red-700/25 border-red-500/50',
-      text: 'text-red-200',
-      iconColor: '#fca5a5',
+      container: 'bg-red-50 dark:bg-red-700/25 border-red-300 dark:border-red-500/50',
+      text: 'text-red-700 dark:text-red-200',
+      iconColor: '#dc2626',
     },
     success: {
       container: 'bg-emerald-600 border-emerald-500/60',
@@ -51,8 +51,8 @@ export const ActionButton: React.FC<ActionButtonProps> = ({
     },
     ghost: {
       container: 'bg-transparent border-transparent',
-      text: 'text-amber-400',
-      iconColor: '#f59e0b',
+      text: 'text-amber-700 dark:text-amber-400',
+      iconColor: '#d97706',
     },
   }[variant];
 

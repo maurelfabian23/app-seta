@@ -66,8 +66,8 @@ export const DateMaskedInput: React.FC<DateMaskedInputProps> = ({
   return (
     <View className="mb-3">
       <View className="flex-row items-center justify-between mb-1">
-        <Text className="text-slate-300 text-xs font-semibold">{label}</Text>
-        {optional && <Text className="text-xs text-slate-400">Opcional</Text>}
+        <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold">{label}</Text>
+        {optional && <Text className="text-xs text-slate-600 dark:text-slate-400">Opcional</Text>}
       </View>
 
       <View className="flex-row items-center gap-2">
@@ -79,13 +79,13 @@ export const DateMaskedInput: React.FC<DateMaskedInputProps> = ({
           accessibilityLabel={label}
           placeholder={placeholder}
           placeholderTextColor="#64748b"
-          className="flex-1 min-h-[46px] bg-slate-800 border border-slate-700 rounded-xl px-4 py-2.5 text-base text-white font-mono"
+          className="flex-1 min-h-[46px] bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-base text-slate-900 dark:text-white font-mono"
         />
         <Pressable
           onPress={openPicker}
           accessibilityRole="button"
           accessibilityLabel={`Abrir selector de fecha para ${label}`}
-          className="min-w-[46px] min-h-[46px] bg-slate-800 border border-slate-700 rounded-xl items-center justify-center"
+          className="min-w-[46px] min-h-[46px] bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl items-center justify-center"
           style={({ pressed }) => ({ opacity: pressed ? 0.78 : 1 })}
         >
           <SetaIcon name="calendar" size={18} color="#f59e0b" />
@@ -99,11 +99,11 @@ export const DateMaskedInput: React.FC<DateMaskedInputProps> = ({
           style={modalKb.style}
           className="flex-1 bg-black/75 justify-end"
         >
-          <View className="bg-slate-900 border-t border-slate-700 rounded-t-3xl p-5 max-w-md w-full mx-auto">
+          <View className="bg-white dark:bg-slate-900 border-t border-slate-300 dark:border-slate-700 rounded-t-3xl p-5 max-w-md w-full mx-auto">
             <Text className="text-white text-base font-bold mb-1">Seleccionar fecha</Text>
-            <Text className="text-slate-400 text-xs mb-4">{label}</Text>
+            <Text className="text-slate-600 dark:text-slate-400 text-xs mb-4">{label}</Text>
 
-            <Text className="text-slate-300 text-xs font-semibold mb-2">Atajos</Text>
+            <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-2">Atajos</Text>
             <View className="flex-row flex-wrap gap-2 mb-4">
               {[
                 { label: 'Hoy', days: 0 },
@@ -115,47 +115,47 @@ export const DateMaskedInput: React.FC<DateMaskedInputProps> = ({
                   key={p.label}
                   onPress={() => applyPreset(p.days)}
                   accessibilityRole="button"
-                  className="min-h-[40px] bg-slate-800 border border-slate-700 px-3.5 rounded-xl justify-center"
+                  className="min-h-[40px] bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 px-3.5 rounded-xl justify-center"
                   style={({ pressed }) => ({ opacity: pressed ? 0.78 : 1 })}
                 >
-                  <Text className="text-amber-400 text-xs font-semibold">{p.label}</Text>
+                  <Text className="text-amber-700 dark:text-amber-400 text-xs font-semibold">{p.label}</Text>
                 </Pressable>
               ))}
             </View>
 
-            <Text className="text-slate-300 text-xs font-semibold mb-2">Fecha manual</Text>
+            <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-2">Fecha manual</Text>
             <View className="flex-row gap-2 mb-5">
               <View className="flex-1">
-                <Text className="text-xs text-slate-400 mb-1">Día</Text>
+                <Text className="text-xs text-slate-600 dark:text-slate-400 mb-1">Día</Text>
                 <TextInput
                   value={day}
                   onChangeText={(t) => setDay(t.replace(/[^0-9]/g, '').slice(0, 2))}
                   keyboardType="number-pad"
                   maxLength={2}
                   accessibilityLabel="Día"
-                  className="min-h-[46px] bg-slate-800 border border-slate-700 rounded-xl px-3 text-center text-base text-white font-mono"
+                  className="min-h-[46px] bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 text-center text-base text-slate-900 dark:text-white font-mono"
                 />
               </View>
               <View className="flex-1">
-                <Text className="text-xs text-slate-400 mb-1">Mes</Text>
+                <Text className="text-xs text-slate-600 dark:text-slate-400 mb-1">Mes</Text>
                 <TextInput
                   value={month}
                   onChangeText={(t) => setMonth(t.replace(/[^0-9]/g, '').slice(0, 2))}
                   keyboardType="number-pad"
                   maxLength={2}
                   accessibilityLabel="Mes"
-                  className="min-h-[46px] bg-slate-800 border border-slate-700 rounded-xl px-3 text-center text-base text-white font-mono"
+                  className="min-h-[46px] bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 text-center text-base text-slate-900 dark:text-white font-mono"
                 />
               </View>
               <View className="flex-[1.5]">
-                <Text className="text-xs text-slate-400 mb-1">Año</Text>
+                <Text className="text-xs text-slate-600 dark:text-slate-400 mb-1">Año</Text>
                 <TextInput
                   value={year}
                   onChangeText={(t) => setYear(t.replace(/[^0-9]/g, '').slice(0, 4))}
                   keyboardType="number-pad"
                   maxLength={4}
                   accessibilityLabel="Año"
-                  className="min-h-[46px] bg-slate-800 border border-slate-700 rounded-xl px-3 text-center text-base text-white font-mono"
+                  className="min-h-[46px] bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 text-center text-base text-slate-900 dark:text-white font-mono"
                 />
               </View>
             </View>
@@ -164,9 +164,9 @@ export const DateMaskedInput: React.FC<DateMaskedInputProps> = ({
               <Pressable
                 onPress={() => setPickerOpen(false)}
                 accessibilityRole="button"
-                className="flex-1 min-h-[46px] bg-slate-800 border border-slate-700 rounded-xl items-center justify-center"
+                className="flex-1 min-h-[46px] bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl items-center justify-center"
               >
-                <Text className="text-slate-200 font-semibold text-sm">Cancelar</Text>
+                <Text className="text-slate-800 dark:text-slate-200 font-semibold text-sm">Cancelar</Text>
               </Pressable>
               <Pressable
                 onPress={confirmManual}

@@ -144,7 +144,7 @@ export default function AdminRecaudadoresScreen() {
       behavior={kb.behavior}
       enabled={kb.enabled}
       style={kb.style}
-      className="flex-1 bg-[#0B1120]"
+      className="flex-1 bg-slate-50 dark:bg-[#0B1120]"
     >
       <ScreenHeader
         title="Recaudadores y fiscales"
@@ -170,7 +170,7 @@ export default function AdminRecaudadoresScreen() {
                 placeholder="Buscar por nombre, cédula o correo"
                 placeholderTextColor="#64748b"
                 accessibilityLabel="Buscar recaudadores"
-                className="flex-1 min-h-[44px] bg-slate-900 border border-slate-800 rounded-xl px-4 text-sm text-white"
+                className="flex-1 min-h-[44px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-4 text-sm text-slate-900 dark:text-white"
               />
               <ActionButton label="Buscar" compact onPress={() => loadCollectors(1)} />
             </View>
@@ -179,20 +179,20 @@ export default function AdminRecaudadoresScreen() {
         }
         ListEmptyComponent={
           !loading ? (
-            <View className="max-w-3xl w-full mx-auto py-8 items-center border-y border-slate-800">
-              <Text className="text-slate-400 text-xs">No hay recaudadores registrados.</Text>
+            <View className="max-w-3xl w-full mx-auto py-8 items-center border-y border-slate-200 dark:border-slate-800">
+              <Text className="text-slate-600 dark:text-slate-400 text-xs">No hay recaudadores registrados.</Text>
             </View>
           ) : undefined
         }
         renderItem={({ item: u }) => (
-          <View className="max-w-3xl w-full mx-auto bg-slate-900 border border-slate-800 rounded-2xl p-4 mb-3">
+          <View className="max-w-3xl w-full mx-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 mb-3">
             <View className="flex-row justify-between items-start mb-3">
               <View className="flex-1 mr-2">
-                <Text className="text-white font-bold text-sm">{u.full_name}</Text>
-                <Text className="text-amber-400 font-mono text-xs mt-0.5">
+                <Text className="text-slate-900 dark:text-white font-bold text-sm">{u.full_name}</Text>
+                <Text className="text-amber-700 dark:text-amber-400 font-mono text-xs mt-0.5">
                   {u.doc_type}-{u.doc_number} | {u.role} {u.badge_number ? `| Placa ${u.badge_number}` : ''}
                 </Text>
-                <Text className="text-slate-400 text-xs mt-0.5">
+                <Text className="text-slate-600 dark:text-slate-400 text-xs mt-0.5">
                   {u.email} | {u.phone_area_code}-{u.phone_number}
                 </Text>
               </View>
@@ -201,7 +201,7 @@ export default function AdminRecaudadoresScreen() {
                   u.is_active ? 'bg-emerald-500/15 border-emerald-500/40' : 'bg-red-500/15 border-red-500/40'
                 }`}
               >
-                <Text className={`text-[10px] font-semibold ${u.is_active ? 'text-emerald-400' : 'text-red-400'}`}>
+                <Text className={`text-[10px] font-semibold ${u.is_active ? 'text-emerald-700 dark:text-emerald-400' : 'text-red-700 dark:text-red-400'}`}>
                   {u.is_active ? 'Activo' : 'Inactivo'}
                 </Text>
               </View>
@@ -230,8 +230,8 @@ export default function AdminRecaudadoresScreen() {
           style={modalKb.style}
           className="flex-1 bg-black/75 justify-end"
         >
-          <View className="bg-slate-900 border-t border-slate-700 rounded-t-3xl p-5 max-h-[90%] max-w-2xl w-full mx-auto">
-            <View className="flex-row justify-between items-center mb-3 pb-2 border-b border-slate-800">
+          <View className="bg-white dark:bg-slate-900 border-t border-slate-300 dark:border-slate-700 rounded-t-3xl p-5 max-h-[90%] max-w-2xl w-full mx-auto">
+            <View className="flex-row justify-between items-center mb-3 pb-2 border-b border-slate-200 dark:border-slate-800">
               <Text className="text-white text-base font-bold">Registrar recaudador o fiscal</Text>
               <Pressable
                 onPress={() => setModalOpen(false)}
@@ -252,13 +252,13 @@ export default function AdminRecaudadoresScreen() {
                 label="Cédula o pasaporte (V, E, P)"
               />
 
-              <Text className="text-slate-300 text-xs font-semibold mb-1">Nombre completo</Text>
+              <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-1">Nombre completo</Text>
               <TextInput
                 value={fullName}
                 onChangeText={(t) => setFullName(onlyLetters(t, 120))}
                 placeholder="Luis Alberto Gómez"
                 placeholderTextColor="#64748b"
-                className="min-h-[46px] bg-slate-800 border border-slate-700 rounded-xl px-4 text-base text-white mb-4"
+                className="min-h-[46px] bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 text-base text-slate-900 dark:text-white mb-4"
               />
 
               <PhoneInput
@@ -274,7 +274,7 @@ export default function AdminRecaudadoresScreen() {
                   accessibilityRole="radio"
                   accessibilityState={{ selected: role === 'fiscal' }}
                   className={`flex-1 min-h-[44px] rounded-xl border items-center justify-center ${
-                    role === 'fiscal' ? 'bg-amber-600 border-amber-500' : 'bg-slate-800 border-slate-700'
+                    role === 'fiscal' ? 'bg-amber-600 border-amber-500' : 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700'
                   }`}
                 >
                   <Text className="text-white text-xs font-semibold">Fiscal</Text>
@@ -284,7 +284,7 @@ export default function AdminRecaudadoresScreen() {
                   accessibilityRole="radio"
                   accessibilityState={{ selected: role === 'cobrador' }}
                   className={`flex-1 min-h-[44px] rounded-xl border items-center justify-center ${
-                    role === 'cobrador' ? 'bg-amber-600 border-amber-500' : 'bg-slate-800 border-slate-700'
+                    role === 'cobrador' ? 'bg-amber-600 border-amber-500' : 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700'
                   }`}
                 >
                   <Text className="text-white text-xs font-semibold">Cobrador</Text>
@@ -292,15 +292,15 @@ export default function AdminRecaudadoresScreen() {
               </View>
 
               <View className="flex-row justify-between items-center mb-1">
-                <Text className="text-slate-300 text-xs font-semibold">Número de placa</Text>
-                <Text className="text-xs text-slate-400">Opcional</Text>
+                <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold">Número de placa</Text>
+                <Text className="text-xs text-slate-600 dark:text-slate-400">Opcional</Text>
               </View>
               <TextInput
                 value={badgeNumber}
                 onChangeText={setBadgeNumber}
                 placeholder="F-2026-08"
                 placeholderTextColor="#64748b"
-                className="min-h-[46px] bg-slate-800 border border-slate-700 rounded-xl px-4 text-base text-white font-mono mb-4"
+                className="min-h-[46px] bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 text-base text-slate-900 dark:text-white font-mono mb-4"
               />
 
               <SelectPicker
@@ -311,30 +311,30 @@ export default function AdminRecaudadoresScreen() {
                 searchPlaceholder="Buscar municipio de Aragua..."
               />
 
-              <Text className="text-slate-300 text-xs font-semibold mb-1">Dirección (mínimo 10 caracteres)</Text>
+              <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-1">Dirección (mínimo 10 caracteres)</Text>
               <TextInput
                 value={direccion}
                 onChangeText={(t) => setDireccion(safeAlphanumeric(t, 250))}
-                className="min-h-[46px] bg-slate-800 border border-slate-700 rounded-xl px-4 text-base text-white mb-4"
+                className="min-h-[46px] bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 text-base text-slate-900 dark:text-white mb-4"
               />
 
-              <Text className="text-slate-300 text-xs font-semibold mb-1">Correo institucional</Text>
+              <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-1">Correo institucional</Text>
               <TextInput
                 value={email}
                 onChangeText={setEmail}
                 autoCapitalize="none"
                 keyboardType="email-address"
-                className="min-h-[46px] bg-slate-800 border border-slate-700 rounded-xl px-4 text-base text-white mb-3"
+                className="min-h-[46px] bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 text-base text-slate-900 dark:text-white mb-3"
               />
 
-              <Text className="text-slate-300 text-xs font-semibold mb-1">Contraseña inicial</Text>
+              <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-1">Contraseña inicial</Text>
               <TextInput
                 value={password}
                 onChangeText={setPassword}
                 secureTextEntry
                 placeholder="Mínimo 8 caracteres, mayúscula, minúscula y número"
                 placeholderTextColor="#64748b"
-                className="min-h-[46px] bg-slate-800 border border-slate-700 rounded-xl px-4 text-base text-white mb-5"
+                className="min-h-[46px] bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 text-base text-slate-900 dark:text-white mb-5"
               />
 
               <ActionButton label="Registrar recaudador" loading={saving} onPress={handleRegister} />

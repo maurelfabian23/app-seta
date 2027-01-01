@@ -19,16 +19,18 @@ export const SetaLogo: React.FC<SetaLogoProps> = ({ size = 'md', variant = 'whit
 
   return (
     <View className="items-center">
-      <Image
-        source={SETA_LOGO_SOURCE}
-        alt="Logo oficial del Servicio Tributario de Aragua (SETA)"
-        accessibilityLabel="Logo oficial del Servicio Tributario de Aragua (SETA)"
-        style={{ width: dimensions.width, height: dimensions.height }}
-        resizeMode="contain"
-      />
+      <View className="bg-[#071738] dark:bg-transparent px-4 py-2.5 dark:p-0 rounded-2xl">
+        <Image
+          source={SETA_LOGO_SOURCE}
+          alt="Logo oficial del Servicio Tributario de Aragua (SETA)"
+          accessibilityLabel="Logo oficial del Servicio Tributario de Aragua (SETA)"
+          style={{ width: dimensions.width, height: dimensions.height }}
+          resizeMode="contain"
+        />
+      </View>
 
       {variant === 'full' && (
-        <Text className="text-xs text-slate-400 mt-2 font-semibold">
+        <Text className="text-xs text-slate-600 dark:text-slate-400 mt-2 font-semibold">
           Gobierno Bolivariano del Estado Aragua
         </Text>
       )}

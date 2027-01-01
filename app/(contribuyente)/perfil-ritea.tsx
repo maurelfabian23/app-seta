@@ -14,6 +14,7 @@ import {
 import { useRouter } from 'expo-router';
 import * as ImagePicker from 'expo-image-picker';
 import { ScreenHeader } from '@/src/components/ScreenHeader';
+import { ThemeToggleButton } from '@/src/components/ThemeToggleButton';
 import { PhoneInput } from '@/src/components/PhoneInput';
 import { SelectPicker } from '@/src/components/SelectPicker';
 import { ActionButton } from '@/src/components/ActionButton';
@@ -209,7 +210,7 @@ export default function PerfilRiteaScreen() {
       behavior={kb.behavior}
       enabled={kb.enabled}
       style={kb.style}
-      className="flex-1 bg-[#0B1120]"
+      className="flex-1 bg-slate-50 dark:bg-[#0B1120]"
     >
       <ScreenHeader
         title="Expediente fiscal RITEA"
@@ -227,24 +228,28 @@ export default function PerfilRiteaScreen() {
         >
           <SetaIcon name={profile?.is_verified ? 'check' : 'clock'} size={18} color={profile?.is_verified ? '#10b981' : '#f59e0b'} />
           <View className="flex-1">
-            <Text className={`text-xs font-bold ${profile?.is_verified ? 'text-emerald-400' : 'text-amber-300'}`}>
+            <Text className={`text-xs font-bold ${profile?.is_verified ? 'text-emerald-700 dark:text-emerald-400' : 'text-amber-700 dark:text-amber-300'}`}>
               {profile?.is_verified ? 'Expediente verificado' : 'Verificación KYC pendiente'}
             </Text>
-            <Text className="text-slate-300 text-xs mt-0.5 font-mono">
+            <Text className="text-slate-700 dark:text-slate-300 text-xs mt-0.5 font-mono">
               {isJuridico ? 'RIF' : 'Cédula'}: {profile?.doc_type}-{profile?.doc_number}
             </Text>
           </View>
         </View>
 
-        <View className="bg-slate-900 border border-slate-800 rounded-2xl p-5 mb-4">
-          <Text className="text-white text-sm font-bold mb-3">1. Identificación</Text>
-          <Text className="text-slate-300 text-xs font-semibold mb-1">
+        <View className="mb-4">
+          <ThemeToggleButton variant="segmented" />
+        </View>
+
+        <View className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 mb-4">
+          <Text className="text-slate-900 dark:text-white text-sm font-bold mb-3">1. Identificación</Text>
+          <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-1">
             {isJuridico ? 'Razón social' : 'Nombre completo'}
           </Text>
           <TextInput
             value={razonSocial}
             onChangeText={(t) => setRazonSocial(safeAlphanumeric(t, 120))}
-            className="min-h-[46px] bg-slate-800 border border-slate-700 rounded-xl px-4 text-base text-white mb-4"
+            className="min-h-[46px] bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 text-base text-slate-900 dark:text-white mb-4"
           />
 
           <PhoneInput
@@ -255,8 +260,8 @@ export default function PerfilRiteaScreen() {
           />
         </View>
 
-        <View className="bg-slate-900 border border-slate-800 rounded-2xl p-5 mb-4">
-          <Text className="text-white text-sm font-bold mb-3">2. Domicilio fiscal</Text>
+        <View className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 mb-4">
+          <Text className="text-slate-900 dark:text-white text-sm font-bold mb-3">2. Domicilio fiscal</Text>
           <SelectPicker
             label="Municipio"
             value={municipio}
@@ -265,46 +270,46 @@ export default function PerfilRiteaScreen() {
             searchPlaceholder="Buscar municipio de Aragua..."
           />
 
-          <Text className="text-slate-300 text-xs font-semibold mb-1">Parroquia</Text>
+          <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-1">Parroquia</Text>
           <TextInput
             value={parroquia}
             onChangeText={(t) => setParroquia(safeAlphanumeric(t, 80))}
             placeholder="Madre María de San José"
             placeholderTextColor="#64748b"
-            className="min-h-[46px] bg-slate-800 border border-slate-700 rounded-xl px-4 text-base text-white mb-3"
+            className="min-h-[46px] bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 text-base text-slate-900 dark:text-white mb-3"
           />
 
-          <Text className="text-slate-300 text-xs font-semibold mb-1">Dirección fiscal (mínimo 10 caracteres)</Text>
+          <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-1">Dirección fiscal (mínimo 10 caracteres)</Text>
           <TextInput
             value={direccionFiscal}
             onChangeText={(t) => setDireccionFiscal(safeAlphanumeric(t, 250))}
             multiline
             numberOfLines={3}
-            className="min-h-[72px] bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-base text-white"
+            className="min-h-[72px] bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-3 text-base text-slate-900 dark:text-white"
           />
         </View>
 
         {isJuridico && (
-          <View className="bg-slate-900 border border-slate-800 rounded-2xl p-5 mb-4">
-            <Text className="text-white text-sm font-bold mb-3">3. Representante legal</Text>
-            <Text className="text-slate-300 text-xs font-semibold mb-1">Nombre completo</Text>
+          <View className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 mb-4">
+            <Text className="text-slate-900 dark:text-white text-sm font-bold mb-3">3. Representante legal</Text>
+            <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-1">Nombre completo</Text>
             <TextInput
               value={representanteLegal}
               onChangeText={(t) => setRepresentanteLegal(onlyLetters(t, 100))}
-              className="min-h-[46px] bg-slate-800 border border-slate-700 rounded-xl px-4 text-base text-white mb-3"
+              className="min-h-[46px] bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 text-base text-slate-900 dark:text-white mb-3"
             />
-            <Text className="text-slate-300 text-xs font-semibold mb-1">Cédula del representante</Text>
+            <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-1">Cédula del representante</Text>
             <TextInput
               value={cedulaRepresentante}
               onChangeText={(t) => setCedulaRepresentante(onlyNumbers(t, 10))}
               keyboardType="number-pad"
-              className="min-h-[46px] bg-slate-800 border border-slate-700 rounded-xl px-4 text-base text-white font-mono"
+              className="min-h-[46px] bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 text-base text-slate-900 dark:text-white font-mono"
             />
           </View>
         )}
 
-        <View className="bg-slate-900 border border-slate-800 rounded-2xl p-5 mb-5">
-          <Text className="text-white text-sm font-bold mb-2">
+        <View className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 mb-5">
+          <Text className="text-slate-900 dark:text-white text-sm font-bold mb-2">
             Documento digitalizado KYC (máximo 5 MB)
           </Text>
           {uploadingDoc ? (
@@ -315,7 +320,7 @@ export default function PerfilRiteaScreen() {
                 source={{ uri: rifDocumentUrl }}
                 alt={`Documento ${isJuridico ? 'RIF' : 'Cédula'} cargado para verificación KYC`}
                 accessibilityLabel={`Documento ${isJuridico ? 'RIF' : 'Cédula'} cargado para verificación KYC`}
-                className="w-full h-40 rounded-xl bg-slate-950"
+                className="w-full h-40 rounded-xl bg-slate-100 dark:bg-slate-950"
                 resizeMode="contain"
               />
               <ActionButton label="Reemplazar documento" variant="secondary" compact onPress={handlePickDocument} />
@@ -324,10 +329,10 @@ export default function PerfilRiteaScreen() {
             <Pressable
               onPress={handlePickDocument}
               accessibilityRole="button"
-              className="min-h-[84px] border border-dashed border-amber-500/50 bg-slate-800/50 p-5 rounded-xl items-center justify-center gap-1.5"
+              className="min-h-[84px] border border-dashed border-amber-500/50 bg-slate-100/80 dark:bg-slate-800/50 p-5 rounded-xl items-center justify-center gap-1.5"
             >
               <SetaIcon name="upload" size={20} color="#f59e0b" />
-              <Text className="text-amber-400 font-semibold text-xs">
+              <Text className="text-amber-700 dark:text-amber-400 font-semibold text-xs">
                 Adjuntar foto de {isJuridico ? 'RIF' : 'cédula'}
               </Text>
             </Pressable>

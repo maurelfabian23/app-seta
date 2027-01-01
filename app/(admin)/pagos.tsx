@@ -165,7 +165,7 @@ export default function AdminPagosScreen() {
       behavior={kb.behavior}
       enabled={kb.enabled}
       style={kb.style}
-      className="flex-1 bg-[#0B1120]"
+      className="flex-1 bg-slate-50 dark:bg-[#0B1120]"
     >
       <ScreenHeader
         title="Gestión de pagos"
@@ -193,15 +193,15 @@ export default function AdminPagosScreen() {
           <View className="max-w-3xl w-full mx-auto mb-3">
             {activeFocusId && (
               <View className="bg-amber-500/10 border border-amber-500/40 rounded-xl p-3 mb-3 flex-row items-center justify-between gap-2">
-                <Text className="text-amber-300 text-xs font-semibold flex-1">
+                <Text className="text-amber-700 dark:text-amber-300 text-xs font-semibold flex-1">
                   Pago seleccionado desde notificación resaltado en la lista.
                 </Text>
                 <Pressable
                   onPress={() => setDismissedFocus(true)}
                   accessibilityRole="button"
-                  className="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700"
+                  className="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700"
                 >
-                  <Text className="text-slate-300 text-xs font-semibold">Ocultar</Text>
+                  <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold">Ocultar</Text>
                 </Pressable>
               </View>
             )}
@@ -217,7 +217,7 @@ export default function AdminPagosScreen() {
                 placeholder="Buscar contribuyente, RIF, planilla o referencia"
                 placeholderTextColor="#64748b"
                 accessibilityLabel="Buscar pagos"
-                className="flex-1 min-h-[44px] bg-slate-900 border border-slate-800 rounded-xl px-4 text-sm text-white"
+                className="flex-1 min-h-[44px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-4 text-sm text-slate-900 dark:text-white"
               />
               <ActionButton
                 label="Buscar"
@@ -244,10 +244,10 @@ export default function AdminPagosScreen() {
                   accessibilityRole="button"
                   accessibilityState={{ selected: statusFilter === f.key }}
                   className={`min-h-[38px] px-3.5 rounded-xl border justify-center ${
-                    statusFilter === f.key ? 'bg-amber-600 border-amber-500' : 'bg-slate-900 border-slate-800'
+                    statusFilter === f.key ? 'bg-amber-600 border-amber-500' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800'
                   }`}
                 >
-                  <Text className={`text-xs font-semibold ${statusFilter === f.key ? 'text-white' : 'text-slate-300'}`}>
+                  <Text className={`text-xs font-semibold ${statusFilter === f.key ? 'text-white' : 'text-slate-700 dark:text-slate-300'}`}>
                     {f.label}
                   </Text>
                 </Pressable>
@@ -258,8 +258,8 @@ export default function AdminPagosScreen() {
         }
         ListEmptyComponent={
           !loading ? (
-            <View className="max-w-3xl w-full mx-auto py-8 items-center border-y border-slate-800">
-              <Text className="text-slate-400 text-xs">No hay grupos de pagos para este filtro.</Text>
+            <View className="max-w-3xl w-full mx-auto py-8 items-center border-y border-slate-200 dark:border-slate-800">
+              <Text className="text-slate-600 dark:text-slate-400 text-xs">No hay grupos de pagos para este filtro.</Text>
             </View>
           ) : undefined
         }
@@ -270,22 +270,22 @@ export default function AdminPagosScreen() {
           );
           return (
           <View
-            className={`max-w-3xl w-full mx-auto bg-slate-900 border rounded-2xl p-4 mb-4 ${
-              isGroupFocused ? 'border-amber-500' : 'border-slate-800'
+            className={`max-w-3xl w-full mx-auto bg-white dark:bg-slate-900 border rounded-2xl p-4 mb-4 ${
+              isGroupFocused ? 'border-amber-500' : 'border-slate-200 dark:border-slate-800'
             }`}
           >
             {isGroupFocused && (
-              <Text className="text-amber-400 text-xs font-semibold mb-2">
+              <Text className="text-amber-700 dark:text-amber-400 text-xs font-semibold mb-2">
                 Registro seleccionado desde notificación
               </Text>
             )}
-            <View className="flex-row justify-between items-start pb-3 mb-3 border-b border-slate-800">
+            <View className="flex-row justify-between items-start pb-3 mb-3 border-b border-slate-200 dark:border-slate-800">
               <View className="flex-1 mr-2">
-                <Text className="text-white font-bold text-sm">{grp.taxpayer.full_name}</Text>
-                <Text className="text-amber-400 font-mono text-xs mt-0.5">
+                <Text className="text-slate-900 dark:text-white font-bold text-sm">{grp.taxpayer.full_name}</Text>
+                <Text className="text-amber-700 dark:text-amber-400 font-mono text-xs mt-0.5">
                   {grp.taxpayer.doc} | {grp.planilla_code}
                 </Text>
-                <Text className="text-slate-300 text-xs mt-1">
+                <Text className="text-slate-700 dark:text-slate-300 text-xs mt-1">
                   {getCategoryLabel(grp.category)}: {grp.concept}
                 </Text>
               </View>
@@ -297,18 +297,18 @@ export default function AdminPagosScreen() {
               />
             </View>
 
-            <View className="flex-row justify-between border-b border-slate-800 pb-3 mb-3">
+            <View className="flex-row justify-between border-b border-slate-200 dark:border-slate-800 pb-3 mb-3">
               <View>
-                <Text className="text-slate-400 text-xs">Obligación</Text>
-                <Text className="text-white font-mono font-semibold text-xs">{formatBs(grp.obligation_amount)}</Text>
+                <Text className="text-slate-600 dark:text-slate-400 text-xs">Obligación</Text>
+                <Text className="text-slate-900 dark:text-white font-mono font-semibold text-xs">{formatBs(grp.obligation_amount)}</Text>
               </View>
               <View>
-                <Text className="text-slate-400 text-xs">Pagado</Text>
-                <Text className="text-emerald-400 font-mono font-semibold text-xs">{formatBs(grp.paid_amount)}</Text>
+                <Text className="text-slate-600 dark:text-slate-400 text-xs">Pagado</Text>
+                <Text className="text-emerald-700 dark:text-emerald-400 font-mono font-semibold text-xs">{formatBs(grp.paid_amount)}</Text>
               </View>
               <View className="items-end">
-                <Text className="text-slate-400 text-xs">Saldo restante</Text>
-                <Text className="text-amber-400 font-mono font-bold text-xs">{formatBs(grp.remaining_amount)}</Text>
+                <Text className="text-slate-600 dark:text-slate-400 text-xs">Saldo restante</Text>
+                <Text className="text-amber-700 dark:text-amber-400 font-mono font-bold text-xs">{formatBs(grp.remaining_amount)}</Text>
               </View>
             </View>
 
@@ -318,18 +318,18 @@ export default function AdminPagosScreen() {
                 const willSurplus = p.status === 'pending' && Number(p.amount) > Number(grp.remaining_amount);
 
                 return (
-                  <View key={p.id} className="pt-2 border-t border-slate-800/70">
+                  <View key={p.id} className="pt-2 border-t border-slate-200 dark:border-slate-800/70">
                     <View className="flex-row justify-between items-start mb-1.5">
                       <View className="flex-1 mr-2">
-                        <Text className="text-white font-semibold text-xs font-mono">
+                        <Text className="text-slate-900 dark:text-white font-semibold text-xs font-mono">
                           Ref: {p.reference_number} | Banco {p.bank_code || 'N/A'}
                         </Text>
-                        <Text className="text-slate-400 text-xs">
+                        <Text className="text-slate-600 dark:text-slate-400 text-xs">
                           {p.payment_method.replace('_', ' ')} | {p.payment_date}
                         </Text>
                       </View>
                       <View className="items-end">
-                        <Text className="text-white font-bold font-mono text-sm">{formatBs(p.amount)}</Text>
+                        <Text className="text-slate-900 dark:text-white font-bold font-mono text-sm">{formatBs(p.amount)}</Text>
                         <View className={`px-2 py-0.5 rounded-full border mt-1 ${meta.bg} ${meta.border}`}>
                           <Text className={`text-[10px] font-semibold ${meta.text}`}>{meta.label}</Text>
                         </View>
@@ -338,7 +338,7 @@ export default function AdminPagosScreen() {
 
                     {willSurplus && (
                       <View className="bg-sky-500/10 border border-sky-500/40 rounded-lg p-2.5 my-2">
-                        <Text className="text-sky-300 text-xs">
+                        <Text className="text-sky-700 dark:text-sky-300 text-xs">
                           Al aprobar, el excedente ({formatBs(Number(p.amount) - Number(grp.remaining_amount))}) se acreditará automáticamente como saldo a favor (no reembolsable).
                         </Text>
                       </View>
@@ -355,10 +355,10 @@ export default function AdminPagosScreen() {
                           source={{ uri: p.receipt_url }}
                           alt={`Comprobante bancario referencia ${p.reference_number}`}
                           accessibilityLabel={`Comprobante bancario referencia ${p.reference_number}`}
-                          className="w-full h-32 rounded-lg bg-slate-950"
+                          className="w-full h-32 rounded-lg bg-slate-100 dark:bg-slate-950"
                           resizeMode="cover"
                         />
-                        <Text className="text-amber-400 text-xs font-semibold mt-1">Ampliar comprobante</Text>
+                        <Text className="text-amber-700 dark:text-amber-400 text-xs font-semibold mt-1">Ampliar comprobante</Text>
                       </Pressable>
                     )}
 
@@ -427,18 +427,18 @@ export default function AdminPagosScreen() {
 
       <Modal visible={!!selectedTaxpayer} transparent animationType="slide" onRequestClose={() => setSelectedTaxpayer(null)}>
         <View className="flex-1 bg-black/75 justify-end">
-          <View className="bg-slate-900 border-t border-slate-700 rounded-t-3xl p-5 max-w-xl w-full mx-auto">
+          <View className="bg-white dark:bg-slate-900 border-t border-slate-300 dark:border-slate-700 rounded-t-3xl p-5 max-w-xl w-full mx-auto">
             <Text className="text-white text-base font-bold mb-3">Expediente fiscal</Text>
             <View className="gap-1.5 mb-5">
-              <Text className="text-slate-200 text-xs">Nombre: {selectedTaxpayer?.full_name}</Text>
-              <Text className="text-slate-200 text-xs font-mono">Documento: {selectedTaxpayer?.doc}</Text>
-              <Text className="text-slate-300 text-xs">Correo: {selectedTaxpayer?.email || 'Sin cuenta auth (In situ)'}</Text>
-              <Text className="text-slate-300 text-xs font-mono">
+              <Text className="text-slate-800 dark:text-slate-200 text-xs">Nombre: {selectedTaxpayer?.full_name}</Text>
+              <Text className="text-slate-800 dark:text-slate-200 text-xs font-mono">Documento: {selectedTaxpayer?.doc}</Text>
+              <Text className="text-slate-700 dark:text-slate-300 text-xs">Correo: {selectedTaxpayer?.email || 'Sin cuenta auth (In situ)'}</Text>
+              <Text className="text-slate-700 dark:text-slate-300 text-xs font-mono">
                 Teléfono: {selectedTaxpayer?.phone_area_code}-{selectedTaxpayer?.phone_number}
               </Text>
-              <Text className="text-slate-300 text-xs">Municipio: {selectedTaxpayer?.municipio}</Text>
-              <Text className="text-slate-300 text-xs">Domicilio: {selectedTaxpayer?.direccion_fiscal}</Text>
-              <Text className="text-sky-400 text-xs font-semibold">
+              <Text className="text-slate-700 dark:text-slate-300 text-xs">Municipio: {selectedTaxpayer?.municipio}</Text>
+              <Text className="text-slate-700 dark:text-slate-300 text-xs">Domicilio: {selectedTaxpayer?.direccion_fiscal}</Text>
+              <Text className="text-sky-700 dark:text-sky-400 text-xs font-semibold">
                 Saldo a favor: {formatBs(selectedTaxpayer?.credit_balance || 0)}
               </Text>
             </View>
@@ -454,9 +454,9 @@ export default function AdminPagosScreen() {
           style={modalKb.style}
           className="flex-1 bg-black/75 justify-end"
         >
-          <View className="bg-slate-900 border-t border-slate-700 rounded-t-3xl p-5 max-w-md w-full mx-auto">
+          <View className="bg-white dark:bg-slate-900 border-t border-slate-300 dark:border-slate-700 rounded-t-3xl p-5 max-w-md w-full mx-auto">
             <Text className="text-white text-base font-bold mb-1">Rechazar pago</Text>
-            <Text className="text-slate-400 text-xs font-mono mb-3">Referencia: {rejectModal?.ref}</Text>
+            <Text className="text-slate-600 dark:text-slate-400 text-xs font-mono mb-3">Referencia: {rejectModal?.ref}</Text>
             <TextInput
               value={rejectReason}
               onChangeText={setRejectReason}
@@ -465,7 +465,7 @@ export default function AdminPagosScreen() {
               placeholder="Indica el motivo del rechazo para notificar al contribuyente"
               placeholderTextColor="#64748b"
               accessibilityLabel="Motivo del rechazo"
-              className="min-h-[76px] bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white mb-4"
+              className="min-h-[76px] bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-white mb-4"
             />
             <View className="flex-row gap-2">
               <View className="flex-1">
@@ -485,10 +485,10 @@ export default function AdminPagosScreen() {
             onPress={() => setSelectedImage(null)}
             accessibilityRole="button"
             accessibilityLabel="Cerrar visor de comprobante"
-            className="absolute top-12 right-5 z-10 min-h-[44px] bg-slate-800 px-4 rounded-xl flex-row items-center gap-1.5"
+            className="absolute top-12 right-5 z-10 min-h-[44px] bg-slate-100 dark:bg-slate-800 px-4 rounded-xl flex-row items-center gap-1.5"
           >
             <SetaIcon name="close" size={16} color="#ffffff" />
-            <Text className="text-white font-semibold text-xs">Cerrar</Text>
+            <Text className="text-slate-900 dark:text-white font-semibold text-xs">Cerrar</Text>
           </Pressable>
           {selectedImage && (
             <Image

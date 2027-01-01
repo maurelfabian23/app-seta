@@ -14,6 +14,7 @@ import { ScreenHeader } from '@/src/components/ScreenHeader';
 import { PhoneInput } from '@/src/components/PhoneInput';
 import { SelectPicker } from '@/src/components/SelectPicker';
 import { ActionButton } from '@/src/components/ActionButton';
+import { ThemeToggleButton } from '@/src/components/ThemeToggleButton';
 import { useAuthStore } from '@/src/stores/authStore';
 import { authService } from '@/src/services/auth';
 import { MUNICIPIOS_ARAGUA, MUNICIPIO_OPTIONS } from '@/src/constants/theme';
@@ -114,7 +115,7 @@ export default function AdminPerfilScreen() {
       behavior={kb.behavior}
       enabled={kb.enabled}
       style={kb.style}
-      className="flex-1 bg-[#0B1120]"
+      className="flex-1 bg-slate-50 dark:bg-[#0B1120]"
     >
       <ScreenHeader
         title="Mi perfil administrador"
@@ -123,17 +124,21 @@ export default function AdminPerfilScreen() {
       />
 
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerClassName="p-4 pb-12 max-w-3xl w-full mx-auto">
-        <View className="bg-slate-900 border border-slate-800 rounded-2xl p-5 mb-5">
-          <Text className="text-white text-base font-bold mb-1">Datos del administrador</Text>
-          <Text className="text-amber-400 font-mono text-xs mb-4">
+        <View className="mb-5">
+          <ThemeToggleButton variant="segmented" />
+        </View>
+
+        <View className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 mb-5">
+          <Text className="text-slate-900 dark:text-white text-base font-bold mb-1">Datos del administrador</Text>
+          <Text className="text-amber-700 dark:text-amber-400 font-mono text-xs mb-4">
             {profile?.doc_type}-{profile?.doc_number} | {profile?.email}
           </Text>
 
-          <Text className="text-slate-300 text-xs font-semibold mb-1">Nombre completo</Text>
+          <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-1">Nombre completo</Text>
           <TextInput
             value={fullName}
             onChangeText={(t) => setFullName(safeAlphanumeric(t, 120))}
-            className="min-h-[46px] bg-slate-800 border border-slate-700 rounded-xl px-4 text-base text-white mb-4"
+            className="min-h-[46px] bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 text-base text-slate-900 dark:text-white mb-4"
           />
 
           <PhoneInput
@@ -151,51 +156,51 @@ export default function AdminPerfilScreen() {
             searchPlaceholder="Buscar municipio de Aragua..."
           />
 
-          <Text className="text-slate-300 text-xs font-semibold mb-1">Dirección institucional</Text>
+          <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-1">Dirección institucional</Text>
           <TextInput
             value={direccion}
             onChangeText={(t) => setDireccion(safeAlphanumeric(t, 250))}
             multiline
-            className="min-h-[64px] bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-base text-white mb-4"
+            className="min-h-[64px] bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-3 text-base text-slate-900 dark:text-white mb-4"
           />
 
           <ActionButton label="Guardar datos" loading={savingProfile} onPress={handleSaveProfile} />
         </View>
 
-        <View className="bg-slate-900 border border-slate-800 rounded-2xl p-5">
-          <Text className="text-white text-base font-bold mb-1">Cambiar contraseña</Text>
-          <Text className="text-slate-400 text-xs mb-4">
+        <View className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5">
+          <Text className="text-slate-900 dark:text-white text-base font-bold mb-1">Cambiar contraseña</Text>
+          <Text className="text-slate-600 dark:text-slate-400 text-xs mb-4">
             Mínimo 8 caracteres con mayúscula, minúscula y número.
           </Text>
 
-          <Text className="text-slate-300 text-xs font-semibold mb-1">Contraseña actual</Text>
+          <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-1">Contraseña actual</Text>
           <TextInput
             value={currentPassword}
             onChangeText={setCurrentPassword}
             secureTextEntry
             placeholder="Ingresa tu contraseña actual"
             placeholderTextColor="#64748b"
-            className="min-h-[46px] bg-slate-800 border border-slate-700 rounded-xl px-4 text-base text-white mb-3"
+            className="min-h-[46px] bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 text-base text-slate-900 dark:text-white mb-3"
           />
 
-          <Text className="text-slate-300 text-xs font-semibold mb-1">Nueva contraseña</Text>
+          <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-1">Nueva contraseña</Text>
           <TextInput
             value={newPassword}
             onChangeText={setNewPassword}
             secureTextEntry
             placeholder="Nueva contraseña"
             placeholderTextColor="#64748b"
-            className="min-h-[46px] bg-slate-800 border border-slate-700 rounded-xl px-4 text-base text-white mb-3"
+            className="min-h-[46px] bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 text-base text-slate-900 dark:text-white mb-3"
           />
 
-          <Text className="text-slate-300 text-xs font-semibold mb-1">Confirmar nueva contraseña</Text>
+          <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-1">Confirmar nueva contraseña</Text>
           <TextInput
             value={confirmPassword}
             onChangeText={setConfirmPassword}
             secureTextEntry
             placeholder="Repite la nueva contraseña"
             placeholderTextColor="#64748b"
-            className="min-h-[46px] bg-slate-800 border border-slate-700 rounded-xl px-4 text-base text-white mb-4"
+            className="min-h-[46px] bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 text-base text-slate-900 dark:text-white mb-4"
           />
 
           <ActionButton

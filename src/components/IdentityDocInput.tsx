@@ -43,7 +43,7 @@ export const IdentityDocInput: React.FC<IdentityDocInputProps> = ({
 
   return (
     <View className="mb-4">
-      <Text className="text-slate-300 text-xs font-semibold mb-1.5">
+      <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-1.5">
         {resolvedLabel}
       </Text>
 
@@ -57,7 +57,7 @@ export const IdentityDocInput: React.FC<IdentityDocInputProps> = ({
             className={`flex-1 min-h-[44px] rounded-xl border flex-row items-center justify-center gap-1.5 ${
               currentPersonType === 'natural'
                 ? 'bg-amber-600/20 border-amber-500'
-                : 'bg-slate-800 border-slate-700'
+                : 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700'
             }`}
             style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}
           >
@@ -68,7 +68,7 @@ export const IdentityDocInput: React.FC<IdentityDocInputProps> = ({
             />
             <Text
               className={`text-xs font-semibold ${
-                currentPersonType === 'natural' ? 'text-amber-300' : 'text-slate-300'
+                currentPersonType === 'natural' ? 'text-amber-700 dark:text-amber-300' : 'text-slate-700 dark:text-slate-300'
               }`}
             >
               Persona natural
@@ -83,7 +83,7 @@ export const IdentityDocInput: React.FC<IdentityDocInputProps> = ({
             className={`flex-1 min-h-[44px] rounded-xl border flex-row items-center justify-center gap-1.5 ${
               currentPersonType === 'juridico'
                 ? 'bg-amber-600/20 border-amber-500'
-                : 'bg-slate-800 border-slate-700'
+                : 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700'
             }`}
             style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}
           >
@@ -94,7 +94,7 @@ export const IdentityDocInput: React.FC<IdentityDocInputProps> = ({
             />
             <Text
               className={`text-xs font-semibold ${
-                currentPersonType === 'juridico' ? 'text-amber-300' : 'text-slate-300'
+                currentPersonType === 'juridico' ? 'text-amber-700 dark:text-amber-300' : 'text-slate-700 dark:text-slate-300'
               }`}
             >
               Persona jurídica
@@ -104,7 +104,7 @@ export const IdentityDocInput: React.FC<IdentityDocInputProps> = ({
       )}
 
       <View className="flex-row gap-2 items-center">
-        <View className="flex-row bg-slate-800 p-1 rounded-xl border border-slate-700">
+        <View className="flex-row bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-300 dark:border-slate-700">
           {availableTypes.map((type) => (
             <Pressable
               key={type}
@@ -118,7 +118,7 @@ export const IdentityDocInput: React.FC<IdentityDocInputProps> = ({
               }`}
               style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}
             >
-              <Text className={`text-xs font-bold ${docType === type ? 'text-white' : 'text-slate-300'}`}>
+              <Text className={`text-xs font-bold ${docType === type ? 'text-white' : 'text-slate-700 dark:text-slate-300'}`}>
                 {type}
               </Text>
             </Pressable>
@@ -134,7 +134,7 @@ export const IdentityDocInput: React.FC<IdentityDocInputProps> = ({
           accessibilityLabel={resolvedLabel}
           placeholder={currentPersonType === 'juridico' ? '30123456' : '12345678'}
           placeholderTextColor="#64748b"
-          className="flex-1 min-h-[46px] bg-slate-800 border border-slate-700 rounded-xl px-4 py-2.5 text-base text-white font-mono"
+          className="flex-1 min-h-[46px] bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-base text-slate-900 dark:text-white font-mono"
         />
       </View>
     </View>
