@@ -368,11 +368,11 @@ export default function AdminUsuariosScreen() {
         fallbackRoute="/(admin)"
         rightSlot={
           <ActionButton
-            label="In situ"
+            label="Nuevo"
             icon="plus"
             onPress={() => setInsituOpen(true)}
             compact
-            accessibilityLabel="Registrar nuevo contribuyente in situ"
+            accessibilityLabel="Registrar nuevo contribuyente"
           />
         }
       />
