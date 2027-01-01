@@ -1,16 +1,6 @@
 // app/index.tsx
-import React from 'react';
-import { Redirect } from 'expo-router';
-import { useAuthStore } from '@/src/stores/authStore';
-
+// La redirección inicial según sesión y rol se gestiona únicamente en app/_layout.tsx
+// para evitar doble navegación simultánea sobre react-native-screens en Android.
 export default function Index() {
-  const { session, profile, isLoading } = useAuthStore();
-
-  if (isLoading) return null;
-  if (!session) return <Redirect href={'/(auth)/login' as any} />;
-
-  const role = profile?.role || 'contribuyente';
-  if (role === 'admin') return <Redirect href={'/(admin)' as any} />;
-  if (role === 'fiscal' || role === 'cobrador') return <Redirect href={'/(fiscal)' as any} />;
-  return <Redirect href={'/(contribuyente)' as any} />;
+  return null;
 }

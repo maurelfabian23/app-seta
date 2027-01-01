@@ -2,7 +2,7 @@
 import '../global.css';
 import React, { useEffect, useState } from 'react';
 import { View, ActivityIndicator, Text, StyleSheet, Pressable, ScrollView } from 'react-native';
-import { Stack, useRouter, useSegments } from 'expo-router';
+import { Stack, useRootNavigationState, useRouter, useSegments } from 'expo-router';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { QueryClientProvider } from '@tanstack/react-query';
 import NetInfo from '@react-native-community/netinfo';
@@ -72,6 +72,7 @@ function RootLayoutContent() {
   const { session, profile, isLoading, setSession, setProfile, setLoading } = useAuthStore();
   const segments = useSegments();
   const router = useRouter();
+  const rootNavigationState = useRootNavigationState();
   const [isOffline, setIsOffline] = useState(false);
 
   useEffect(() => {
@@ -177,7 +178,7 @@ function RootLayoutContent() {
   }, []);
 
   useEffect(() => {
-    if (isLoading) return;
+    if (isLoading || !rootNavigationState?.key) return;
     const rootSegment = (segments as string[])[0];
 
     if (!session) {
@@ -202,7 +203,7 @@ function RootLayoutContent() {
         router.replace('/(contribuyente)' as any);
       }
     }
-  }, [session, profile, isLoading, segments]);
+  }, [session, profile, isLoading, segments, rootNavigationState?.key]);
 
   return (
     <SafeAreaProvider>
