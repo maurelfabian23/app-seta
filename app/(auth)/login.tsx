@@ -7,8 +7,11 @@ import {
   Pressable,
   KeyboardAvoidingView,
   ScrollView,
+  Platform,
+  StatusBar,
 } from 'react-native';
 import { useRouter } from 'expo-router';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { authService } from '@/src/services/auth';
 import { useAuthStore } from '@/src/stores/authStore';
 import { SetaLogo } from '@/src/components/SetaLogo';
@@ -19,9 +22,11 @@ import { useKeyboardAvoidance } from '@/src/hooks/useKeyboardAvoidance';
 
 export default function LoginScreen() {
   const router = useRouter();
+  const insets = useSafeAreaInsets();
+  const statusBarTop = insets.top > 0 ? insets.top : Platform.OS === 'android' ? StatusBar.currentHeight ?? 0 : 0;
   const kb = useKeyboardAvoidance();
   const passwordInputRef = useRef<React.ComponentRef<typeof TextInput>>(null);
-  const { setSession, setProfile, setLoading: setGlobalLoading } = useAuthStore();
+  const { setAuth } = useAuthStore();
   const { runGuarded } = useRateLimit(1500);
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
@@ -37,9 +42,7 @@ export default function LoginScreen() {
       try {
         const loginResult = await authService.login(identifier, password);
         if (loginResult.session) {
-          setSession(loginResult.session);
-          setProfile(loginResult.profile);
-          setGlobalLoading(false);
+          setAuth(loginResult.session, loginResult.profile, false);
         }
         const targetRole = loginResult.role;
         if (targetRole === 'admin') router.replace('/(admin)' as any);
@@ -54,23 +57,24 @@ export default function LoginScreen() {
   };
 
   return (
-    <KeyboardAvoidingView
-      behavior={kb.behavior}
-      enabled={kb.enabled}
-      style={kb.style}
-      className="flex-1 bg-[#0B1120]"
-    >
+    <View className="flex-1 bg-[#0B1120]" style={{ paddingTop: statusBarTop }}>
       <View className="h-[2px] w-full flex-row">
         <View className="flex-1 bg-amber-500" />
         <View className="flex-1 bg-red-700" />
         <View className="flex-1 bg-blue-700" />
       </View>
 
-      <ScrollView
-        keyboardShouldPersistTaps="handled"
-        automaticallyAdjustKeyboardInsets
-        contentContainerClassName="flex-grow justify-center px-5 py-10"
+      <KeyboardAvoidingView
+        behavior={kb.behavior}
+        enabled={kb.enabled}
+        style={kb.style}
+        className="flex-1"
       >
+        <ScrollView
+          keyboardShouldPersistTaps="handled"
+          automaticallyAdjustKeyboardInsets
+          contentContainerClassName="flex-grow justify-center px-5 py-10"
+        >
         <View className="max-w-md w-full mx-auto">
           <View className="items-center mb-8">
             <SetaLogo size="lg" variant="full" />
@@ -134,7 +138,8 @@ export default function LoginScreen() {
             </Pressable>
           </View>
         </View>
-      </ScrollView>
-    </KeyboardAvoidingView>
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </View>
   );
 }

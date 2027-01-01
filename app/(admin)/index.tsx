@@ -7,6 +7,8 @@ import {
   FlatList,
   ActivityIndicator,
   RefreshControl,
+  Platform,
+  StatusBar,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -38,6 +40,8 @@ const MUNICIPIO_FILTER_OPTIONS = [
 export default function AdminHomeScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
+  const statusBarTop =
+    insets.top > 0 ? insets.top : Platform.OS === 'android' ? StatusBar.currentHeight ?? 0 : 0;
   const queryClient = useQueryClient();
   const { profile } = useAuthStore();
   const [refreshing, setRefreshing] = useState(false);
@@ -274,7 +278,7 @@ export default function AdminHomeScreen() {
   );
 
   return (
-    <View className="flex-1 bg-[#0B1120]" style={{ paddingTop: insets.top }}>
+    <View className="flex-1 bg-[#0B1120]" style={{ paddingTop: statusBarTop }}>
       <View className="h-[2px] w-full flex-row">
         <View className="flex-1 bg-amber-500" />
         <View className="flex-1 bg-red-700" />

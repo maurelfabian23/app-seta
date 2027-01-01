@@ -3,7 +3,8 @@ import '../global.css';
 import React, { useEffect, useState } from 'react';
 import { View, ActivityIndicator, Text, StyleSheet, Pressable, ScrollView } from 'react-native';
 import { Stack, useRootNavigationState, useRouter, useSegments } from 'expo-router';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { SafeAreaProvider, initialWindowMetrics } from 'react-native-safe-area-context';
+import { StatusBar as ExpoStatusBar } from 'expo-status-bar';
 import { QueryClientProvider } from '@tanstack/react-query';
 import NetInfo from '@react-native-community/netinfo';
 import { isSupabaseConfigured, supabase } from '@/src/services/supabase';
@@ -69,7 +70,7 @@ class AppErrorBoundary extends React.Component<
 }
 
 function RootLayoutContent() {
-  const { session, profile, isLoading, setSession, setProfile, setLoading } = useAuthStore();
+  const { session, profile, profileResolved, isLoading, setAuth, setLoading } = useAuthStore();
   const segments = useSegments();
   const router = useRouter();
   const rootNavigationState = useRootNavigationState();
@@ -89,25 +90,29 @@ function RootLayoutContent() {
   useEffect(() => {
     let isMounted = true;
     let hasResolved = false;
+    let authSeq = 0;
 
     async function handleAuthChange(newSession: any) {
+      const currentSeq = ++authSeq;
       if (!isMounted) return;
-      setSession(newSession);
 
       if (newSession?.user) {
         const userProfile = await authService.getUserProfile(newSession.user.id);
-        if (isMounted) {
-          setProfile(userProfile);
-          setLoading(false);
+        if (!isMounted || currentSeq !== authSeq) return;
+
+        if (userProfile && !userProfile.is_active) {
+          await supabase.auth.signOut();
+          if (!isMounted || currentSeq !== authSeq) return;
+          setAuth(null, null, false);
+          return;
         }
+
+        setAuth(newSession, userProfile, false);
         if (userProfile?.id) {
           notificationService.registerForPushNotificationsAsync(userProfile.id);
         }
       } else {
-        if (isMounted) {
-          setProfile(null);
-          setLoading(false);
-        }
+        setAuth(null, null, false);
       }
     }
 
@@ -188,7 +193,10 @@ function RootLayoutContent() {
       return;
     }
 
-    const userRole = profile?.role || 'contribuyente';
+    if (!profileResolved) return;
+    if (profile && profile.auth_user_id && profile.auth_user_id !== session.user.id) return;
+
+    const userRole = profile?.role;
 
     if (userRole === 'admin') {
       if (rootSegment !== '(admin)') {
@@ -198,16 +206,17 @@ function RootLayoutContent() {
       if (rootSegment !== '(fiscal)') {
         router.replace('/(fiscal)' as any);
       }
-    } else {
+    } else if (userRole === 'contribuyente' || !profile) {
       if (rootSegment !== '(contribuyente)') {
         router.replace('/(contribuyente)' as any);
       }
     }
-  }, [session, profile, isLoading, segments, rootNavigationState?.key]);
+  }, [session, profile, profileResolved, isLoading, segments, rootNavigationState?.key]);
 
   return (
-    <SafeAreaProvider>
+    <SafeAreaProvider initialMetrics={initialWindowMetrics}>
       <QueryClientProvider client={queryClient}>
+        <ExpoStatusBar style="light" />
         <View className="flex-1 bg-[#0B1120]">
           {!isSupabaseConfigured && (
             <View className="bg-red-700 px-4 py-2 items-center justify-center">

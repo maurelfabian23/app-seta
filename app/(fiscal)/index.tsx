@@ -1,6 +1,6 @@
 // app/(fiscal)/index.tsx
 import React, { useState, useEffect } from 'react';
-import { View, Text, ScrollView, RefreshControl } from 'react-native';
+import { View, Text, ScrollView, RefreshControl, Platform, StatusBar } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAuthStore } from '@/src/stores/authStore';
@@ -12,6 +12,8 @@ import { SetaIcon } from '@/src/components/SetaIcon';
 export default function FiscalDashboardScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
+  const statusBarTop =
+    insets.top > 0 ? insets.top : Platform.OS === 'android' ? StatusBar.currentHeight ?? 0 : 0;
   const { profile } = useAuthStore();
   const [refreshing, setRefreshing] = useState(false);
   const [inspectionsCount, setInspectionsCount] = useState(0);
@@ -34,7 +36,7 @@ export default function FiscalDashboardScreen() {
   }, [profile?.id]);
 
   return (
-    <View className="flex-1 bg-[#0B1120]" style={{ paddingTop: insets.top }}>
+    <View className="flex-1 bg-[#0B1120]" style={{ paddingTop: statusBarTop }}>
       <View className="h-[2px] w-full flex-row">
         <View className="flex-1 bg-amber-500" />
         <View className="flex-1 bg-red-700" />

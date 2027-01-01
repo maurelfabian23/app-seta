@@ -1,6 +1,6 @@
 // src/components/ScreenHeader.tsx
 import React from 'react';
-import { View, Text, Pressable, Platform } from 'react-native';
+import { View, Text, Pressable, Platform, StatusBar } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { SetaIcon } from './SetaIcon';
@@ -22,7 +22,8 @@ export const ScreenHeader: React.FC<ScreenHeaderProps> = ({
 }) => {
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const topPad = Math.max(insets.top, Platform.OS === 'web' ? 12 : 12);
+  const statusBarTop =
+    insets.top > 0 ? insets.top : Platform.OS === 'android' ? StatusBar.currentHeight ?? 0 : 0;
 
   const handleBack = () => {
     if (router.canGoBack()) {
@@ -35,7 +36,10 @@ export const ScreenHeader: React.FC<ScreenHeaderProps> = ({
   };
 
   return (
-    <View className="bg-[#071738] border-b border-slate-800">
+    <View
+      className="bg-[#071738] border-b border-slate-800"
+      style={{ paddingTop: statusBarTop }}
+    >
       {/* Firma institucional Aragua: línea tricolor 2px */}
       <View className="h-[2px] w-full flex-row">
         <View className="flex-1 bg-amber-500" />
@@ -43,10 +47,7 @@ export const ScreenHeader: React.FC<ScreenHeaderProps> = ({
         <View className="flex-1 bg-blue-700" />
       </View>
 
-      <View
-        style={{ paddingTop: topPad }}
-        className="px-4 pb-3 flex-row items-center justify-between gap-2.5 max-w-3xl w-full mx-auto"
-      >
+      <View className="px-4 py-3 flex-row items-center justify-between gap-2.5 max-w-3xl w-full mx-auto">
         <View className="flex-row items-center flex-1 min-w-0 gap-2.5">
           {showBack && (
             <Pressable
