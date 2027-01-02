@@ -232,7 +232,7 @@ export default function AdminRecaudadoresScreen() {
         >
           <View className="bg-white dark:bg-slate-900 border-t border-slate-300 dark:border-slate-700 rounded-t-3xl p-5 max-h-[90%] max-w-2xl w-full mx-auto">
             <View className="flex-row justify-between items-center mb-3 pb-2 border-b border-slate-200 dark:border-slate-800">
-              <Text className="text-white text-base font-bold">Registrar recaudador o fiscal</Text>
+              <Text className="text-slate-900 dark:text-white text-base font-bold">Registrar recaudador o fiscal</Text>
               <Pressable
                 onPress={() => setModalOpen(false)}
                 accessibilityRole="button"
@@ -277,7 +277,7 @@ export default function AdminRecaudadoresScreen() {
                     role === 'fiscal' ? 'bg-amber-600 border-amber-500' : 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700'
                   }`}
                 >
-                  <Text className="text-white text-xs font-semibold">Fiscal</Text>
+                  <Text className={`text-xs font-semibold ${role === 'fiscal' ? 'text-white' : 'text-slate-700 dark:text-slate-200'}`}>Fiscal</Text>
                 </Pressable>
                 <Pressable
                   onPress={() => setRole('cobrador')}
@@ -287,7 +287,7 @@ export default function AdminRecaudadoresScreen() {
                     role === 'cobrador' ? 'bg-amber-600 border-amber-500' : 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700'
                   }`}
                 >
-                  <Text className="text-white text-xs font-semibold">Cobrador</Text>
+                  <Text className={`text-xs font-semibold ${role === 'cobrador' ? 'text-white' : 'text-slate-700 dark:text-slate-200'}`}>Cobrador</Text>
                 </Pressable>
               </View>
 

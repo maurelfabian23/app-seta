@@ -125,7 +125,7 @@ export default function AdminAuditoriaScreen() {
                     tableFilter === t ? 'bg-amber-600 border-amber-500' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800'
                   }`}
                 >
-                  <Text className="text-xs font-semibold text-white">
+                  <Text className={`text-xs font-semibold ${tableFilter === t ? 'text-white' : 'text-slate-700 dark:text-slate-200'}`}>
                     {t === 'all' ? 'Todas las tablas' : t}
                   </Text>
                 </Pressable>
@@ -147,7 +147,7 @@ export default function AdminAuditoriaScreen() {
                     actionFilter === a ? 'bg-sky-600 border-sky-500' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800'
                   }`}
                 >
-                  <Text className="text-xs font-semibold text-white">
+                  <Text className={`text-xs font-semibold ${actionFilter === a ? 'text-white' : 'text-slate-700 dark:text-slate-200'}`}>
                     {a === 'all' ? 'Todas las acciones' : a}
                   </Text>
                 </Pressable>
@@ -167,8 +167,8 @@ export default function AdminAuditoriaScreen() {
           <Pressable
             onPress={() => setSelected(log)}
             accessibilityRole="button"
-            className="max-w-3xl w-full mx-auto py-3.5 px-3 border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/50"
-            style={({ pressed }) => ({ backgroundColor: pressed ? '#1e293b' : '#0f172a80' })}
+            className="max-w-3xl w-full mx-auto py-3.5 px-3 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50"
+            style={({ pressed }) => ({ opacity: pressed ? 0.82 : 1 })}
           >
             <View className="flex-row justify-between items-start mb-1">
               <View className="flex-1 mr-2">
@@ -212,7 +212,7 @@ export default function AdminAuditoriaScreen() {
           <View className="bg-white dark:bg-slate-900 border-t border-slate-300 dark:border-slate-700 rounded-t-3xl p-5 max-h-[88%] max-w-2xl w-full mx-auto">
             <View className="flex-row justify-between items-center mb-3 pb-2 border-b border-slate-200 dark:border-slate-800">
               <View className="flex-1 mr-2">
-                <Text className="text-white text-base font-bold">Detalle de operación ({selected?.action})</Text>
+                <Text className="text-slate-900 dark:text-white text-base font-bold">Detalle de operación ({selected?.action})</Text>
                 <Text className="text-amber-700 dark:text-amber-400 text-xs font-mono">
                   Actor: {selected?.actor_name} ({selected?.actor_doc})
                 </Text>

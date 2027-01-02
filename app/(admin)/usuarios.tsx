@@ -422,7 +422,7 @@ export default function AdminUsuariosScreen() {
                       active ? 'bg-amber-600 border-amber-500' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800'
                     }`}
                   >
-                    <Text className="text-xs font-semibold text-white">{st.label}</Text>
+                    <Text className={`text-xs font-semibold ${active ? 'text-white' : 'text-slate-700 dark:text-slate-200'}`}>{st.label}</Text>
                   </Pressable>
                 );
               }}
@@ -454,7 +454,7 @@ export default function AdminUsuariosScreen() {
           <View className="bg-white dark:bg-slate-900 border-t border-slate-300 dark:border-slate-700 rounded-t-3xl p-5 max-h-[92%] max-w-3xl w-full mx-auto">
             <View className="flex-row justify-between items-center mb-3 pb-3 border-b border-slate-200 dark:border-slate-800">
               <View className="flex-1 mr-3">
-                <Text className="text-white text-base font-bold">Nuevo contribuyente in situ</Text>
+                <Text className="text-slate-900 dark:text-white text-base font-bold">Nuevo contribuyente in situ</Text>
                 <Text className="text-slate-600 dark:text-slate-400 text-xs mt-0.5">No requiere correo ni contraseña para cobros en sitio</Text>
               </View>
               <Pressable
@@ -564,7 +564,7 @@ export default function AdminUsuariosScreen() {
           <View className="bg-white dark:bg-slate-900 border-t border-slate-300 dark:border-slate-700 rounded-t-3xl p-5 max-h-[92%] max-w-3xl w-full mx-auto">
             <View className="flex-row justify-between items-center mb-3 pb-3 border-b border-slate-200 dark:border-slate-800">
               <View className="flex-1 mr-3">
-                <Text className="text-white text-base font-bold" numberOfLines={1}>{selectedUser?.full_name}</Text>
+                <Text className="text-slate-900 dark:text-white text-base font-bold" numberOfLines={1}>{selectedUser?.full_name}</Text>
                 <Text className="text-amber-700 dark:text-amber-400 font-mono text-xs mt-0.5">
                   {selectedUser?.doc_type}-{selectedUser?.doc_number} · Saldo a favor: {formatBs(selectedUser?.credit_balance || 0)}
                 </Text>
@@ -635,7 +635,7 @@ export default function AdminUsuariosScreen() {
                             active ? 'bg-amber-600 border-amber-500' : 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700'
                           }`}
                         >
-                          <Text className="text-white text-xs font-semibold">{st.label}</Text>
+                          <Text className={`text-xs font-semibold ${active ? 'text-white' : 'text-slate-700 dark:text-slate-200'}`}>{st.label}</Text>
                         </Pressable>
                       );
                     }}
@@ -715,21 +715,21 @@ export default function AdminUsuariosScreen() {
                         accessibilityRole="button"
                         className={`flex-1 min-h-[38px] rounded-xl border items-center justify-center ${summaryPeriod === 'weekly' ? 'bg-amber-600 border-amber-500' : 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700'}`}
                       >
-                        <Text className="text-white text-xs font-semibold">Semanal</Text>
+                        <Text className={`text-xs font-semibold ${summaryPeriod === 'weekly' ? 'text-white' : 'text-slate-700 dark:text-slate-200'}`}>Semanal</Text>
                       </Pressable>
                       <Pressable
                         onPress={() => { setSummaryPeriod('monthly'); loadSummary(selectedUser.id, 'monthly'); }}
                         accessibilityRole="button"
                         className={`flex-1 min-h-[38px] rounded-xl border items-center justify-center ${summaryPeriod === 'monthly' ? 'bg-amber-600 border-amber-500' : 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700'}`}
                       >
-                        <Text className="text-white text-xs font-semibold">Mensual</Text>
+                        <Text className={`text-xs font-semibold ${summaryPeriod === 'monthly' ? 'text-white' : 'text-slate-700 dark:text-slate-200'}`}>Mensual</Text>
                       </Pressable>
                       <Pressable
                         onPress={() => { setSummaryPeriod('all'); loadSummary(selectedUser.id, 'all'); }}
                         accessibilityRole="button"
                         className={`flex-1 min-h-[38px] rounded-xl border items-center justify-center ${summaryPeriod === 'all' ? 'bg-amber-600 border-amber-500' : 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700'}`}
                       >
-                        <Text className="text-white text-xs font-semibold">Histórico</Text>
+                        <Text className={`text-xs font-semibold ${summaryPeriod === 'all' ? 'text-white' : 'text-slate-700 dark:text-slate-200'}`}>Histórico</Text>
                       </Pressable>
                     </View>
 

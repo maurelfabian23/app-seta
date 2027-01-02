@@ -100,7 +100,7 @@ export const DateMaskedInput: React.FC<DateMaskedInputProps> = ({
           className="flex-1 bg-black/75 justify-end"
         >
           <View className="bg-white dark:bg-slate-900 border-t border-slate-300 dark:border-slate-700 rounded-t-3xl p-5 max-w-md w-full mx-auto">
-            <Text className="text-white text-base font-bold mb-1">Seleccionar fecha</Text>
+            <Text className="text-slate-900 dark:text-white text-base font-bold mb-1">Seleccionar fecha</Text>
             <Text className="text-slate-600 dark:text-slate-400 text-xs mb-4">{label}</Text>
 
             <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-2">Atajos</Text>

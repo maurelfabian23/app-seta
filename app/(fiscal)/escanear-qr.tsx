@@ -309,7 +309,7 @@ export default function EscanearQrScreen() {
         >
           <View className="bg-white dark:bg-slate-900 border-t border-slate-300 dark:border-slate-700 rounded-t-3xl p-5 max-h-[88%] max-w-2xl w-full mx-auto">
             <Text className="text-amber-700 dark:text-amber-400 text-xs font-semibold">Resultado de verificación</Text>
-            <Text className="text-white text-lg font-bold mb-3">{taxpayerData?.full_name}</Text>
+            <Text className="text-slate-900 dark:text-white text-lg font-bold mb-3">{taxpayerData?.full_name}</Text>
 
             <ScrollView keyboardShouldPersistTaps="handled">
               <View className="border-y border-slate-200 dark:border-slate-800 py-3 mb-4 gap-1">
@@ -342,7 +342,7 @@ export default function EscanearQrScreen() {
                     resultStatus === 'aprobada' ? 'bg-amber-600 border-amber-500' : 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700'
                   }`}
                 >
-                  <Text className="text-white text-xs font-semibold">Aprobada</Text>
+                  <Text className={`text-xs font-semibold ${resultStatus === 'aprobada' ? 'text-white' : 'text-slate-700 dark:text-slate-200'}`}>Aprobada</Text>
                 </Pressable>
                 <Pressable
                   onPress={() => setResultStatus('observacion')}
@@ -352,7 +352,7 @@ export default function EscanearQrScreen() {
                     resultStatus === 'observacion' ? 'bg-amber-600 border-amber-500' : 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700'
                   }`}
                 >
-                  <Text className="text-white text-xs font-semibold">Observación</Text>
+                  <Text className={`text-xs font-semibold ${resultStatus === 'observacion' ? 'text-white' : 'text-slate-700 dark:text-slate-200'}`}>Observación</Text>
                 </Pressable>
                 <Pressable
                   onPress={() => setResultStatus('infraccion')}
@@ -362,7 +362,7 @@ export default function EscanearQrScreen() {
                     resultStatus === 'infraccion' ? 'bg-amber-600 border-amber-500' : 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700'
                   }`}
                 >
-                  <Text className="text-white text-xs font-semibold">Infracción</Text>
+                  <Text className={`text-xs font-semibold ${resultStatus === 'infraccion' ? 'text-white' : 'text-slate-700 dark:text-slate-200'}`}>Infracción</Text>
                 </Pressable>
               </View>
 

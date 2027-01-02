@@ -398,8 +398,8 @@ export default function CrearPlanillaScreen() {
                     paymentMethod === 'pago_movil' ? 'bg-amber-600 border-amber-500' : 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700'
                   }`}
                 >
-                  <SetaIcon name="wallet" size={15} color="#ffffff" />
-                  <Text className="text-white text-xs font-semibold">Pago móvil</Text>
+                  <SetaIcon name="wallet" size={15} color={paymentMethod === 'pago_movil' ? '#ffffff' : '#64748b'} />
+                  <Text className={`text-xs font-semibold ${paymentMethod === 'pago_movil' ? 'text-white' : 'text-slate-700 dark:text-slate-200'}`}>Pago móvil</Text>
                 </Pressable>
                 <Pressable
                   onPress={() => setPaymentMethod('transferencia')}
@@ -409,8 +409,8 @@ export default function CrearPlanillaScreen() {
                     paymentMethod === 'transferencia' ? 'bg-amber-600 border-amber-500' : 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700'
                   }`}
                 >
-                  <SetaIcon name="bank" size={15} color="#ffffff" />
-                  <Text className="text-white text-xs font-semibold">Transferencia</Text>
+                  <SetaIcon name="bank" size={15} color={paymentMethod === 'transferencia' ? '#ffffff' : '#64748b'} />
+                  <Text className={`text-xs font-semibold ${paymentMethod === 'transferencia' ? 'text-white' : 'text-slate-700 dark:text-slate-200'}`}>Transferencia</Text>
                 </Pressable>
               </View>
 

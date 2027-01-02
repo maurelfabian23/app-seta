@@ -52,7 +52,7 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
             <View className="flex-row items-center gap-2.5">
               <SetaIcon name="bell" size={18} color="#f59e0b" />
               <View>
-                <Text className="text-white text-base font-bold">Notificaciones SETA</Text>
+                <Text className="text-slate-900 dark:text-white text-base font-bold">Notificaciones SETA</Text>
                 <Text className="text-slate-600 dark:text-slate-400 text-xs">Historial disponible por 90 días</Text>
               </View>
             </View>

@@ -142,7 +142,7 @@ export default function PagarCuotasScreen() {
               }`}
             >
               <View className="flex-1 mr-2">
-                <Text className={`font-semibold text-sm ${numCuotas === 1 ? 'text-amber-700 dark:text-amber-300' : 'text-white'}`}>
+                <Text className={`font-semibold text-sm ${numCuotas === 1 ? 'text-amber-700 dark:text-amber-300' : 'text-slate-900 dark:text-white'}`}>
                   Pago total (1 cuota)
                 </Text>
                 <Text className="text-xs text-slate-600 dark:text-slate-400">Sujeto a validación administrativa</Text>
@@ -158,7 +158,7 @@ export default function PagarCuotasScreen() {
               }`}
             >
               <View className="flex-1 mr-2">
-                <Text className={`font-semibold text-sm ${numCuotas === 2 ? 'text-amber-700 dark:text-amber-300' : 'text-white'}`}>
+                <Text className={`font-semibold text-sm ${numCuotas === 2 ? 'text-amber-700 dark:text-amber-300' : 'text-slate-900 dark:text-white'}`}>
                   2 cuotas quincenales
                 </Text>
                 <Text className="text-xs text-slate-600 dark:text-slate-400">50% hoy y 50% en 15 días</Text>
@@ -174,7 +174,7 @@ export default function PagarCuotasScreen() {
               }`}
             >
               <View className="flex-1 mr-2">
-                <Text className={`font-semibold text-sm ${numCuotas === 3 ? 'text-amber-700 dark:text-amber-300' : 'text-white'}`}>
+                <Text className={`font-semibold text-sm ${numCuotas === 3 ? 'text-amber-700 dark:text-amber-300' : 'text-slate-900 dark:text-white'}`}>
                   3 cuotas mensuales
                 </Text>
                 <Text className="text-xs text-slate-600 dark:text-slate-400">33% mensual</Text>

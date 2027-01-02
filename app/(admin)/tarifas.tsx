@@ -376,7 +376,7 @@ export default function AdminTarifasScreen() {
         >
           <View className="bg-white dark:bg-slate-900 border-t border-slate-300 dark:border-slate-700 rounded-t-3xl p-5 max-h-[92%] max-w-3xl w-full mx-auto">
             <View className="flex-row justify-between items-center mb-3 pb-3 border-b border-slate-200 dark:border-slate-800">
-              <Text className="text-white text-base font-bold">
+              <Text className="text-slate-900 dark:text-white text-base font-bold">
                 {editingItem ? 'Editar concepto' : 'Nuevo concepto tributario'}
               </Text>
               <Pressable
@@ -422,7 +422,7 @@ export default function AdminTarifasScreen() {
                   accessibilityState={{ selected: calcType === 'fixed' }}
                   className={`flex-1 min-h-[40px] rounded-xl border items-center justify-center ${calcType === 'fixed' ? 'bg-amber-600 border-amber-500' : 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700'}`}
                 >
-                  <Text className="text-white text-xs font-semibold">Fijo</Text>
+                  <Text className={`text-xs font-semibold ${calcType === 'fixed' ? 'text-white' : 'text-slate-700 dark:text-slate-200'}`}>Fijo</Text>
                 </Pressable>
                 <Pressable
                   onPress={() => setCalcType('percentage')}
@@ -430,7 +430,7 @@ export default function AdminTarifasScreen() {
                   accessibilityState={{ selected: calcType === 'percentage' }}
                   className={`flex-1 min-h-[40px] rounded-xl border items-center justify-center ${calcType === 'percentage' ? 'bg-amber-600 border-amber-500' : 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700'}`}
                 >
-                  <Text className="text-white text-xs font-semibold">Porcentual</Text>
+                  <Text className={`text-xs font-semibold ${calcType === 'percentage' ? 'text-white' : 'text-slate-700 dark:text-slate-200'}`}>Porcentual</Text>
                 </Pressable>
                 <Pressable
                   onPress={() => setCalcType('formula')}
@@ -438,7 +438,7 @@ export default function AdminTarifasScreen() {
                   accessibilityState={{ selected: calcType === 'formula' }}
                   className={`flex-1 min-h-[40px] rounded-xl border items-center justify-center ${calcType === 'formula' ? 'bg-amber-600 border-amber-500' : 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700'}`}
                 >
-                  <Text className="text-white text-xs font-semibold">Fórmula</Text>
+                  <Text className={`text-xs font-semibold ${calcType === 'formula' ? 'text-white' : 'text-slate-700 dark:text-slate-200'}`}>Fórmula</Text>
                 </Pressable>
               </View>
 
@@ -546,7 +546,7 @@ export default function AdminTarifasScreen() {
           <View className="bg-white dark:bg-slate-900 border-t border-slate-300 dark:border-slate-700 rounded-t-3xl p-5 max-h-[82%] max-w-3xl w-full mx-auto">
             <View className="flex-row justify-between items-center mb-3 pb-3 border-b border-slate-200 dark:border-slate-800">
               <View className="flex-1 mr-3">
-                <Text className="text-white text-base font-bold">Historial de modificaciones</Text>
+                <Text className="text-slate-900 dark:text-white text-base font-bold">Historial de modificaciones</Text>
                 <Text className="text-amber-700 dark:text-amber-400 text-xs mt-0.5" numberOfLines={1}>{historyItemName}</Text>
               </View>
               <Pressable

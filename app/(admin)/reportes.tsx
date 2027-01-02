@@ -157,7 +157,7 @@ export default function AdminReportesScreen() {
                   accessibilityState={{ selected: reportType === 'obligaciones' }}
                   className={`flex-1 min-h-[42px] rounded-xl border items-center justify-center ${reportType === 'obligaciones' ? 'bg-amber-600 border-amber-500' : 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700'}`}
                 >
-                  <Text className="text-white text-xs font-semibold">Obligaciones</Text>
+                  <Text className={`text-xs font-semibold ${reportType === 'obligaciones' ? 'text-white' : 'text-slate-700 dark:text-slate-200'}`}>Obligaciones</Text>
                 </Pressable>
                 <Pressable
                   onPress={() => { setReportType('pagos'); setStatus('all'); setResult(null); }}
@@ -165,7 +165,7 @@ export default function AdminReportesScreen() {
                   accessibilityState={{ selected: reportType === 'pagos' }}
                   className={`flex-1 min-h-[42px] rounded-xl border items-center justify-center ${reportType === 'pagos' ? 'bg-amber-600 border-amber-500' : 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700'}`}
                 >
-                  <Text className="text-white text-xs font-semibold">Pagos</Text>
+                  <Text className={`text-xs font-semibold ${reportType === 'pagos' ? 'text-white' : 'text-slate-700 dark:text-slate-200'}`}>Pagos</Text>
                 </Pressable>
                 <Pressable
                   onPress={() => { setReportType('contribuyentes'); setStatus('all'); setResult(null); }}
@@ -173,7 +173,7 @@ export default function AdminReportesScreen() {
                   accessibilityState={{ selected: reportType === 'contribuyentes' }}
                   className={`flex-1 min-h-[42px] rounded-xl border items-center justify-center ${reportType === 'contribuyentes' ? 'bg-amber-600 border-amber-500' : 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700'}`}
                 >
-                  <Text className="text-white text-xs font-semibold">Contribuyentes</Text>
+                  <Text className={`text-xs font-semibold ${reportType === 'contribuyentes' ? 'text-white' : 'text-slate-700 dark:text-slate-200'}`}>Contribuyentes</Text>
                 </Pressable>
               </View>
 

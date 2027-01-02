@@ -231,7 +231,7 @@ export default function AdminHomeScreen() {
               filterCategory === 'all' ? 'bg-amber-600 border-amber-500' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800'
             }`}
           >
-            <Text className="text-xs font-semibold text-white">Todas</Text>
+            <Text className={`text-xs font-semibold ${filterCategory === 'all' ? 'text-white' : 'text-slate-700 dark:text-slate-200'}`}>Todas</Text>
           </Pressable>
         }
         renderItem={({ item: c }) => (
@@ -246,7 +246,7 @@ export default function AdminHomeScreen() {
               filterCategory === c.key ? 'bg-amber-600 border-amber-500' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800'
             }`}
           >
-            <Text className="text-xs font-semibold text-white">{c.label}</Text>
+            <Text className={`text-xs font-semibold ${filterCategory === c.key ? 'text-white' : 'text-slate-700 dark:text-slate-200'}`}>{c.label}</Text>
           </Pressable>
         )}
       />
@@ -270,7 +270,7 @@ export default function AdminHomeScreen() {
               filterStatus === s.key ? 'bg-amber-600 border-amber-500' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800'
             }`}
           >
-            <Text className="text-xs font-semibold text-white">{s.label}</Text>
+            <Text className={`text-xs font-semibold ${filterStatus === s.key ? 'text-white' : 'text-slate-700 dark:text-slate-200'}`}>{s.label}</Text>
           </Pressable>
         )}
       />

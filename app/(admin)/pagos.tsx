@@ -428,7 +428,7 @@ export default function AdminPagosScreen() {
       <Modal visible={!!selectedTaxpayer} transparent animationType="slide" onRequestClose={() => setSelectedTaxpayer(null)}>
         <View className="flex-1 bg-black/75 justify-end">
           <View className="bg-white dark:bg-slate-900 border-t border-slate-300 dark:border-slate-700 rounded-t-3xl p-5 max-w-xl w-full mx-auto">
-            <Text className="text-white text-base font-bold mb-3">Expediente fiscal</Text>
+            <Text className="text-slate-900 dark:text-white text-base font-bold mb-3">Expediente fiscal</Text>
             <View className="gap-1.5 mb-5">
               <Text className="text-slate-800 dark:text-slate-200 text-xs">Nombre: {selectedTaxpayer?.full_name}</Text>
               <Text className="text-slate-800 dark:text-slate-200 text-xs font-mono">Documento: {selectedTaxpayer?.doc}</Text>
@@ -455,7 +455,7 @@ export default function AdminPagosScreen() {
           className="flex-1 bg-black/75 justify-end"
         >
           <View className="bg-white dark:bg-slate-900 border-t border-slate-300 dark:border-slate-700 rounded-t-3xl p-5 max-w-md w-full mx-auto">
-            <Text className="text-white text-base font-bold mb-1">Rechazar pago</Text>
+            <Text className="text-slate-900 dark:text-white text-base font-bold mb-1">Rechazar pago</Text>
             <Text className="text-slate-600 dark:text-slate-400 text-xs font-mono mb-3">Referencia: {rejectModal?.ref}</Text>
             <TextInput
               value={rejectReason}

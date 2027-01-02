@@ -419,7 +419,7 @@ export default function AdminObligacionesScreen() {
                       active ? 'bg-amber-600 border-amber-500' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800'
                     }`}
                   >
-                    <Text className="text-xs font-semibold text-white">{st.label}</Text>
+                    <Text className={`text-xs font-semibold ${active ? 'text-white' : 'text-slate-700 dark:text-slate-200'}`}>{st.label}</Text>
                   </Pressable>
                 );
               }}
@@ -440,7 +440,7 @@ export default function AdminObligacionesScreen() {
                     catFilter === 'all' ? 'bg-sky-600 border-sky-500' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800'
                   }`}
                 >
-                  <Text className="text-xs font-semibold text-white">Todas las categorías</Text>
+                  <Text className={`text-xs font-semibold ${catFilter === 'all' ? 'text-white' : 'text-slate-700 dark:text-slate-200'}`}>Todas las categorías</Text>
                 </Pressable>
               }
               renderItem={({ item: c }) => {
@@ -454,7 +454,7 @@ export default function AdminObligacionesScreen() {
                       active ? 'bg-sky-600 border-sky-500' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800'
                     }`}
                   >
-                    <Text className="text-xs font-semibold text-white">{c.label}</Text>
+                    <Text className={`text-xs font-semibold ${active ? 'text-white' : 'text-slate-700 dark:text-slate-200'}`}>{c.label}</Text>
                   </Pressable>
                 );
               }}
@@ -485,7 +485,7 @@ export default function AdminObligacionesScreen() {
         >
           <View className="bg-white dark:bg-slate-900 border-t border-slate-300 dark:border-slate-700 rounded-t-3xl p-5 max-h-[92%] max-w-3xl w-full mx-auto">
             <View className="flex-row justify-between items-center mb-3 pb-3 border-b border-slate-200 dark:border-slate-800">
-              <Text className="text-white text-base font-bold">Emitir obligación tributaria</Text>
+              <Text className="text-slate-900 dark:text-white text-base font-bold">Emitir obligación tributaria</Text>
               <Pressable
                 onPress={() => setCreateOpen(false)}
                 accessibilityRole="button"
@@ -604,7 +604,7 @@ export default function AdminObligacionesScreen() {
                       {registerPaymentNow && <SetaIcon name="check" size={14} color="#ffffff" />}
                     </View>
                     <View className="flex-1">
-                      <Text className="text-white text-xs font-bold">Registrar pago in situ ahora</Text>
+                      <Text className="text-slate-900 dark:text-white text-xs font-bold">Registrar pago in situ ahora</Text>
                       <Text className="text-slate-600 dark:text-slate-400 text-xs mt-0.5">
                         {registerPaymentNow ? 'Se aprobará el pago y emitirá comprobante inmediato.' : 'Referencia y período se ocultan y se envían vacíos.'}
                       </Text>
@@ -662,10 +662,10 @@ export default function AdminObligacionesScreen() {
           className="flex-1 bg-black/75 justify-center items-center p-5"
         >
           <View className="w-full max-w-sm bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-2xl p-5">
-            <Text className="text-white text-base font-bold mb-1">Gestionar obligación</Text>
+            <Text className="text-slate-900 dark:text-white text-base font-bold mb-1">Gestionar obligación</Text>
             <Text className="text-amber-700 dark:text-amber-400 font-mono text-xs mb-3">{manageObl?.planilla_code}</Text>
             <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mb-1.5">Recargo / Mora a sumar (Bs.)</Text>
-            <TextInput value={lateFeeInput} onChangeText={(t) => setLateFeeInput(decimalAmount(t))} keyboardType="numeric" className="bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-3 text-sm text-white font-mono mb-3" />
+            <TextInput value={lateFeeInput} onChangeText={(t) => setLateFeeInput(decimalAmount(t))} keyboardType="numeric" className="bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-white font-mono mb-3" />
             <DateMaskedInput label="Nueva fecha de vencimiento" value={newDueDisplay} onChange={setNewDueDisplay} />
             <View className="flex-row gap-2 mt-3">
               <View className="flex-1">

@@ -105,7 +105,7 @@ export const SelectPicker: React.FC<SelectPickerProps> = ({
           <Text
             numberOfLines={1}
             className={`${compact ? 'text-sm font-mono font-bold text-amber-700 dark:text-amber-400' : 'text-sm'} ${
-              selectedOption ? (compact ? 'text-amber-700 dark:text-amber-400' : 'text-white font-semibold') : 'text-slate-600 dark:text-slate-400'
+              selectedOption ? (compact ? 'text-amber-700 dark:text-amber-400' : 'text-slate-900 dark:text-white font-semibold') : 'text-slate-600 dark:text-slate-400'
             }`}
           >
             {selectedOption ? selectedOption.label : placeholder}
@@ -128,7 +128,7 @@ export const SelectPicker: React.FC<SelectPickerProps> = ({
         >
           <View className="bg-white dark:bg-slate-900 border-t border-slate-300 dark:border-slate-700 rounded-t-3xl p-5 max-h-[80%] max-w-3xl w-full mx-auto">
             <View className="flex-row items-center justify-between pb-3 mb-3 border-b border-slate-200 dark:border-slate-800">
-              <Text className="text-white text-base font-bold flex-1 mr-3" numberOfLines={1}>
+              <Text className="text-slate-900 dark:text-white text-base font-bold flex-1 mr-3" numberOfLines={1}>
                 {label || 'Seleccionar opción'}
               </Text>
               <Pressable
@@ -181,7 +181,7 @@ export const SelectPicker: React.FC<SelectPickerProps> = ({
                     <View className="flex-1 min-w-0">
                       <Text
                         className={`text-sm font-semibold ${
-                          isSelected ? 'text-amber-700 dark:text-amber-300' : 'text-white'
+                          isSelected ? 'text-amber-700 dark:text-amber-300' : 'text-slate-900 dark:text-white'
                         }`}
                       >
                         {item.label}
