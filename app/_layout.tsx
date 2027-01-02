@@ -56,7 +56,9 @@ class AppErrorBoundary extends React.Component<
             </Text>
             <ScrollView className="max-h-48 mb-4">
               <Text className="text-slate-300 text-xs font-mono leading-5">
-                {this.state.errorMessage}
+                {__DEV__
+                  ? this.state.errorMessage
+                  : 'Ocurrió un inconveniente inesperado al renderizar la pantalla. Pulsa Reintentar para continuar.'}
               </Text>
             </ScrollView>
             <Pressable

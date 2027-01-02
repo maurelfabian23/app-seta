@@ -19,6 +19,7 @@ import { ScreenHeader } from '@/src/components/ScreenHeader';
 import { PaginationBar } from '@/src/components/PaginationBar';
 import { ActionButton } from '@/src/components/ActionButton';
 import { SetaIcon } from '@/src/components/SetaIcon';
+import { SignedStorageImage } from '@/src/components/SignedStorageImage';
 import { adminService } from '@/src/services/adminService';
 import { useAuthStore } from '@/src/stores/authStore';
 import { exportService } from '@/src/utils/exportService';
@@ -351,8 +352,9 @@ export default function AdminPagosScreen() {
                         accessibilityLabel="Ampliar imagen del comprobante bancario"
                         className="my-2"
                       >
-                        <Image
-                          source={{ uri: p.receipt_url }}
+                        <SignedStorageImage
+                          bucket="payment_receipts"
+                          pathOrUrl={p.receipt_url}
                           alt={`Comprobante bancario referencia ${p.reference_number}`}
                           accessibilityLabel={`Comprobante bancario referencia ${p.reference_number}`}
                           className="w-full h-32 rounded-lg bg-slate-100 dark:bg-slate-950"
@@ -487,12 +489,13 @@ export default function AdminPagosScreen() {
             accessibilityLabel="Cerrar visor de comprobante"
             className="absolute top-12 right-5 z-10 min-h-[44px] bg-slate-100 dark:bg-slate-800 px-4 rounded-xl flex-row items-center gap-1.5"
           >
-            <SetaIcon name="close" size={16} color="#ffffff" />
+            <SetaIcon name="close" size={16} color="#64748b" />
             <Text className="text-slate-900 dark:text-white font-semibold text-xs">Cerrar</Text>
           </Pressable>
           {selectedImage && (
-            <Image
-              source={{ uri: selectedImage }}
+            <SignedStorageImage
+              bucket="payment_receipts"
+              pathOrUrl={selectedImage}
               alt="Comprobante bancario en pantalla completa"
               accessibilityLabel="Comprobante bancario en pantalla completa"
               className="w-full h-4/6 rounded-2xl"

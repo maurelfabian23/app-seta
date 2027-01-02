@@ -4,11 +4,14 @@ import { supabase } from './supabase';
 import { UserProfile } from '../types';
 
 const FISCAL_DIRECTORY_KEY = '@seta_fiscal_directory_v1';
+const FISCAL_DIRECTORY_SYNCED_AT_KEY = '@seta_fiscal_directory_synced_at_v1';
 
 export type CachedFiscalTaxpayer = UserProfile & {
   unpaid_obligations_count?: number;
   unpaid_obligations_total?: number;
+  qr_signature_verified?: boolean;
   _fromOfflineCache?: boolean;
+  _cacheSyncedAt?: string | null;
 };
 
 async function readDirectory(): Promise<CachedFiscalTaxpayer[]> {
@@ -51,6 +54,7 @@ export const fiscalOfflineCache = {
         credit_balance: Number(row.credit_balance) || 0,
       }));
       await writeDirectory(formatted);
+      await AsyncStorage.setItem(FISCAL_DIRECTORY_SYNCED_AT_KEY, new Date().toISOString());
       return formatted.length;
     } catch {
       return 0;
@@ -83,11 +87,27 @@ export const fiscalOfflineCache = {
     });
 
     if (!match) return null;
-    return { ...match, _fromOfflineCache: true };
+    const syncedAt = await fiscalOfflineCache.getLastSyncAt();
+    return { ...match, _fromOfflineCache: true, _cacheSyncedAt: syncedAt };
+  },
+
+  async getLastSyncAt(): Promise<string | null> {
+    try {
+      return await AsyncStorage.getItem(FISCAL_DIRECTORY_SYNCED_AT_KEY);
+    } catch {
+      return null;
+    }
   },
 
   async getCount(): Promise<number> {
     const list = await readDirectory();
     return list.length;
+  },
+
+  /** Elimina el directorio PII local al cerrar sesión (previene fuga en dispositivos compartidos) */
+  async clearDirectory(): Promise<void> {
+    try {
+      await AsyncStorage.multiRemove([FISCAL_DIRECTORY_KEY, FISCAL_DIRECTORY_SYNCED_AT_KEY]);
+    } catch (_) {}
   },
 };

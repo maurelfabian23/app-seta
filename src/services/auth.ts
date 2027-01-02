@@ -6,6 +6,10 @@ import { clearQueryCache } from '@/src/lib/queryClient';
 import { DocType, UserProfile, UserRole } from '@/src/types';
 import { isDeviceOnline, isNetworkError, offlineActionQueue } from './offlineActionQueue';
 
+import { fiscalOfflineCache } from './fiscalOfflineCache';
+import { offlineSyncService } from './offlineSyncService';
+import { clearSignedStorageCache } from '../utils/storageHelper';
+
 const CACHED_PROFILE_KEY = '@seta_cached_profile_v2';
 
 export interface RegisterParams {
@@ -18,6 +22,7 @@ export interface RegisterParams {
   direccion_fiscal: string;
   email: string;
   password: string;
+  claim_code?: string;
 }
 
 export const authService = {
@@ -88,52 +93,94 @@ export const authService = {
     };
   },
 
-  /** Inicia sesión con RIF, Cédula o Correo Electrónico */
+  /** Inicia sesión con RIF, Cédula o Correo Electrónico (prioriza Edge Function anti-enumeración) */
   async login(identifier: string, password: string) {
     const trimmedId = identifier.trim();
-    let targetEmail = trimmedId.toLowerCase();
+    const cleanPassword = password.trim();
+    const genericAuthError = 'Credenciales inválidas o cuenta inactiva.';
+
+    let authSessionData: { user: any; session: any } | null = null;
 
     if (!trimmedId.includes('@')) {
-      const { data: resolvedEmail, error: rpcError } = await supabase.rpc('get_email_by_identifier', {
-        p_identifier: trimmedId,
-      });
+      // 1) Intentar Edge Function segura (no expone el correo electrónico al cliente)
+      let edgeHandled = false;
+      try {
+        const { data: fnData, error: fnError } = await supabase.functions.invoke('auth-login-identifier', {
+          body: { identifier: trimmedId, password: cleanPassword },
+        });
+        if (!fnError && fnData?.session?.access_token && fnData?.session?.refresh_token) {
+          const { data: setSessData, error: setSessErr } = await supabase.auth.setSession({
+            access_token: fnData.session.access_token,
+            refresh_token: fnData.session.refresh_token,
+          });
+          if (setSessErr || !setSessData.session) {
+            throw new Error(genericAuthError);
+          }
+          authSessionData = { user: setSessData.user, session: setSessData.session };
+          edgeHandled = true;
+        } else if (fnError) {
+          const status = (fnError as any)?.context?.status;
+          if (status === 401 || status === 403 || status === 429) {
+            throw new Error(
+              status === 429
+                ? 'Demasiados intentos de acceso. Espera unos minutos e intenta de nuevo.'
+                : genericAuthError
+            );
+          }
+          // Si la Edge Function aún no está desplegada (404 / fetch), hacer fallback temporal al RPC
+        }
+      } catch (e: any) {
+        if (e?.message === genericAuthError || String(e?.message || '').includes('Demasiados intentos')) {
+          throw e;
+        }
+      }
 
-      if (rpcError) {
-        throw new Error('Error al verificar las credenciales fiscales.');
+      if (!edgeHandled) {
+        const { data: resolvedEmail, error: rpcError } = await supabase.rpc('get_email_by_identifier', {
+          p_identifier: trimmedId,
+        });
+
+        if (rpcError || !resolvedEmail) {
+          throw new Error(genericAuthError);
+        }
+
+        const { data, error } = await supabase.auth.signInWithPassword({
+          email: (resolvedEmail as string).toLowerCase(),
+          password: cleanPassword,
+        });
+        if (error) throw new Error(genericAuthError);
+        authSessionData = data;
       }
-      if (!resolvedEmail) {
-        throw new Error('No se encontró un usuario activo registrado con ese RIF o Cédula.');
-      }
-      targetEmail = (resolvedEmail as string).toLowerCase();
+    } else {
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email: trimmedId.toLowerCase(),
+        password: cleanPassword,
+      });
+      if (error) throw new Error(genericAuthError);
+      authSessionData = data;
     }
 
-    const { data, error } = await supabase.auth.signInWithPassword({
-      email: targetEmail,
-      password: password.trim(),
-    });
-
-    if (error) throw error;
-
     let profile: UserProfile | null = null;
-    if (data.user) {
-      profile = await authService.getUserProfile(data.user.id);
+    if (authSessionData?.user) {
+      profile = await authService.getUserProfile(authSessionData.user.id);
       if (profile && !profile.is_active) {
         await supabase.auth.signOut();
-        throw new Error('Tu cuenta se encuentra desactivada por la Administración SETA.');
+        throw new Error(genericAuthError);
       }
     }
 
     return {
-      ...data,
+      ...(authSessionData || { user: null, session: null }),
       profile,
       role: (profile?.role || 'contribuyente') as UserRole,
     };
   },
 
-  /** Registra un nuevo contribuyente validando duplicados reales */
+  /** Registra un nuevo contribuyente validando duplicados reales y código de activación in-situ */
   async register(params: RegisterParams) {
     const cleanEmail = params.email.trim().toLowerCase();
     const cleanDoc = params.doc_number.replace(/[^0-9]/g, '');
+    const cleanClaimCode = (params.claim_code || '').trim().toUpperCase();
 
     const availability = await authService.checkAvailability(cleanEmail, params.doc_type, cleanDoc);
     if (availability.email_taken) {
@@ -156,6 +203,7 @@ export const authService = {
           phone_number: params.phone_number.replace(/[^0-9]/g, ''),
           municipio: params.municipio,
           direccion_fiscal: params.direccion_fiscal.trim(),
+          ...(cleanClaimCode ? { claim_code: cleanClaimCode } : {}),
         },
       },
     });
@@ -172,10 +220,10 @@ export const authService = {
       throw new Error('El correo electrónico ya posee una cuenta registrada en el sistema.');
     }
 
-    return { ...data, linkedInsitu: availability.can_link_insitu };
+    return { ...data, linkedInsitu: Boolean(cleanClaimCode) };
   },
 
-  /** Registra un recaudador/fiscal sin cerrar la sesión del Admin */
+  /** Registra un recaudador/fiscal atómicamente vía Edge Function (con fallback seguro si no está desplegada) */
   async createCollectorAccount(params: {
     doc_type: DocType;
     doc_number: string;
@@ -190,6 +238,31 @@ export const authService = {
     badge_number?: string;
   }) {
     const cleanEmail = params.email.trim().toLowerCase();
+
+    // 1) Intentar aprovisionamiento atómico desde servidor (evita cuentas huérfanas)
+    try {
+      const { data: fnData, error: fnError } = await supabase.functions.invoke('admin-create-collector', {
+        body: { ...params, email: cleanEmail },
+      });
+      if (!fnError && fnData?.user_id) {
+        return fnData;
+      }
+      if (fnError) {
+        const status = (fnError as any)?.context?.status;
+        if (status && status !== 404) {
+          throw new Error(fnData?.error || fnError.message || 'No se pudo registrar el recaudador.');
+        }
+      }
+    } catch (err: any) {
+      if (err?.message && !String(err.message).toLowerCase().includes('failed to send')) {
+        const msg = String(err.message).toLowerCase();
+        if (!msg.includes('not found') && !msg.includes('404')) {
+          throw err;
+        }
+      }
+    }
+
+    // 2) Fallback temporal mientras no se despliegue la Edge Function
     const availability = await authService.checkAvailability(cleanEmail, params.doc_type, params.doc_number);
     if (!availability.available) {
       throw new Error(
@@ -228,7 +301,6 @@ export const authService = {
 
     const newAuthId = data?.user?.id;
     if (newAuthId) {
-      // El Admin promueve el rol y asigna la placa en public.taxpayers bajo RLS admin
       const { data: updatedRow, error: updErr } = await supabase
         .from('taxpayers')
         .update({
@@ -385,8 +457,14 @@ export const authService = {
   },
 
   async logout() {
-    await authService.saveCachedProfile(null);
-    await clearQueryCache();
+    clearSignedStorageCache();
+    await Promise.allSettled([
+      authService.saveCachedProfile(null),
+      clearQueryCache(),
+      fiscalOfflineCache.clearDirectory(),
+      offlineActionQueue.clearAll(),
+      offlineSyncService.clearAll(),
+    ]);
     const { error } = await supabase.auth.signOut();
     if (error) throw error;
   },

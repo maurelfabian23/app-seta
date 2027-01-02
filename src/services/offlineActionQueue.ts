@@ -28,6 +28,7 @@ export type OfflineActionType =
 
 export interface OfflineActionItem {
   id: string;
+  owner_auth_user_id?: string | null;
   type: OfflineActionType;
   label: string;
   payload: Record<string, any>;
@@ -118,20 +119,17 @@ async function uploadKycImageIfLocal(
   mimeType?: string | null
 ): Promise<string | null> {
   if (!localUri) return null;
-  if (localUri.startsWith('http://') || localUri.startsWith('https://')) {
+  if (localUri.startsWith('http://') || localUri.startsWith('https://') || localUri.startsWith('kyc_documents:')) {
     return localUri;
   }
-  const response = await fetch(localUri);
-  const blob = await response.blob();
-  const contentType = mimeType || blob.type || 'image/jpeg';
-  const ext = contentType.includes('png') ? 'png' : 'jpg';
-  const fileName = `kyc_${taxpayerId}_${Date.now()}.${ext}`;
-  const { error } = await supabase.storage
-    .from('kyc_documents')
-    .upload(fileName, blob, { contentType, upsert: true });
-  if (error) throw error;
-  const { data } = supabase.storage.from('kyc_documents').getPublicUrl(fileName);
-  return data.publicUrl;
+  const { uploadPrivateStorageFile } = await import('../utils/storageHelper');
+  return uploadPrivateStorageFile({
+    bucket: 'kyc_documents',
+    localUri,
+    filePrefix: `kyc_${taxpayerId}`,
+    mimeType,
+    upsert: true,
+  });
 }
 
 async function executeQueuedAction(item: OfflineActionItem): Promise<void> {
@@ -405,8 +403,15 @@ export const offlineActionQueue = {
     label: string,
     payload: Record<string, any>
   ): Promise<OfflineActionItem> => {
+    let ownerAuthUserId: string | null = null;
+    try {
+      const { data: sessionData } = await supabase.auth.getSession();
+      ownerAuthUserId = sessionData?.session?.user?.id || null;
+    } catch (_) {}
+
     const item: OfflineActionItem = {
       id: `ACT-${Date.now()}-${Math.floor(100 + Math.random() * 900)}`,
+      owner_auth_user_id: ownerAuthUserId,
       type,
       label,
       payload,
@@ -429,6 +434,10 @@ export const offlineActionQueue = {
     await writeActionQueue(queue.filter((i) => i.id !== id));
   },
 
+  clearAll: async (): Promise<void> => {
+    await writeActionQueue([]);
+  },
+
   resetFailedToPending: async (id: string): Promise<void> => {
     await updateActionStatus(id, 'pending', undefined);
   },
@@ -444,9 +453,17 @@ export const offlineActionQueue = {
     const online = await isDeviceOnline();
     if (!online) return { syncedCount: 0, failedCount: 0 };
 
+    const { data: sessionData } = await supabase.auth.getSession();
+    const activeAuthUserId = sessionData?.session?.user?.id;
+    if (!activeAuthUserId) return { syncedCount: 0, failedCount: 0 };
+
     const queue = await readActionQueue();
     const pending = queue
-      .filter((i) => i.status === 'pending' || i.status === 'failed')
+      .filter(
+        (i) =>
+          (i.status === 'pending' || i.status === 'failed') &&
+          (!i.owner_auth_user_id || i.owner_auth_user_id === activeAuthUserId)
+      )
       .sort((a, b) => a.created_at.localeCompare(b.created_at));
 
     if (pending.length === 0) return { syncedCount: 0, failedCount: 0 };

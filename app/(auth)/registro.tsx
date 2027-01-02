@@ -40,6 +40,7 @@ export default function RegistroScreen() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [claimCode, setClaimCode] = useState('');
   const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [loading, setLoading] = useState(false);
 
@@ -79,6 +80,7 @@ export default function RegistroScreen() {
           direccion_fiscal: valid.direccion_fiscal,
           email: valid.email,
           password: valid.password,
+          claim_code: claimCode.trim() || undefined,
         });
 
         const linkedMsg = res.linkedInsitu
@@ -201,6 +203,23 @@ export default function RegistroScreen() {
             placeholder="Repite la contraseña"
             placeholderTextColor="#64748b"
             className="min-h-[46px] bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-base text-slate-900 dark:text-white mb-4"
+          />
+
+          <View className="flex-row justify-between items-center mb-1.5">
+            <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold">
+              Código de activación in-situ
+            </Text>
+            <Text className="text-xs text-slate-600 dark:text-slate-400">Opcional</Text>
+          </View>
+          <TextInput
+            value={claimCode}
+            onChangeText={(t) => setClaimCode(t.toUpperCase().replace(/[^A-Z0-9\-]/g, '').slice(0, 20))}
+            autoCapitalize="characters"
+            autoCorrect={false}
+            placeholder="SETA-XXXX-XXXX (solo si fuiste registrado en campo)"
+            placeholderTextColor="#64748b"
+            accessibilityLabel="Código de activación in-situ opcional"
+            className="min-h-[46px] bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm font-mono text-slate-900 dark:text-white mb-4"
           />
 
           <Pressable

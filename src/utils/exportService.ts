@@ -1,8 +1,9 @@
 // src/utils/exportService.ts
 import { Platform } from 'react-native';
-import * as XLSX from 'xlsx';
+import writeXlsxFile, { type Row } from 'write-excel-file/universal-single-thread';
 import { showAlert } from './alert';
 import { exportHtmlToPdf, shareBase64File } from './fileExport';
+import { arrayBufferToBase64, escapeHtml, sanitizeSpreadsheetCell } from './htmlSanitizer';
 import { formatBs, getCategoryLabel } from '@/src/constants/theme';
 import { PaymentRecord } from '@/src/types';
 
@@ -25,11 +26,26 @@ export const exportService = {
       ? new Date(payment.reviewed_at).toLocaleString('es-VE')
       : new Date().toLocaleString('es-VE');
 
+    const safeSerial = escapeHtml(serial);
+    const safeStatus = escapeHtml(
+      payment.status === 'approved' ? 'CONCILIADO / APROBADO' : payment.status.toUpperCase()
+    );
+    const safeTaxpayerName = escapeHtml(taxpayerName);
+    const safeTaxpayerDoc = escapeHtml(taxpayerDoc);
+    const safeTaxpayerAddress = taxpayerAddress ? escapeHtml(taxpayerAddress) : '';
+    const safePlanilla = escapeHtml(planillaCode);
+    const safeCategory = escapeHtml(getCategoryLabel(category));
+    const safeConcept = escapeHtml(concept);
+    const safeMethod = escapeHtml(payment.payment_method.replace('_', ' ').toUpperCase());
+    const safeBankRef = escapeHtml(`${payment.bank_code || 'N/A'} • ${payment.reference_number}`);
+    const safePaymentDate = escapeHtml(payment.payment_date);
+    const safeEmittedAt = escapeHtml(emittedAt);
+
     const html = `<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8"/>
-<title>Comprobante ${serial}</title>
+<title>Comprobante ${safeSerial}</title>
 <style>
   @page { size: letter portrait; margin: 18mm 14mm; }
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; color: #0f172a; font-size: 12px; }
@@ -56,30 +72,30 @@ export const exportService = {
     </div>
     <div style="text-align:right;">
       <div class="label">SERIAL OFICIAL</div>
-      <div style="font-family:monospace;font-size:12px;font-weight:900;color:#071738;">${serial}</div>
-      <div style="margin-top:6px;"><span class="badge">✓ ${payment.status === 'approved' ? 'CONCILIADO / APROBADO' : payment.status.toUpperCase()}</span></div>
+      <div style="font-family:monospace;font-size:12px;font-weight:900;color:#071738;">${safeSerial}</div>
+      <div style="margin-top:6px;"><span class="badge">✓ ${safeStatus}</span></div>
     </div>
   </div>
   <div class="box">
     <div class="label">Contribuyente / Razón Social</div>
-    <div class="val" style="margin-bottom:6px;">${taxpayerName}</div>
+    <div class="val" style="margin-bottom:6px;">${safeTaxpayerName}</div>
     <div class="label">Identificación Fiscal (C.I. / RIF)</div>
-    <div class="val" style="font-family:monospace;margin-bottom:6px;">${taxpayerDoc}</div>
-    ${taxpayerAddress ? `<div class="label">Domicilio Fiscal</div><div style="font-size:11px;">${taxpayerAddress}</div>` : ''}
+    <div class="val" style="font-family:monospace;margin-bottom:6px;">${safeTaxpayerDoc}</div>
+    ${safeTaxpayerAddress ? `<div class="label">Domicilio Fiscal</div><div style="font-size:11px;">${safeTaxpayerAddress}</div>` : ''}
   </div>
   <div class="box">
     <table class="grid">
-      <tr><td class="label">Planilla</td><td class="val" style="font-family:monospace;">${planillaCode}</td></tr>
-      <tr><td class="label">Ramo / Categoría</td><td class="val">${getCategoryLabel(category)}</td></tr>
-      <tr><td class="label">Concepto</td><td>${concept}</td></tr>
-      <tr><td class="label">Método de Pago</td><td class="val">${payment.payment_method.replace('_', ' ').toUpperCase()}</td></tr>
-      <tr><td class="label">Banco / Referencia</td><td class="val" style="font-family:monospace;">${payment.bank_code || 'N/A'} • ${payment.reference_number}</td></tr>
-      <tr><td class="label">Fecha de Pago</td><td>${payment.payment_date}</td></tr>
-      <tr><td class="label">Fecha de Aprobación</td><td>${emittedAt}</td></tr>
-      ${Number(payment.credit_generated) > 0 ? `<tr><td class="label" style="color:#0369a1;">Excedente Acreditado (Saldo a Favor)</td><td class="val" style="color:#0369a1;">${formatBs(payment.credit_generated)}</td></tr>` : ''}
+      <tr><td class="label">Planilla</td><td class="val" style="font-family:monospace;">${safePlanilla}</td></tr>
+      <tr><td class="label">Ramo / Categoría</td><td class="val">${safeCategory}</td></tr>
+      <tr><td class="label">Concepto</td><td>${safeConcept}</td></tr>
+      <tr><td class="label">Método de Pago</td><td class="val">${safeMethod}</td></tr>
+      <tr><td class="label">Banco / Referencia</td><td class="val" style="font-family:monospace;">${safeBankRef}</td></tr>
+      <tr><td class="label">Fecha de Pago</td><td>${safePaymentDate}</td></tr>
+      <tr><td class="label">Fecha de Aprobación</td><td>${safeEmittedAt}</td></tr>
+      ${Number(payment.credit_generated) > 0 ? `<tr><td class="label" style="color:#0369a1;">Excedente Acreditado (Saldo a Favor)</td><td class="val" style="color:#0369a1;">${escapeHtml(formatBs(payment.credit_generated))}</td></tr>` : ''}
     </table>
   </div>
-  <div class="total">TOTAL PAGADO: ${formatBs(payment.amount)}</div>
+  <div class="total">TOTAL PAGADO: ${escapeHtml(formatBs(payment.amount))}</div>
   <div class="footer">
     Documento electrónico emitido por el Servicio Tributario del Estado Bolivariano de Aragua (SETA).
     La conservación de este comprobante avala la conciliación de la obligación indicada.
@@ -96,7 +112,7 @@ export const exportService = {
     }
   },
 
-  /** Exporta un reporte tabular en PDF vectorial */
+  /** Exporta un reporte tabular en PDF vectorial con escape HTML estricto */
   exportReportPdf: async (
     title: string,
     filtersSummary: string,
@@ -110,33 +126,43 @@ export const exportService = {
     }
 
     const headHtml = columns
-      .map((c) => `<th style="padding:6px 8px;text-align:left;font-size:9px;background:#0b224e;color:#fff;">${c.label}</th>`)
+      .map(
+        (c) =>
+          `<th style="padding:6px 8px;text-align:left;font-size:9px;background:#0b224e;color:#fff;">${escapeHtml(c.label)}</th>`
+      )
       .join('');
 
     const bodyHtml = rows
       .map(
         (r, i) =>
           `<tr style="background:${i % 2 === 0 ? '#fff' : '#f8fafc'};border-bottom:1px solid #e2e8f0;">${columns
-            .map((c) => `<td style="padding:5px 8px;font-size:9px;color:#1e293b;">${r[c.key] ?? '—'}</td>`)
+            .map(
+              (c) =>
+                `<td style="padding:5px 8px;font-size:9px;color:#1e293b;">${escapeHtml(r[c.key] ?? '-')}</td>`
+            )
             .join('')}</tr>`
       )
       .join('');
 
+    const safeTitle = escapeHtml(title);
+    const safeFilters = escapeHtml(filtersSummary);
+    const safeDate = escapeHtml(new Date().toLocaleString('es-VE'));
+
     const html = `<!DOCTYPE html>
 <html lang="es">
-<head><meta charset="utf-8"/><title>${title}</title>
+<head><meta charset="utf-8"/><title>${safeTitle}</title>
 <style>@page { size: letter landscape; margin: 12mm; } body { font-family: Arial, sans-serif; color: #0f172a; font-size: 10px; }</style>
 </head>
 <body>
   <div style="display:flex;height:4px;margin-bottom:10px;"><div style="flex:1;background:#f59e0b"></div><div style="flex:1;background:#c2182b"></div><div style="flex:1;background:#0b224e"></div></div>
-  <h2 style="margin:0;color:#071738;">SETA Aragua: ${title}</h2>
-  <div style="font-size:10px;color:#475569;margin-bottom:10px;">Generado: ${new Date().toLocaleString('es-VE')}. Filtros: ${filtersSummary}. Total registros: ${rows.length}</div>
+  <h2 style="margin:0;color:#071738;">SETA Aragua: ${safeTitle}</h2>
+  <div style="font-size:10px;color:#475569;margin-bottom:10px;">Generado: ${safeDate}. Filtros: ${safeFilters}. Total registros: ${rows.length}</div>
   <table style="width:100%;border-collapse:collapse;border:1px solid #cbd5e1;">
     <thead><tr>${headHtml}</tr></thead>
     <tbody>${bodyHtml}</tbody>
   </table>
   <div style="margin-top:10px;text-align:right;font-size:12px;font-weight:900;color:#071738;">
-    Total Consolidado: ${formatBs(totalAmount)}
+    Total Consolidado: ${escapeHtml(formatBs(totalAmount))}
   </div>
 </body></html>`;
 
@@ -149,7 +175,7 @@ export const exportService = {
     }
   },
 
-  /** Exporta un reporte tabular en formato Excel real (.xlsx) compatible con Web y Expo Go */
+  /** Exporta un reporte tabular en formato Excel real (.xlsx) seguro contra Formula Injection */
   exportReportXlsx: async (
     filename: string,
     sheetName: string,
@@ -162,24 +188,30 @@ export const exportService = {
     }
 
     try {
-      const formattedRows = rows.map((row) => {
-        const out: Record<string, any> = {};
-        columns.forEach((col) => {
-          out[col.label] = row[col.key] ?? '';
-        });
-        return out;
-      });
+      const headerRow: Row = columns.map((col) => ({
+        value: String(sanitizeSpreadsheetCell(col.label)),
+        fontWeight: 'bold' as const,
+      }));
 
-      const worksheet = XLSX.utils.json_to_sheet(formattedRows);
-      const workbook = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(workbook, worksheet, sheetName.slice(0, 31));
+      const dataRows: Row[] = rows.map((row) =>
+        columns.map((col) => {
+          const sanitized = sanitizeSpreadsheetCell(row[col.key] ?? '');
+          if (typeof sanitized === 'number') {
+            return { type: Number, value: sanitized };
+          }
+          return { type: String, value: sanitized };
+        })
+      );
+
+      const safeSheetName = sheetName.replace(/[\\/?*[\]:]/g, '_').slice(0, 31) || 'Reporte';
       const safeName = filename.endsWith('.xlsx') ? filename : `${filename}.xlsx`;
 
+      const writer = writeXlsxFile([headerRow, ...dataRows], {
+        sheet: safeSheetName,
+      });
+
       if (Platform.OS === 'web') {
-        const wbout = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' });
-        const blob = new Blob([wbout], {
-          type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-        });
+        const blob = await writer.toBlob();
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
         link.href = url;
@@ -192,7 +224,8 @@ export const exportService = {
         return true;
       }
 
-      const base64 = XLSX.write(workbook, { bookType: 'xlsx', type: 'base64' });
+      const arrayBuffer = await writer.toArrayBuffer();
+      const base64 = arrayBufferToBase64(arrayBuffer);
       await shareBase64File(
         safeName,
         base64,

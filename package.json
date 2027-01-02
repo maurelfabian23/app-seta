@@ -23,6 +23,7 @@
     "expo-notifications": "~58.1.9",
     "expo-print": "~58.0.9",
     "expo-router": "~58.0.24",
+    "expo-secure-store": "~58.0.4",
     "expo-sharing": "~58.0.23",
     "expo-status-bar": "~58.0.3",
     "nativewind": "^4.2.7",
@@ -36,7 +37,7 @@
     "react-native-screens": "~4.30.0",
     "react-native-svg": "^15.16.1",
     "react-native-web": "^0.21.4",
-    "xlsx": "^0.18.5",
+    "write-excel-file": "^4.1.24",
     "zod": "^4.6.7",
     "zustand": "^5.0.15"
   },

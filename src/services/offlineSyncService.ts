@@ -3,9 +3,11 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import NetInfo from '@react-native-community/netinfo';
 import { supabase } from './supabase';
 import { PaymentMethod, TaxCategory } from '../types';
+import { uploadPrivateStorageFile } from '../utils/storageHelper';
 
 export interface PendingPaymentQueueItem {
   local_id: string;
+  owner_auth_user_id?: string | null;
   taxpayer_id: string;
   obligation_id?: string | null;
   catalog_item_id?: string | null;
@@ -90,36 +92,18 @@ async function uploadReceiptStorage(
   mimeType?: string | null
 ): Promise<string | null> {
   if (!uri) return null;
-  try {
-    const response = await fetch(uri);
-    const blob = await response.blob();
-    if (blob.size > 5 * 1024 * 1024) {
-      throw new Error('El comprobante supera el límite máximo permitido de 5 MB.');
-    }
-    const contentType = mimeType || blob.type || 'image/jpeg';
-    const ext = contentType.includes('pdf') ? 'pdf' : contentType.includes('png') ? 'png' : 'jpg';
-    const fileName = `receipt_${Date.now()}_${reference.replace(/[^a-zA-Z0-9]/g, '_')}.${ext}`;
-
-    const { error } = await supabase.storage
-      .from('payment_receipts')
-      .upload(fileName, blob, { contentType, upsert: false });
-
-    if (error) {
-      console.warn('Error subiendo comprobante a payment_receipts:', error.message);
-      return null;
-    }
-    const { data: publicData } = supabase.storage.from('payment_receipts').getPublicUrl(fileName);
-    return publicData.publicUrl;
-  } catch (err) {
-    console.warn('Error procesando imagen de recibo:', err);
-    return null;
-  }
+  return uploadPrivateStorageFile({
+    bucket: 'payment_receipts',
+    localUri: uri,
+    filePrefix: `receipt_${reference}`,
+    mimeType,
+    upsert: false,
+  });
 }
 
 export const offlineSyncService = {
   initDatabase: async () => {
     try {
-      // Garantiza que la cola offline en AsyncStorage esté accesible sin depender de expo-sqlite
       await readQueue();
     } catch (e) {
       console.warn('Error inicializando cola offline:', e);
@@ -127,13 +111,19 @@ export const offlineSyncService = {
   },
 
   enqueuePayment: async (
-    data: Omit<PendingPaymentQueueItem, 'local_id' | 'sync_status' | 'created_at'>
+    data: Omit<PendingPaymentQueueItem, 'local_id' | 'sync_status' | 'created_at' | 'owner_auth_user_id'>
   ): Promise<EnqueueResult> => {
     const localId = `OFF-${Date.now()}-${Math.floor(100 + Math.random() * 900)}`;
     const createdAt = new Date().toISOString();
+    let ownerAuthUserId: string | null = null;
+    try {
+      const { data: sessionData } = await supabase.auth.getSession();
+      ownerAuthUserId = sessionData?.session?.user?.id || null;
+    } catch (_) {}
 
     const item: PendingPaymentQueueItem = {
       ...data,
+      owner_auth_user_id: ownerAuthUserId,
       local_id: localId,
       sync_status: 'pending',
       created_at: createdAt,
@@ -154,7 +144,6 @@ export const offlineSyncService = {
         };
       }
       if (res.lastError) {
-        // Si falló por regla de negocio (ej. referencia duplicada o saldo cubierto), eliminar de la cola y reportar error
         await offlineSyncService.removeItem(localId);
         throw new Error(res.lastError);
       }
@@ -172,15 +161,27 @@ export const offlineSyncService = {
     await writeQueue(queue.filter((q) => q.local_id !== localId));
   },
 
+  clearAll: async () => {
+    await writeQueue([]);
+  },
+
   syncPendingPayments: async (returnDetail = false): Promise<{ syncedCount: number; lastError?: string }> => {
     if (isSyncing) return { syncedCount: 0 };
 
     const net = await NetInfo.fetch();
     if (!net.isConnected) return { syncedCount: 0 };
 
+    const { data: sessionData } = await supabase.auth.getSession();
+    const activeAuthUserId = sessionData?.session?.user?.id;
+    if (!activeAuthUserId) return { syncedCount: 0 };
+
     const queue = await readQueue();
     const itemsToSync = queue
-      .filter((i) => i.sync_status === 'pending' || i.sync_status === 'failed')
+      .filter(
+        (i) =>
+          (i.sync_status === 'pending' || i.sync_status === 'failed') &&
+          (!i.owner_auth_user_id || i.owner_auth_user_id === activeAuthUserId)
+      )
       .sort((a, b) => a.created_at.localeCompare(b.created_at));
 
     if (itemsToSync.length === 0) return { syncedCount: 0 };
@@ -194,9 +195,9 @@ export const offlineSyncService = {
         try {
           await updateItemStatus(item.local_id, 'syncing');
 
-          let publicReceiptUrl: string | null = null;
+          let storedReceiptRef: string | null = null;
           if (item.receipt_local_uri) {
-            publicReceiptUrl = await uploadReceiptStorage(
+            storedReceiptRef = await uploadReceiptStorage(
               item.receipt_local_uri,
               item.reference_number,
               item.receipt_mime_type
@@ -215,7 +216,7 @@ export const offlineSyncService = {
             p_bank_code: item.bank_code,
             p_reference_number: item.reference_number,
             p_payment_date: item.created_at.split('T')[0],
-            p_receipt_url: publicReceiptUrl,
+            p_receipt_url: storedReceiptRef,
             p_offline_reference: item.local_id,
             p_approve_insitu: false,
           });

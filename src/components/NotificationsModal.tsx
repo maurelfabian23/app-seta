@@ -13,6 +13,15 @@ interface NotificationsModalProps {
   onMarkAllRead: () => void;
 }
 
+import { useAuthStore } from '@/src/stores/authStore';
+
+const ALLOWED_ROUTE_PREFIXES_BY_ROLE: Record<string, string[]> = {
+  admin: ['/(admin)'],
+  fiscal: ['/(fiscal)'],
+  cobrador: ['/(fiscal)'],
+  contribuyente: ['/(contribuyente)'],
+};
+
 export const NotificationsModal: React.FC<NotificationsModalProps> = ({
   visible,
   onClose,
@@ -21,18 +30,28 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
   onMarkAllRead,
 }) => {
   const router = useRouter();
+  const role = useAuthStore((s) => s.profile?.role || 'contribuyente');
   const [tab, setTab] = useState<'unread' | 'read'>('unread');
 
   const unreadList = notifications.filter((n) => !n.is_read);
   const readList = notifications.filter((n) => n.is_read);
   const shownList = tab === 'unread' ? unreadList : readList;
 
+  const isAllowedTargetRoute = (route: string): boolean => {
+    const clean = route.trim();
+    if (!clean.startsWith('/(') || clean.includes('..') || clean.includes('://')) {
+      return false;
+    }
+    const allowed = ALLOWED_ROUTE_PREFIXES_BY_ROLE[role] || ['/(contribuyente)'];
+    return allowed.some((prefix) => clean === prefix || clean.startsWith(`${prefix}/`));
+  };
+
   const handleOpenTarget = (notif: AppNotification) => {
     if (!notif.is_read) {
       onMarkRead(notif.id);
     }
     onClose();
-    if (notif.target_route) {
+    if (notif.target_route && isAllowedTargetRoute(notif.target_route)) {
       if (notif.target_id) {
         router.push({
           pathname: notif.target_route as any,

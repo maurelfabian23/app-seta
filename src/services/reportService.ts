@@ -85,7 +85,18 @@ export const reportService = {
     const saldoPendiente = Math.max(0, totalDeclarado - totalConciliadoAprobado);
     const now = new Date();
     const datePart = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}`;
-    const reportSerial = `SETA-REP-${datePart}-${Math.floor(1000 + Math.random() * 9000)}`;
+    let randSuffix = '';
+    try {
+      const bytes = new Uint8Array(4);
+      if (typeof globalThis.crypto?.getRandomValues === 'function') {
+        globalThis.crypto.getRandomValues(bytes);
+        randSuffix = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+      }
+    } catch (_) {}
+    if (!randSuffix) {
+      randSuffix = `${Date.now().toString(36).slice(-4)}${Math.floor(1000 + Math.random() * 9000)}`.toUpperCase();
+    }
+    const reportSerial = `SETA-REP-${datePart}-${randSuffix}`;
 
     return {
       profile: profileData,

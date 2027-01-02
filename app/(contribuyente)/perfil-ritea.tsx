@@ -19,10 +19,12 @@ import { PhoneInput } from '@/src/components/PhoneInput';
 import { SelectPicker } from '@/src/components/SelectPicker';
 import { ActionButton } from '@/src/components/ActionButton';
 import { SetaIcon } from '@/src/components/SetaIcon';
+import { SignedStorageImage } from '@/src/components/SignedStorageImage';
 import { exportHtmlToPdf } from '@/src/utils/fileExport';
+import { escapeHtml } from '@/src/utils/htmlSanitizer';
+import { isLocalFileUri, uploadPrivateStorageFile } from '@/src/utils/storageHelper';
 import { useAuthStore } from '@/src/stores/authStore';
 import { authService } from '@/src/services/auth';
-import { supabase } from '@/src/services/supabase';
 import { MUNICIPIOS_ARAGUA, MUNICIPIO_OPTIONS } from '@/src/constants/theme';
 import { showAlert } from '@/src/utils/alert';
 import { onlyLetters, onlyNumbers, safeAlphanumeric } from '@/src/utils/inputSanitizers';
@@ -84,28 +86,16 @@ export default function PerfilRiteaScreen() {
         return;
       }
 
-      const response = await fetch(uri);
-      const blob = await response.blob();
-      const fileName = `kyc_${profile.id}_${Date.now()}.jpg`;
-      const { error } = await supabase.storage
-        .from('kyc_documents')
-        .upload(fileName, blob, { contentType: mimeType, upsert: true });
-      if (error) {
-        if (isNetworkError(error)) {
-          setRifDocumentUrl(uri);
-          setLocalKycMime(mimeType);
-          showAlert(
-            'Documento guardado localmente',
-            'Sin conexión estable. La imagen KYC se subirá automáticamente al reconectarte.'
-          );
-          return;
-        }
-        throw error;
-      }
-      const { data } = supabase.storage.from('kyc_documents').getPublicUrl(fileName);
-      setRifDocumentUrl(data.publicUrl);
+      const storedRef = await uploadPrivateStorageFile({
+        bucket: 'kyc_documents',
+        localUri: uri,
+        filePrefix: `kyc_${profile.id}`,
+        mimeType,
+        upsert: true,
+      });
+      setRifDocumentUrl(storedRef);
       setLocalKycMime(null);
-      showAlert('Documento cargado', 'Imagen del documento KYC guardada correctamente.');
+      showAlert('Documento cargado', 'Imagen del documento KYC guardada de forma privada.');
     } catch (err: any) {
       const { isNetworkError } = await import('@/src/services/offlineActionQueue');
       if (isNetworkError(err)) {
@@ -145,7 +135,7 @@ export default function PerfilRiteaScreen() {
         return;
       }
       const v = validation.data;
-      const isLocalUri = Boolean(v.rif_document_url && !v.rif_document_url.startsWith('http'));
+      const isLocalUri = isLocalFileUri(v.rif_document_url);
       setLoading(true);
       try {
         const updated = await authService.updateRiteaProfile(
@@ -188,11 +178,11 @@ export default function PerfilRiteaScreen() {
     const html = `<html><body style="font-family:Arial;padding:32px;color:#0f172a;">
       <h2 style="color:#071738;margin:0;">Gobierno Bolivariano del Estado Aragua</h2>
       <h3 style="color:#c2182b;margin:4px 0 20px;">Certificado Oficial RITEA (SETA)</h3>
-      <p><strong>Contribuyente:</strong> ${profile.full_name}</p>
-      <p><strong>Documento (${isJuridico ? 'RIF' : 'Cédula'}):</strong> ${profile.doc_type}-${profile.doc_number}</p>
-      <p><strong>Teléfono:</strong> ${profile.phone_area_code}-${profile.phone_number}</p>
-      <p><strong>Domicilio fiscal:</strong> ${profile.municipio}, ${profile.direccion_fiscal}</p>
-      <p><strong>Código:</strong> SETA-RITEA-${profile.id.substring(0, 8).toUpperCase()}</p>
+      <p><strong>Contribuyente:</strong> ${escapeHtml(profile.full_name)}</p>
+      <p><strong>Documento (${isJuridico ? 'RIF' : 'Cédula'}):</strong> ${escapeHtml(profile.doc_type)}-${escapeHtml(profile.doc_number)}</p>
+      <p><strong>Teléfono:</strong> ${escapeHtml(profile.phone_area_code)}-${escapeHtml(profile.phone_number)}</p>
+      <p><strong>Domicilio fiscal:</strong> ${escapeHtml(profile.municipio)}, ${escapeHtml(profile.direccion_fiscal)}</p>
+      <p><strong>Código:</strong> SETA-RITEA-${escapeHtml(profile.id.substring(0, 8).toUpperCase())}</p>
     </body></html>`;
     try {
       await exportHtmlToPdf(
@@ -316,8 +306,9 @@ export default function PerfilRiteaScreen() {
             <ActivityIndicator color="#f59e0b" className="my-6" />
           ) : rifDocumentUrl ? (
             <View className="items-center gap-2">
-              <Image
-                source={{ uri: rifDocumentUrl }}
+              <SignedStorageImage
+                bucket="kyc_documents"
+                pathOrUrl={rifDocumentUrl}
                 alt={`Documento ${isJuridico ? 'RIF' : 'Cédula'} cargado para verificación KYC`}
                 accessibilityLabel={`Documento ${isJuridico ? 'RIF' : 'Cédula'} cargado para verificación KYC`}
                 className="w-full h-40 rounded-xl bg-slate-100 dark:bg-slate-950"

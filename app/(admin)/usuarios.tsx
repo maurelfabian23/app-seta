@@ -21,6 +21,7 @@ import { PaginationBar } from '@/src/components/PaginationBar';
 import { SelectPicker } from '@/src/components/SelectPicker';
 import { ActionButton } from '@/src/components/ActionButton';
 import { SetaIcon } from '@/src/components/SetaIcon';
+import { SignedStorageImage } from '@/src/components/SignedStorageImage';
 import { adminService } from '@/src/services/adminService';
 import { MUNICIPIOS_ARAGUA, MUNICIPIO_OPTIONS, formatBs, getCategoryLabel, getPaymentStatusMeta, getTaxStatusMeta } from '@/src/constants/theme';
 import { showAlert } from '@/src/utils/alert';
@@ -296,10 +297,13 @@ export default function AdminUsuariosScreen() {
         });
         setInsituOpen(false);
         setInDocNumber(''); setInName(''); setInPhone(''); setInParroquia(''); setInAddress(''); setInEmail(''); setInRepName(''); setInRepDoc('');
+        const claimCode = (res as any)?.claim_code;
         showAlert(
           (res as any)?._queuedOffline ? 'Guardado en cola sin conexión' : 'Contribuyente in situ creado',
           (res as any)?._queuedOffline
             ? 'El registro in situ quedó en cola local y se creará automáticamente al reconectarte.'
+            : claimCode
+            ? `Ya puedes asignarle obligaciones y cobros sin cuenta.\n\nCódigo de activación (vigencia 30 días): ${claimCode}\nEntrégalo al contribuyente para vincular su cuenta digital.`
             : 'Ya puedes asignarle obligaciones y cobros sin cuenta de correo ni contraseña.'
         );
         if (!(res as any)?._queuedOffline) loadUsers(1);
@@ -309,6 +313,22 @@ export default function AdminUsuariosScreen() {
         setBusyAction(false);
       }
     }, 'crear contribuyente');
+  };
+
+  const handleRegenerateClaimCode = async () => {
+    if (!selectedUser) return;
+    setBusyAction(true);
+    try {
+      const res = await adminService.regenerateInsituClaimCode(selectedUser.id);
+      showAlert(
+        'Código de activación generado',
+        `Contribuyente: ${res.full_name} (${res.doc})\n\nCódigo: ${res.claim_code}\nVigencia: 30 días.\n\nEl contribuyente deberá ingresar este código al registrarse en la app.`
+      );
+    } catch (err: any) {
+      showAlert('Error', err.message || 'No se pudo regenerar el código de activación.');
+    } finally {
+      setBusyAction(false);
+    }
   };
 
   const isInsituJuridico = inDocType === 'J' || inDocType === 'G' || inDocType === 'C';
@@ -641,10 +661,22 @@ export default function AdminUsuariosScreen() {
                     }}
                   />
 
+                  {!selectedUser.has_auth_account && (
+                    <ActionButton
+                      label="Generar código de activación in-situ"
+                      icon="shield"
+                      variant="secondary"
+                      compact
+                      disabled={busyAction}
+                      onPress={handleRegenerateClaimCode}
+                    />
+                  )}
+
                   <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold mt-1">Verificación KYC</Text>
                   {selectedUser.rif_document_url ? (
-                    <Image
-                      source={{ uri: selectedUser.rif_document_url }}
+                    <SignedStorageImage
+                      bucket="kyc_documents"
+                      pathOrUrl={selectedUser.rif_document_url}
                       alt={`Documento RIF de ${selectedUser.full_name}`}
                       accessibilityLabel={`Documento RIF de ${selectedUser.full_name}`}
                       className="w-full h-40 rounded-xl bg-slate-100 dark:bg-slate-950"

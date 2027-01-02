@@ -1,7 +1,7 @@
 // src/services/supabase.ts
 import { createClient } from '@supabase/supabase-js';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Platform } from 'react-native';
+import { secureStorage } from './secureStorage';
 
 const supabaseUrl = (process.env.EXPO_PUBLIC_SUPABASE_URL || '').trim();
 const supabaseAnonKey = (process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY || '').trim();
@@ -20,8 +20,8 @@ const safeKey = isSupabaseConfigured ? supabaseAnonKey : 'placeholder-anon-key';
 
 export const supabase = createClient(safeUrl, safeKey, {
   auth: {
-    // En móvil (Expo Go / Android / iOS), AsyncStorage persiste la sesión al cerrar la app
-    storage: Platform.OS === 'web' ? undefined : AsyncStorage,
+    // En móvil (Android/iOS), secureStorage persiste la sesión cifrada en Keystore/Keychain
+    storage: Platform.OS === 'web' ? undefined : secureStorage,
     persistSession: true,
     autoRefreshToken: true,
     detectSessionInUrl: false,

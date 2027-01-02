@@ -72,8 +72,12 @@ function tokenize(expression: string): Token[] {
   return tokens;
 }
 
+const MAX_FORMULA_LENGTH = 200;
+const MAX_PAREN_DEPTH = 20;
+
 function parseAndEval(tokens: Token[], values: Record<string, number>, allowedVars?: Set<string>): number {
   let pos = 0;
+  let depth = 0;
 
   const peek = (): Token => tokens[pos] || { type: 'EOF', value: '' };
   const consume = (): Token => tokens[pos++];
@@ -122,7 +126,7 @@ function parseAndEval(tokens: Token[], values: Record<string, number>, allowedVa
       if (allowedVars && !allowedVars.has(key)) {
         throw new Error(`La variable "${key}" no está definida en el listado de etiquetas permitidas.`);
       }
-      if (!(key in values)) {
+      if (!Object.prototype.hasOwnProperty.call(values, key)) {
         throw new Error(`Falta valor numérico para la variable "${key}".`);
       }
       const val = Number(values[key]);
@@ -132,6 +136,10 @@ function parseAndEval(tokens: Token[], values: Record<string, number>, allowedVa
       return val;
     }
     if (tok.type === 'LPAREN') {
+      depth++;
+      if (depth > MAX_PAREN_DEPTH) {
+        throw new Error(`La fórmula supera el nivel máximo de paréntesis anidados (${MAX_PAREN_DEPTH}).`);
+      }
       const openChar = consume().value;
       const expectedClose = openChar === '[' ? ']' : ')';
       const val = parseExpression();
@@ -139,6 +147,7 @@ function parseAndEval(tokens: Token[], values: Record<string, number>, allowedVa
         throw new Error(`Falta cierre "${expectedClose}" en la fórmula.`);
       }
       consume();
+      depth--;
       return val;
     }
     throw new Error(`Expresión incompleta o inesperada cerca de "${tok.value || 'fin de fórmula'}".`);
@@ -153,6 +162,7 @@ function parseAndEval(tokens: Token[], values: Record<string, number>, allowedVa
 
 export function extractFormulaVariables(expression: string): string[] {
   try {
+    if ((expression || '').trim().length > MAX_FORMULA_LENGTH) return [];
     const tokens = tokenize(expression);
     return Array.from(new Set(tokens.filter((t) => t.type === 'IDENT').map((t) => t.value)));
   } catch {
@@ -166,7 +176,9 @@ export function validateFormula(
 ): { valid: boolean; error?: string; variablesUsed?: string[] } {
   const trimmed = (expression || '').trim();
   if (!trimmed) return { valid: false, error: 'La expresión de fórmula no puede estar vacía.' };
-  if (trimmed.length > 200) return { valid: false, error: 'La fórmula supera el máximo de 200 caracteres.' };
+  if (trimmed.length > MAX_FORMULA_LENGTH) {
+    return { valid: false, error: `La fórmula supera el máximo de ${MAX_FORMULA_LENGTH} caracteres.` };
+  }
 
   try {
     const tokens = tokenize(trimmed);
@@ -186,7 +198,12 @@ export function evaluateFormula(
   expression: string,
   values: Record<string, number>
 ): number {
-  const tokens = tokenize(expression);
+  const trimmed = (expression || '').trim();
+  if (!trimmed) throw new Error('La fórmula está vacía.');
+  if (trimmed.length > MAX_FORMULA_LENGTH) {
+    throw new Error(`La fórmula supera el máximo permitido de ${MAX_FORMULA_LENGTH} caracteres.`);
+  }
+  const tokens = tokenize(trimmed);
   const res = parseAndEval(tokens, values);
   if (!isFinite(res) || isNaN(res)) {
     throw new Error('El resultado de la fórmula no es un número válido.');

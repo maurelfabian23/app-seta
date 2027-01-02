@@ -69,17 +69,22 @@ export default function EscanearQrScreen() {
     setScanned(true);
     setLoading(true);
     try {
-      let lookupKey = rawData.trim();
-      if (lookupKey.startsWith('{')) {
+      const rawTrimmed = rawData.trim();
+      let offlineLookupKey = rawTrimmed;
+      let isSignedPayload = false;
+      if (rawTrimmed.startsWith('{')) {
         try {
-          const parsed = JSON.parse(lookupKey);
-          lookupKey = parsed.uid || parsed.id || parsed.doc || lookupKey;
+          const parsed = JSON.parse(rawTrimmed);
+          if (parsed?.sig && parsed?.uid && parsed?.exp) {
+            isSignedPayload = true;
+          }
+          offlineLookupKey = parsed.uid || parsed.id || parsed.doc || rawTrimmed;
         } catch (_) {}
       }
 
       const online = await isDeviceOnline();
       if (!online) {
-        const localMatch = await fiscalOfflineCache.findLocal(lookupKey);
+        const localMatch = await fiscalOfflineCache.findLocal(offlineLookupKey);
         if (!localMatch) {
           throw new Error(
             'Sin conexión y este contribuyente no está en el directorio local descargado.'
@@ -91,17 +96,17 @@ export default function EscanearQrScreen() {
 
       try {
         const { data: rpcData, error } = await supabase.rpc('verify_taxpayer_qr', {
-          p_identifier: lookupKey,
+          p_identifier: isSignedPayload ? rawTrimmed : offlineLookupKey,
         });
         if (error) {
           if (isNetworkError(error)) {
-            const localMatch = await fiscalOfflineCache.findLocal(lookupKey);
+            const localMatch = await fiscalOfflineCache.findLocal(offlineLookupKey);
             if (localMatch) {
               openTaxpayerModal(localMatch);
               return;
             }
           }
-          throw new Error('Contribuyente no encontrado en el registro RITEA.');
+          throw new Error(error.message || 'Contribuyente no encontrado en el registro RITEA.');
         }
         if (!rpcData) {
           throw new Error('Contribuyente no encontrado en el registro RITEA.');
@@ -111,7 +116,7 @@ export default function EscanearQrScreen() {
         openTaxpayerModal(resolved);
       } catch (innerErr: any) {
         if (isNetworkError(innerErr)) {
-          const localMatch = await fiscalOfflineCache.findLocal(lookupKey);
+          const localMatch = await fiscalOfflineCache.findLocal(offlineLookupKey);
           if (localMatch) {
             openTaxpayerModal(localMatch);
             return;
@@ -308,7 +313,22 @@ export default function EscanearQrScreen() {
           className="flex-1 justify-end bg-black/75"
         >
           <View className="bg-white dark:bg-slate-900 border-t border-slate-300 dark:border-slate-700 rounded-t-3xl p-5 max-h-[88%] max-w-2xl w-full mx-auto">
-            <Text className="text-amber-700 dark:text-amber-400 text-xs font-semibold">Resultado de verificación</Text>
+            <View className="flex-row items-center justify-between gap-2 mb-1">
+              <Text className="text-amber-700 dark:text-amber-400 text-xs font-semibold">Resultado de verificación</Text>
+              {taxpayerData?._fromOfflineCache ? (
+                <View className="bg-amber-500/15 border border-amber-500/40 px-2 py-0.5 rounded-full">
+                  <Text className="text-amber-700 dark:text-amber-300 text-[10px] font-semibold">
+                    Caché offline{taxpayerData._cacheSyncedAt ? ` (${new Date(taxpayerData._cacheSyncedAt).toLocaleDateString('es-VE')})` : ''}
+                  </Text>
+                </View>
+              ) : taxpayerData?.qr_signature_verified ? (
+                <View className="bg-emerald-500/15 border border-emerald-500/40 px-2 py-0.5 rounded-full">
+                  <Text className="text-emerald-700 dark:text-emerald-300 text-[10px] font-semibold">
+                    QR firmado verificado
+                  </Text>
+                </View>
+              ) : null}
+            </View>
             <Text className="text-slate-900 dark:text-white text-lg font-bold mb-3">{taxpayerData?.full_name}</Text>
 
             <ScrollView keyboardShouldPersistTaps="handled">

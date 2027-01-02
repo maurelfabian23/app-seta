@@ -37,12 +37,27 @@ export default function ComprobantesScreen() {
   const activeFocusId = !dismissedFocus && params.focusId ? String(params.focusId) : null;
 
   const statusMeta = getTaxStatusMeta(profile?.tax_status || 'deudor');
-  const qrPayload = JSON.stringify({
-    uid: profile?.id,
-    doc: `${profile?.doc_type || 'V'}-${profile?.doc_number || ''}`,
-    name: profile?.full_name,
-    status: profile?.tax_status || 'deudor',
+
+  const { data: signedQrToken } = useQuery({
+    queryKey: ['signed-qr-token', profile?.id],
+    enabled: Boolean(profile?.id),
+    staleTime: 1000 * 60 * 60 * 6, // renovar cada 6 horas (expira en 24h)
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc('get_my_signed_qr_token');
+      if (error || !data) return null;
+      return data as { v: number; uid: string; doc: string; exp: number; sig: string };
+    },
   });
+
+  const qrPayload = useMemo(() => {
+    if (signedQrToken?.sig) {
+      return JSON.stringify(signedQrToken);
+    }
+    return JSON.stringify({
+      uid: profile?.id,
+      doc: `${profile?.doc_type || 'V'}-${profile?.doc_number || ''}`,
+    });
+  }, [signedQrToken, profile?.id, profile?.doc_type, profile?.doc_number]);
 
   const { data: compData, isLoading: loading, refetch } = useQuery({
     queryKey: ['comprobantes', profile?.id, page],

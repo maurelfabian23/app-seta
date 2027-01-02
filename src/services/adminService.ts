@@ -188,6 +188,26 @@ export const adminService = {
     }
   },
 
+  async regenerateInsituClaimCode(taxpayerId: string): Promise<{
+    id: string;
+    doc: string;
+    full_name: string;
+    claim_code: string;
+    claim_expires_at: string;
+  }> {
+    const { data, error } = await supabase.rpc('regenerate_insitu_claim_code', {
+      p_taxpayer_id: taxpayerId,
+    });
+    if (error) throw new Error(error.message || 'No se pudo regenerar el código de activación.');
+    return data as {
+      id: string;
+      doc: string;
+      full_name: string;
+      claim_code: string;
+      claim_expires_at: string;
+    };
+  },
+
   async getTaxpayerSummary(taxpayerId: string, period: 'weekly' | 'monthly' | 'all'): Promise<TaxpayerSummary> {
     const { data, error } = await supabase.rpc('get_taxpayer_summary', {
       p_taxpayer_id: taxpayerId,

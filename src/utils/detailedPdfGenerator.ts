@@ -2,6 +2,7 @@
 import { DetailedAuditReportData } from '../services/reportService';
 import { showAlert } from './alert';
 import { exportHtmlToPdf } from './fileExport';
+import { escapeHtml } from './htmlSanitizer';
 
 /**
  * Traduce el tipo de tributo al nombre institucional oficial
@@ -81,27 +82,33 @@ function getStatusBadge(status: string): { label: string; color: string; bg: str
 function buildHtmlDocument(data: DetailedAuditReportData): string {
   const { profile, declarations, totals, bcvRate, reportSerial, generatedAt } = data;
 
-  const taxpayerName =
-    profile?.razon_social || profile?.full_name || profile?.name || 'Contribuyente';
-  const taxpayerDoc =
+  const taxpayerName = escapeHtml(
+    profile?.razon_social || profile?.full_name || profile?.name || 'Contribuyente'
+  );
+  const taxpayerDoc = escapeHtml(
     profile?.doc_type && profile?.doc_number
       ? `${profile.doc_type}-${profile.doc_number}`
-      : 'No registrado';
-  const taxpayerEmail = profile?.email || 'No registrado';
-  const taxpayerPhone = profile?.phone_number || 'No registrado';
-  const taxpayerAddress = profile?.direccion_fiscal
-    ? `${profile.municipio ? profile.municipio + ', ' : ''}${profile.direccion_fiscal}`
-    : 'No registrada';
+      : 'No registrado'
+  );
+  const taxpayerEmail = escapeHtml(profile?.email || 'No registrado');
+  const taxpayerPhone = escapeHtml(profile?.phone_number || 'No registrado');
+  const taxpayerAddress = escapeHtml(
+    profile?.direccion_fiscal
+      ? `${profile.municipio ? profile.municipio + ', ' : ''}${profile.direccion_fiscal}`
+      : 'No registrada'
+  );
   const isSolvente = profile?.tax_status === 'solvente';
+  const safeSerial = escapeHtml(reportSerial);
+  const safeGeneratedAt = escapeHtml(generatedAt);
 
   // Generar fichas detalladas por cada declaración
   const declarationCardsHtml = declarations
     .map((decl, index) => {
-      const planNumber = `PLA-${decl.id.substring(0, 8).toUpperCase()}`;
-      const declDate = new Date(decl.created_at).toLocaleString('es-VE');
-      const dueDate = decl.due_date
-        ? new Date(decl.due_date).toLocaleDateString('es-VE')
-        : 'A la vista / Al cobro';
+      const planNumber = escapeHtml(`PLA-${decl.id.substring(0, 8).toUpperCase()}`);
+      const declDate = escapeHtml(new Date(decl.created_at).toLocaleString('es-VE'));
+      const dueDate = escapeHtml(
+        decl.due_date ? new Date(decl.due_date).toLocaleDateString('es-VE') : 'A la vista / Al cobro'
+      );
       const declStatus = getStatusBadge(decl.status);
 
       // Bloque de pagos asociados
@@ -118,10 +125,10 @@ function buildHtmlDocument(data: DetailedAuditReportData): string {
         paymentsContentHtml = decl.payments
           .map((pay) => {
             const payStatus = getStatusBadge(pay.status);
-            const payDate = new Date(pay.created_at || pay.payment_date).toLocaleString('es-VE');
-            const reviewedDate = pay.reviewed_at
-              ? new Date(pay.reviewed_at).toLocaleString('es-VE')
-              : 'Pendiente de auditoría';
+            const payDate = escapeHtml(new Date(pay.created_at || pay.payment_date).toLocaleString('es-VE'));
+            const reviewedDate = escapeHtml(
+              pay.reviewed_at ? new Date(pay.reviewed_at).toLocaleString('es-VE') : 'Pendiente de auditoría'
+            );
             const isOffline = pay.reference_number.startsWith('OFF-') || pay.reference_number.includes('TEST');
 
             return `
@@ -131,14 +138,14 @@ function buildHtmlDocument(data: DetailedAuditReportData): string {
                     <td style="width: 50%; vertical-align: top;">
                       <div style="font-size: 9px; color: #64748b; font-weight: bold; text-transform: uppercase;">MÉTODO Y REFERENCIA BANCARIA</div>
                       <div style="font-size: 11px; font-weight: 800; color: #071738; margin-top: 1px;">
-                        ${getPaymentMethodLabel(pay.payment_method)}
+                        ${escapeHtml(getPaymentMethodLabel(pay.payment_method))}
                       </div>
                       <div style="font-size: 10px; font-family: monospace; font-weight: bold; color: #0b224e; margin-top: 2px;">
-                        N° Ref: <span style="background-color: #e2e8f0; padding: 1px 4px; border-radius: 4px;">${pay.reference_number}</span>
+                        N° Ref: <span style="background-color: #e2e8f0; padding: 1px 4px; border-radius: 4px;">${escapeHtml(pay.reference_number)}</span>
                         ${isOffline ? '<span style="background-color: #fef3c7; color: #b45309; padding: 1px 4px; border-radius: 4px; margin-left: 4px; font-size: 8px;">COLA OFFLINE</span>' : ''}
                       </div>
                       <div style="font-size: 9px; color: #64748b; margin-top: 2px;">
-                        Banco Origen: <strong>${pay.bank_code || '0102'}</strong> • Monto Reportado: <strong>Bs. ${Number(pay.amount).toLocaleString('es-VE', { minimumFractionDigits: 2 })}</strong>
+                        Banco Origen: <strong>${escapeHtml(pay.bank_code || '0102')}</strong> • Monto Reportado: <strong>Bs. ${Number(pay.amount).toLocaleString('es-VE', { minimumFractionDigits: 2 })}</strong>
                       </div>
                     </td>
                     <td style="width: 50%; vertical-align: top; text-align: right;">
@@ -174,11 +181,11 @@ function buildHtmlDocument(data: DetailedAuditReportData): string {
                     #${index + 1} • ${planNumber}
                   </span>
                   <span style="font-size: 10px; font-weight: 800; color: #0b224e; text-transform: uppercase; margin-left: 6px;">
-                    ${getTaxTypeName(decl.tax_type)}
+                    ${escapeHtml(getTaxTypeName(decl.tax_type))}
                   </span>
                 </div>
                 <div style="font-size: 11px; font-weight: bold; color: #1e293b; margin-top: 4px;">
-                  ${decl.concept}
+                  ${escapeHtml(decl.concept)}
                 </div>
               </td>
               <td style="width: 35%; text-align: right; vertical-align: top;">
@@ -260,8 +267,8 @@ function buildHtmlDocument(data: DetailedAuditReportData): string {
           <td style="width: 35%; text-align: right; vertical-align: top;">
             <div style="border: 1px solid #cbd5e1; background-color: #f8fafc; padding: 6px 10px; border-radius: 6px; display: inline-block; text-align: right;">
               <div style="font-size: 8px; color: #64748b; font-weight: bold; letter-spacing: 0.5px;">SERIAL ÚNICO DE AUDITORÍA</div>
-              <div style="font-size: 11px; font-family: monospace; font-weight: 900; color: #071738;">${reportSerial}</div>
-              <div style="font-size: 8px; color: #64748b; margin-top: 1px;">Emisión: ${generatedAt}</div>
+              <div style="font-size: 11px; font-family: monospace; font-weight: 900; color: #071738;">${safeSerial}</div>
+              <div style="font-size: 8px; color: #64748b; margin-top: 1px;">Emisión: ${safeGeneratedAt}</div>
             </div>
           </td>
         </tr>
@@ -370,15 +377,15 @@ function buildHtmlDocument(data: DetailedAuditReportData): string {
       <!-- Pie de Página Legal y Sello Institucional -->
       <div style="page-break-inside: avoid; border-top: 1px dashed #cbd5e1; padding-top: 10px; display: flex; justify-content: space-between; align-items: center;">
         <div style="font-size: 8px; color: #64748b; line-height: 1.35; width: 75%;">
-          <div><strong>Servicio Tributario del Estado Bolivariano de Aragua (SETA)</strong> • RIF: G-20000000-0</div>
+          <div><strong>Servicio Tributario del Estado Bolivariano de Aragua (SETA)</strong> • RIF: G-20000146-0</div>
           <div>Edificio Sede SETA, Maracay, Estado Aragua • Dirección de Fiscalización y Liquidación</div>
-          <div>Documento electrónico con valor probatorio conforme a la Ley de Mensajes de Datos y Firmas Electrónicas y Ley de Timbre Fiscal de Aragua.</div>
-          <div>Verificación en línea: <em>https://seta.aragua.gob.ve/verificar-reporte?serial=${reportSerial}</em></div>
+          <div>Documento electrónico informativo emitido desde la plataforma oficial SETA Aragua. La validez oficial de cada pago se verifica mediante su serial de comprobante conciliado y QR fiscal en línea.</div>
+          <div>Referencia de emisión local: <em>${safeSerial}</em></div>
         </div>
         <div style="border: 2px solid #071738; padding: 4px 8px; border-radius: 4px; text-align: center; width: 22%;">
           <div style="font-size: 7px; font-weight: 900; color: #071738; letter-spacing: 0.5px;">CONSTANCIA OFICIAL</div>
           <div style="font-size: 7px; color: #c2182b; font-weight: bold;">SELLO DIGITAL SETA</div>
-          <div style="font-size: 6px; color: #64748b; font-family: monospace;">${reportSerial.substring(9)}</div>
+          <div style="font-size: 6px; color: #64748b; font-family: monospace;">${escapeHtml(reportSerial.substring(9))}</div>
         </div>
       </div>
     </body>
